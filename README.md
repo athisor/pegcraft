@@ -6,11 +6,15 @@ pensado como base de un clon limpio del subconjunto *cutout* de ese formato.
 > **Estado: investigación, no apto para uso general.** Es un proyecto en marcha, publicado tal como está (ver `LIMPIEZA_PENDIENTE.md`).
 >
 > **Sala limpia completa (declaración del 30-11-2026, Paso 7).** Los lectores de `.xstage`, `.tvg` y `.plt` ([`sightread/`](sightread/README.md)) y el resto de pegcraft
-> (el horneador `bake2`, el contrato `scene_ir`, los rasterizadores y la interfaz de estudio) se hicieron con el mismo método: especificación derivada de observar
+> (el horneador `bake2`, el contrato `scene_ir` y los rasterizadores) se hicieron con el mismo método: especificación derivada de observar
 > archivos propios y de medir Harmony como caja negra con escenas sintéticas, reglas de lectura prohibida y pruebas diferenciales. El horneador anterior, el evaluador
 > de deformadores, el modo `paridad` y el visor heredado se retiraron. De dónde sale cada regla: [`sightread/docs/PROCEDENCIA.md`](sightread/docs/PROCEDENCIA.md) (lectores) y
 > [`docs/informes/paso-7-auditoria.md`](docs/informes/paso-7-auditoria.md) (horneado y resto, con la auditoría y sus **reservas declaradas**: una regla abierta, las
 > convenciones sin medir y un registro externo de los lectores de dibujos).
+>
+> **La interfaz de estudio es la excepción: no se hizo por sala limpia.** Su disposición de paneles, el orden de la barra y los menús y los gestos se tomaron de **observar la
+> interfaz de un programa de animación comercial** (solo la pantalla: no hay medición sintética ni ley escrita que la respalde). No se copió ningún archivo, icono, imagen, texto ni
+> código de ese programa; los iconos son dibujos propios generados por script ([`iconos/`](crates/pegcraft-ui-shell/iconos/ATRIBUCION.md)).
 >
 > Dos usos: ver el núcleo funcionando y que otros construyan encima, y **levantar información de forma amigable para llenar los vacíos del diccionario de Harmony**:
 > `pegcraft analizar` recorre escenas reales, muestra qué no se entiende todavía y genera un resumen anónimo para aportarlo
@@ -36,6 +40,19 @@ pensado como base de un clon limpio del subconjunto *cutout* de ese formato.
 - `crates/Cargo.toml` es el workspace de todos los crates. El visor heredado (`pegcraft-viewer-craft`) y el modo `escena.json` de `pegcraft-render` y `pegcraft-gpu` se retiraron el 30-11-2026 ([informe](docs/informes/paso-6-retiro-visor-y-modo-heredado.md)); la interfaz es `pegcraft-estudio` (crate `pegcraft-ui-app`).
 - `tests/` — pruebas unitarias sintéticas; las que necesitan escenas reales se omiten solas.
 - `scripts/` — envoltorios finos de la CLI.
+
+## La interfaz de estudio (capturas)
+
+Capturas con la escena sintética [`ejemplos/escena_minima`](ejemplos/escena_minima) (`pegcraft-estudio --abrir ejemplos/escena_minima/escena.xstage --workspace <espacio> --screenshot <ruta.png>`).
+
+![Espacio de trabajo Animating: línea de tiempo, cámara, vista de nodos y color](docs/img/interfaz_animacion.png)
+
+![Espacio de trabajo Compositing: cámara, vista de nodos, propiedades y línea de tiempo](docs/img/interfaz_composicion.png)
+
+Lo que ya funciona con una escena `scene_ir`/`.xstage`: cámara, línea de tiempo con las capas de la escena, vista de nodos (con minimapa), propiedades de capa (opacidad y desenfoque),
+paletas con los colores de la escena y su selector de color, deshacer y rehacer, y guardar una sesión.
+Lo que existe pero esta escena no alimenta: el editor de curvas y la carta de rodaje (el backend de `scene_ir` no trae curvas ni columnas de exposición). Lo que no existe: una rueda de color radial.
+`pegcraft-ui-mock` es un backend sintético de demostración; Agrupar y Crear fondo no actúan con el backend `scene_ir`.
 
 ## Instalación y primer render
 
