@@ -1,26 +1,28 @@
 """Evaluación de una escena en un fotograma: canales, cadena de transformadores, Z, matriz y dibujo (reglas R1-R12 y modos: ver docs/PROCEDENCIA.md).
 
-    ev =Evaluador(abrir(ruta))                    # modo "paridad" (por omisión)
+    ev = Evaluador(abrir(ruta))                   # modo "harmony" (el único)
     ev.nodos(12)                                   # READ con dibujo: ruta, tipo, padre, apagado, dibujable, matriz, z, dibujo, avisos
     ev.canales("Top/G/Peg", 12)                    # escala.x, rotacion, pivote.x, posicion.x ...
     ev.cadena("Top/G/Dibujo")                      # transformadores, del más cercano al más lejano
+    ev.cadena_deformacion("Top/G/Dibujo", 12)      # todo lo que cruza, raíz -> punta, con el puerto activo de cada TransformationSwitch
+    ev.atributos("Top/G/Curve", 12)                # atributos crudos evaluados (offset/x, restlength0, influencetype...)
 
-Modos:
-  - "paridad" (nombre histórico del modo de compatibilidad, por omisión; el que consume el horneado de pegcraft): convenciones explícitas que Harmony
-    no sigue (A4-01, A4-05): el sesgo no se aplica a la matriz (R4), un PEG apagado cuenta en la cadena y suma su Z (R7), y la ``matriz`` está en campos
-    componiendo directamente, sin compensar el aspecto (anisótropa; A7b-02). Son convenciones, no medidas (docs/PROCEDENCIA.md).
-    La regla del PEG apagado se puede elegir aparte con ``Evaluador(..., peg_apagado="identidad"|"cuenta")`` (A8-02) sin activar el resto del modo.
-  - "harmony": medido en Harmony sobre escenas sintéticas (A4-01..A4-05): PEG apagado = identidad, sesgo K(θ)=[[1,sin θ],[0,cos θ]] en orden R·K·S,
-    matriz compuesta en espacio de matriz y devuelta en campos con F = D⁻¹·M·D.
+Modo: ``"harmony"`` (el único; el modo de compatibilidad «paridad» se retiró, etiqueta ``antes-del-retiro-paridad``). Medido en Harmony sobre escenas
+sintéticas (A4-01..A4-05): PEG apagado = identidad (no transforma ni suma su Z), sesgo K(θ)=[[1,sin θ],[0,cos θ]] en orden R·K·S, matriz compuesta en espacio de
+matriz y devuelta en campos con F = D⁻¹·M·D. Desde el paso 3a suma además dos reglas medidas (C02, C01): el pivote implícito del READ en métricas no estándar
+(``c_x`` campos en x, ver ``pivote_implicito_x``) y las columnas que Harmony no evalúa (pivote de un PEG y atributos del nodo CAMERA: vale el ``val``). El
+desplazamiento de RENDER del dibujo (``c_x`` campos sin escala ni giro) no es de la matriz: lo aplica quien dibuja.
 
 Hechos: R1 P21/P33; R3 P21-P24; R4 P41; R5-R7 P42, P44-P46; R9 P48; R10 P49; R11 P18/P20/P30. Solo biblioteca estándar. Solo lectura.
 """
 from __future__ import annotations
 
 import math
+import re
 from typing import Any
 
 from .dibujos import DibujoRef, dibujo_de
+from .restriccion import ley_dos_puntos
 from .tipos import RAIZ
 
 __all__ = ["Evaluador"]
@@ -30,6 +32,9 @@ TRANSPARENTES = frozenset({
     "CurveModule", "OffsetModule", "AutoPatchModule", "GROUP", "MULTIPORT_IN", "MULTIPORT_OUT", "PointConstraint2", "TransformationSwitch",
 })
 TRANSFORMADORES = frozenset({"PEG", "StaticConstraint"})
+_ESTRUCTURA = frozenset({"GROUP", "MULTIPORT_IN", "MULTIPORT_OUT"})     # R13: no cuentan como «cruzado sin aplicar»
+_FORMA = frozenset({"CurveModule", "OffsetModule"})                     # R16: medidos contra el juez: deforman la forma del dibujo
+_SIN_AVISO = frozenset({"TransformationSwitch", "AutoPatchModule"})     # medidos o sin efecto en la matriz: no avisan
 _CORTE = "corte"
 _I = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0))
 
@@ -38,6 +43,18 @@ def _mul(a, b):
     """Producto de matrices afines 2x3 (a·b)."""
     return ((a[0][0] * b[0][0] + a[0][1] * b[1][0], a[0][0] * b[0][1] + a[0][1] * b[1][1], a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2]),
             (a[1][0] * b[0][0] + a[1][1] * b[1][0], a[1][0] * b[0][1] + a[1][1] * b[1][1], a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2]))
+
+
+def _inv(m):
+    """Inversa de una matriz afín 2x3 (``m`` no singular)."""
+    det = m[0][0] * m[1][1] - m[0][1] * m[1][0]
+    a, b, c, d = m[1][1] / det, -m[0][1] / det, -m[1][0] / det, m[0][0] / det
+    return ((a, b, -(a * m[0][2] + b * m[1][2])), (c, d, -(c * m[0][2] + d * m[1][2])))
+
+
+def _apl(m, p):
+    """Aplica una matriz afín 2x3 a un punto."""
+    return (m[0][0] * p[0] + m[0][1] * p[1] + m[0][2], m[1][0] * p[0] + m[1][1] * p[1] + m[1][2])
 
 
 def _num(t):
@@ -82,21 +99,17 @@ class _Spec:
 
 
 class Evaluador:
-    """Evalúa los nodos de una ``Escena``. ``modo``: "paridad" (compatibilidad, por omisión) o "harmony" (medido)."""
+    """Evalúa los nodos de una ``Escena`` en el modo ``"harmony"`` (medido; el único)."""
 
-    def __init__(self, escena, modo: str = "paridad", peg_apagado: str | None = None):
-        """``peg_apagado``: regla del PEG con marca propia de apagado. ``"identidad"`` (medida en Harmony, A4-01/A8-02): no transforma ni suma Z,
-        tampoco en ``volcar_peg``; ``"cuenta"`` (convención de compatibilidad, P45): sigue transformando y sumando. ``None`` = el valor por omisión del
-        modo: ``"identidad"`` en ``harmony``, ``"cuenta"`` en ``paridad``. Es independiente del resto del modo (sesgo, aspecto, espacio de matriz)."""
-        if modo not in ("paridad", "harmony"):
-            raise ValueError("modo debe ser 'paridad' o 'harmony'")
-        if peg_apagado is None:
-            peg_apagado = "identidad" if modo == "harmony" else "cuenta"
-        if peg_apagado not in ("identidad", "cuenta"):
-            raise ValueError("peg_apagado debe ser 'identidad' o 'cuenta'")
+    def __init__(self, escena, modo: str = "harmony"):
+        """``modo`` solo acepta ``"harmony"``: el modo de compatibilidad ``"paridad"`` (y la regla ``peg_apagado="cuenta"``) se retiraron. Un PEG apagado
+        no transforma ni suma Z, tampoco en ``volcar_peg`` (medido en Harmony, A4-01/A8-02)."""
+        if modo == "paridad":
+            raise ValueError("el modo 'paridad' se retiró (etiqueta git antes-del-retiro-paridad): el único modo es 'harmony'")
+        if modo != "harmony":
+            raise ValueError("modo debe ser 'harmony'")
         self.e = escena
         self.modo = modo
-        self.peg_apagado = peg_apagado
         self.avisos: list[str] = []
         self._spec: dict[str, _Spec] = {}
         self._arr: dict[str, tuple[str, str | None]] = {}
@@ -104,6 +117,10 @@ class Evaluador:
         self._cc: dict[str, dict] = {}
         self._loc: dict[str, tuple] = {}
         self._mun: dict[str, tuple] = {}
+        self._cruz: dict[str, tuple] = {}
+        self._pc2c: dict[str, dict] = {}                 # R14: resultado por PointConstraint2 y fotograma
+        self._pc2e: dict[str, str | None] = {}           # R14: PointConstraint2 más cercano aguas arriba de un nodo (estructural)
+        self._pc2_en: set[str] = set()
         self._K = self._konstantes()
 
     # ------------------------------------------------------------ utilidades
@@ -117,6 +134,28 @@ class Evaluador:
         except ZeroDivisionError:
             return (1 / 9, 1 / 12, 2 / 9)
 
+    def pivote_implicito_x(self) -> float:
+        """C02: pivote implícito horizontal del READ en campos, ``c_x = 16·aY/aX − 12·nX/nY`` (0 con 4:3, 24, 24, 12; no depende de nZ).
+
+        Solo lo usa el modo ``harmony`` en la matriz del READ (no del PEG). El dibujo del READ sale además desplazado ``c_x`` campos en x sin escala ni giro:
+        eso es del render (quien dibuja), no de la matriz."""
+        m = self.e.metricas
+        aX, aY = m.get("unitAspectRatioX", 4.0), m.get("unitAspectRatioY", 3.0)
+        nX, nY = m.get("numberOfUnitsX", 24.0), m.get("numberOfUnitsY", 24.0)
+        try:
+            return 16 * aY / aX - 12 * nX / nY
+        except ZeroDivisionError:
+            return 0.0
+
+    def _sin_columna(self, ruta, camino) -> bool:
+        """C01 (trampa 1, medido): Harmony ignora la columna del pivote de un PEG y de todo atributo de un nodo CAMERA: vale el ``val``."""
+        n = self.e.nodos.get(ruta)
+        if n is None:
+            return False
+        if n.tipo == "CAMERA":
+            return True
+        return n.tipo == "PEG" and camino in ("pivot/x", "pivot/y")
+
     def _aviso(self, t):
         if t not in self.avisos:
             self.avisos.append(t)
@@ -127,7 +166,7 @@ class Evaluador:
     def _marco(self, f):
         if self._f != f:
             self._f = f
-            self._cc, self._loc, self._mun = {}, {}, {}
+            self._cc, self._loc, self._mun, self._pc2c = {}, {}, {}, {}
 
     def _fuente(self, ruta, camino, defecto):
         el = self.e.atributo_elem(ruta, *camino.split("/"))
@@ -139,7 +178,7 @@ class Evaluador:
         if k is None:
             k = defecto
         nombre = el.get("col")
-        if nombre:
+        if nombre and not self._sin_columna(ruta, camino):
             try:
                 col = self.e.columnas[nombre]
             except KeyError:
@@ -247,7 +286,7 @@ class Evaluador:
         if el is None:
             return None
         nombre = el.get("col")
-        if nombre:
+        if nombre and not self._sin_columna(r, camino):
             try:
                 col = self.e.columnas[nombre]
             except KeyError:
@@ -316,6 +355,278 @@ class Evaluador:
             act = sig
         return tuple(out)
 
+    def cruzados(self, ruta) -> tuple[tuple[str, str], ...]:
+        """Nodos que la cadena de ``ruta`` atraviesa SIN aplicar (R13): ``(ruta, tipo)`` de todo lo que R5 cruza aguas arriba por el puerto 0,
+        salvo la estructura (``GROUP``, ``MULTIPORT_*``), del más cercano al más lejano. Recorre la misma cadena que ``cadena``, hasta el final,
+        el corte (READ/COMPOSITE) o un ciclo. Vacío = la matriz no deja nada sin aplicar; no vacío = puede faltarle una deformación o un
+        constraint (CurveModule, BendyBoneModule, PointConstraint2...). No interpreta qué hace cada nodo."""
+        r = self._r(ruta)
+        if r in self._cruz:
+            return self._cruz[r]
+        out: list[tuple[str, str]] = []
+        vistos = {r}
+        act = self.e.fuente(r, 0)
+        while act:
+            s = act[0]
+            if s in vistos:
+                break
+            vistos.add(s)
+            n = self.e.nodos.get(s)
+            t = n.tipo if n is not None else ""
+            if t == "READ" or t == "COMPOSITE":
+                break
+            if t not in TRANSFORMADORES and t not in _ESTRUCTURA:
+                out.append((s, t))
+            act = self.e.fuente(s, 0)
+        self._cruz[r] = tuple(out)
+        return self._cruz[r]
+
+    def pc2_activo(self, ruta, f) -> bool:
+        """R14: ¿cambia el render un ``PointConstraint2`` en ``f``? Medido contra el juez: con la entrada 1 en la misma matriz mundo que la
+        entrada 0 (o ``active`` = 0) apagarlo no cambia el PNG; con las dos distintas, sí (el personaje se mueve 2-4 px). Sin entrada 1 o sin
+        matriz en alguna entrada: ``True`` (no se puede asegurar que no actúe). No dice CUÁNTO mueve: eso no está medido."""
+        d = self._pc2_calc(self._r(ruta), f)
+        est = d["estado"]
+        if est == "aplicado":
+            w0 = self._mundo(self.e.fuente(self._r(ruta), 0)[0], f)       # la matriz que daría el nodo transparente (R5, puerto 0)
+            return w0 is None or any(abs(a - b) > 1e-9 for fa, fb in zip(w0[0], d["mundo"][0]) for a, b in zip(fa, fb))
+        return est in ("sin_entrada", "sin_matriz", "singular", "ciclo", "parcial")     # no se puede asegurar que no actúe
+
+    # ------------------------------------------------------------ PointConstraint2 (R14)
+    def _pc2_entre(self, ruta) -> str | None:
+        """Primer ``PointConstraint2`` que la cadena de ``ruta`` cruza aguas arriba por el puerto 0 antes de llegar a un transformador, un READ o
+        un COMPOSITE (los transparentes se cruzan, como en ``_arriba``); ``None`` si no hay."""
+        if ruta in self._pc2e:
+            return self._pc2e[ruta]
+        res = None
+        vistos = {ruta}
+        act = self.e.fuente(ruta, 0)
+        while act:
+            r = act[0]
+            if r in vistos:
+                break
+            vistos.add(r)
+            n = self.e.nodos.get(r)
+            t = n.tipo if n is not None else ""
+            if t == "PointConstraint2":
+                res = r
+                break
+            if t in TRANSFORMADORES or t in ("READ", "COMPOSITE"):
+                break
+            act = self.e.fuente(r, 0)
+        self._pc2e[ruta] = res
+        return res
+
+    def _pc2_calc(self, r, f) -> dict:
+        """R14: lo que hace el ``PointConstraint2`` ``r`` en ``f``. ``estado``: ``aplicado`` (con ``mundo`` = (matriz, z, sesgo), ``s``, ``k``,
+        ``angulo_deg``, ``avisos`` de lo no medido), o el motivo por el que el nodo se cruza sin aplicar: ``apagado``, ``active0``, ``reposo_nulo``
+        (los dos pivotes de entrada en el mismo lugar: el nodo no actúa, medido), ``parcial`` (``active`` entre 0 y 100 o mayor: el efecto no es la
+        ley, no está cerrado), ``sin_entrada``, ``sin_matriz``, ``singular``, ``ciclo``."""
+        self._marco(f)
+        d = self._pc2c.get(r)
+        if d is None:
+            d = self._pc2c[r] = self._pc2_calcular(r, f)
+        return d
+
+    def _pc2_calcular(self, r, f) -> dict:
+        n = self.e.nodos.get(r)
+        if n is None or n.apagado:
+            return {"estado": "apagado"}
+        act = self.valor(r, "active", f)
+        act = 100.0 if not isinstance(act, float) else act
+        if act == 0.0:
+            return {"estado": "active0"}
+        if act != 100.0:
+            return {"estado": "parcial", "active": act}
+        e0, e1 = self.e.fuente(r, 0), self.e.fuente(r, 1)
+        if not e0 or not e1:
+            return {"estado": "sin_entrada"}
+        pp = self.valor(r, "primaryport", f)
+        izq = isinstance(pp, str) and "left" in pp.lower()
+        prim, otra = (e1[0], e0[0]) if izq else (e0[0], e1[0])
+        if r in self._pc2_en:
+            return {"estado": "ciclo"}
+        self._pc2_en.add(r)
+        try:
+            w_prim, w_otra = self._mundo(prim, f), self._mundo(otra, f)
+        finally:
+            self._pc2_en.discard(r)
+        if w_prim is None or w_otra is None:
+            return {"estado": "sin_matriz"}
+        e_prim = self._local(prim, f)[0]
+        if abs(e_prim[0][0] * e_prim[1][1] - e_prim[0][1] * e_prim[1][0]) < 1e-12:
+            return {"estado": "singular"}
+        pad = _mul(w_prim[0], _inv(e_prim))                      # P: todo lo que hay por encima de la entrada primaria
+        if abs(pad[0][0] * pad[1][1] - pad[0][1] * pad[1][0]) < 1e-12:
+            return {"estado": "singular"}
+        kx, ky, _ = self._K
+        cq = lambda ruta: (self._canales(ruta, f).get("pivote.x", 0.0) * kx, self._canales(ruta, f).get("pivote.y", 0.0) * ky)  # noqa: E731
+        q_prim, q_otra = cq(prim), cq(otra)
+        p_prim = _apl(e_prim, q_prim)
+        p_otra = _apl(_mul(_inv(pad), w_otra[0]), q_otra)
+        def num(atr, defecto):
+            v = self.valor(r, atr, f)
+            return v if isinstance(v, float) else defecto
+
+        vm, vmin, vmax = num("volumemod", 75.0), num("volumemin", 25.0), num("volumemax", 200.0)
+        ley = ley_dos_puntos(q_prim, q_otra, p_prim, p_otra, vm, vmin, vmax)
+        if ley is None:
+            return {"estado": "reposo_nulo"}
+        a, t = ley["A"], ley["t"]
+        local = ((a[0][0], a[0][1], t[0]), (a[1][0], a[1][1], t[1]))
+        avisos = []
+        for atr in ("smooth", "balance", "skewcontrol", "stretchmax", "stretchmin"):
+            v = num(atr, 0.0)
+            if v != 0.0:
+                avisos.append(f"{atr} = {v:g} no medido: la ley puede no valer")
+        if abs(w_prim[1]) > 1e-9 or abs(w_otra[1]) > 1e-9:
+            avisos.append("Z distinta de 0 en las entradas: 3D (flattentype) no medido")
+        return {"estado": "aplicado", "mundo": (_mul(pad, local), w_prim[1], w_prim[2]), "s": ley["s"], "k": ley["k"],
+                "angulo_deg": ley["angulo_deg"], "avisos": avisos}
+
+    def _pc2_aviso(self, s, f) -> list[str]:
+        """Avisos de R14 para un ``PointConstraint2`` cruzado por un READ (lista vacía = nada que decir)."""
+        d = self._pc2_calc(s, f)
+        est = d["estado"]
+        if est == "aplicado":
+            return [f"PointConstraint2 {s}: {a} (R14)" for a in d["avisos"]]
+        if est == "parcial":
+            return [f"PointConstraint2 con active = {d['active']:g} (fuera de 0 y 100) no aplicado: el efecto parcial no está cerrado: {s} (R14)"]
+        if est in ("sin_entrada", "sin_matriz", "singular", "ciclo"):
+            return [f"PointConstraint2 no aplicado ({est.replace('_', ' ')}): {s} (R14)"]
+        return []
+
+    # ------------------------------------------------------------ datos crudos de deformadores (R18-R20; sin modelo)
+    def atributos(self, ruta, f) -> dict[str, float | str | None]:
+        """Todos los atributos hoja de ``attrs`` del nodo, evaluados en ``f`` con R1 (columna con puntos, si no ``val``, si no ``defaultValue``):
+        ``{"offset/x": -1.51, "restlength0": 0.29, "influencetype": "INFINITE_INFLUENCE", ...}``. Sin interpretar ni completar con valores por
+        omisión que el archivo no trae. Omite ``drawing`` (lo da ``dibujo``/``ts_puerto``). Sirve para Offset, Curve, PointConstraint2,
+        DeformationComposite y cualquier otro tipo (R18). Una posición por trayectoria 3D sale con el ``val`` del campo, no evaluada."""
+        r = self._r(ruta)
+        n = self.e.nodos.get(r)
+        a = None if n is None else n.elem.find("attrs")
+        out: dict[str, float | str | None] = {}
+        if a is None:
+            return out
+
+        def rec(el, pre):
+            for c in el:
+                cam = f"{pre}/{c.tag}" if pre else c.tag
+                if cam == "drawing":
+                    continue
+                if c.get("val") is not None or c.get("defaultValue") is not None or c.get("col"):
+                    out[cam] = self.valor(r, cam, f)
+                if len(c):
+                    rec(c, cam)
+        rec(a, "")
+        return out
+
+    def ts_puerto(self, ruta, f) -> dict:
+        """Entrada activa de un ``TransformationSwitch`` en ``f`` (R19, observado en los archivos; medido solo en parte con escenas sintéticas el 30-11-2026: confirma la
+        selección por dibujo; la caída al 0 de un puerto sin cable y el apagado no están respaldados, ver docs/PROCEDENCIA.md): ``dibujo`` = nombre del
+        dibujo de su columna ``drawing/element`` en ``f``; ``puerto`` = K si ese nombre está en la lista ``transformationnames/transformationK``
+        (``"1;2;3;"``), si no 0. Apagado: 0. Si el puerto K no tiene cable, 0 y ``sin_cable=True``. En los rigs observados el puerto 0 trae el PEG y el
+        K el grupo de deformación «K», que sube hasta el mismo PEG: la matriz (R5, por el puerto 0) no cambia."""
+        r = self._r(ruta)
+        n = self.e.nodos.get(r)
+        dib = None
+        el = self.e.atributo_elem(r, "drawing", "element")
+        if el is not None and el.get("col"):
+            try:
+                col = self.e.columnas[el.get("col")]
+            except KeyError:
+                col = None
+            fn = getattr(col, "dibujo", None)
+            if fn is not None:
+                try:
+                    d = fn(f)
+                except Exception:  # noqa: BLE001
+                    d = None
+                dib = str(d[0]) if d else None
+        puerto, coincide = 0, False
+        tn = self.e.atributo_elem(r, "transformationnames")
+        if tn is not None and dib is not None:
+            for c in tn:
+                m = re.fullmatch(r"transformation(\d+)", c.tag)
+                if m and dib in [x for x in (c.get("val") or "").split(";") if x]:
+                    puerto, coincide = int(m.group(1)), True
+                    break
+        apag = bool(n.apagado) if n is not None else False
+        if apag:
+            puerto = 0
+        sin_cable = puerto != 0 and self.e.fuente(r, puerto) is None
+        if sin_cable:
+            puerto = 0
+        return {"puerto": puerto, "dibujo": dib, "coincide": coincide, "apagado": apag, "sin_cable": sin_cable}
+
+    def cadena_deformacion(self, ruta, f) -> dict:
+        """Cadena aguas arriba de ``ruta`` en ``f``, de la raíz a la punta (``ruta`` es la última fila), con todo lo que cruza (R20). Cada fila:
+        ``ruta, tipo, apagado, transforma`` (PEG/StaticConstraint), ``puerto`` (entrada del nodo siguiente, hacia la punta, por la que entra; ``None``
+        en la punta), ``salida`` (su puerto de salida) y, si tiene más de una entrada, ``entradas`` = [(puerto, fuente)]. Qué entrada se sigue:
+        ``TransformationSwitch`` = ``ts_puerto`` (la fila lleva ``ts``); nodo apagado = puerto 0; el resto, puerto 0. Termina en la raíz, en un READ o
+        COMPOSITE (corte de R5, que no entra en la lista) o en un ciclo; un COMPOSITE **apagado** se cruza por el puerto 0 (convención pedida por
+        pegcraft, sin medir aquí). ``fin``: ``"raiz"``, ``"corte"`` (con ``corte_en``) o ``"ciclo"``. No aplica ni modela nada."""
+        r = self._r(ruta)
+        filas: list[dict] = []
+        vistos: set[str] = set()
+        act, puerto_sig, salida = r, None, None
+        fin, corte_en = "raiz", None
+        while act:
+            if act in vistos:
+                fin = "ciclo"
+                break
+            vistos.add(act)
+            n = self.e.nodos.get(act)
+            t = n.tipo if n is not None else ""
+            apag = bool(n.apagado) if n is not None else False
+            if act != r and t in ("READ", "COMPOSITE") and not (t == "COMPOSITE" and apag):
+                fin, corte_en = "corte", act
+                break
+            fila: dict[str, Any] = {"ruta": act, "tipo": t, "apagado": apag, "transforma": t in TRANSFORMADORES,
+                                    "puerto": puerto_sig, "salida": salida}
+            ent = self.e.entradas(act)
+            if len(ent) > 1:
+                fila["entradas"] = [(p, self.e.fuente(act, p)) for p in sorted(ent)]
+            p = 0
+            if t == "TransformationSwitch":
+                fila["ts"] = self.ts_puerto(act, f)
+                p = fila["ts"]["puerto"]
+            filas.append(fila)
+            src = self.e.fuente(act, p)
+            if src is None:
+                break
+            act, salida, puerto_sig = src[0], src[1], p
+        filas.reverse()
+        return {"nodos": filas, "fin": fin, "corte_en": corte_en}
+
+    def entradas_mundo(self, ruta, f) -> dict[int, dict]:
+        """Por cada entrada con cable de ``ruta``: ``{puerto: {"fuente", "matriz", "z"}}`` con la matriz mundo (en campos, como ``nodos``) y la Z del
+        nodo fuente en ``f``; ``matriz=None`` si su cadena se corta. Para ``PointConstraint2`` (con ``pc2_activo`` y ``atributos``) y cualquier nodo
+        de varias entradas. Solo lee: no dice qué hace el nodo con ellas."""
+        r = self._r(ruta)
+        out: dict[int, dict] = {}
+        for p in sorted(self.e.entradas(r)):
+            src = self.e.fuente(r, p)
+            if src is None:
+                out[p] = {"fuente": None, "matriz": None, "z": None}
+                continue
+            w = self._mundo(src[0], f)
+            out[p] = {"fuente": src[0], "matriz": None if w is None else [list(x) for x in self._a_campos(w[0])],
+                      "z": None if w is None else w[1]}
+        return out
+
+    def kinematic(self, ruta, f) -> dict:
+        """De qué cuelga un ``KinematicOutputModule`` en ``f``: ``cadena`` = ``cadena_deformacion`` del nodo (siguiendo el ``TransformationSwitch``
+        activo) y ``punta`` = el deformador más cercano aguas arriba (Curve, Offset, DeformationComposite, BendyBone...; ``None`` si no hay). R15
+        sigue avisando en ``nodos``. No dice dónde queda la punta deformada: eso es el modelo, que hace quien dibuja."""
+        c = self.cadena_deformacion(ruta, f)
+        punta = None
+        for fila in reversed(c["nodos"][:-1]):
+            if fila["tipo"] not in TRANSFORMADORES | _ESTRUCTURA | {"TransformationSwitch", "PointConstraint2", "COMPOSITE"}:
+                punta = fila["ruta"]
+                break
+        return {"cadena": c, "punta": punta}
+
     def _cortada(self, ruta) -> bool:
         act = ruta
         while True:
@@ -329,10 +640,10 @@ class Evaluador:
     # ------------------------------------------------------------ matriz y Z
     def _apagado_transforma(self, ruta) -> bool:
         n = self.e.nodos.get(ruta)
-        return n is not None and n.apagado and n.tipo == "PEG" and self.peg_apagado == "identidad"     # A4-01 (A7b-03), A8-02
+        return n is not None and n.apagado and n.tipo == "PEG"     # A4-01 (A7b-03), A8-02
 
     def _local(self, ruta, f):
-        """(matriz local, z local, sesgo no nulo) en el espacio del modo."""
+        """(matriz local, z local, sesgo no nulo) en el espacio de matriz."""
         self._marco(f)
         t = self._loc.get(ruta)
         if t is not None:
@@ -352,17 +663,19 @@ class Evaluador:
             hay_sesgo = abs(sk) > 1e-9
             vx, vy = c.get("pivote.x", 0.0), c.get("pivote.y", 0.0)
             co, si = math.cos(th), math.sin(th)
-            # lineal = R·S (paridad: R4 ignora el sesgo, P41) o R·K·S (harmony, A4-05)
-            if self.modo == "harmony" and hay_sesgo:
+            # lineal = R·K·S (A4-05); sin sesgo, R·S
+            if hay_sesgo:
                 ks = math.radians(sk)
                 k00, k01, k11 = 1.0, math.sin(ks), math.cos(ks)
                 a00, a01, a10, a11 = co, co * k01 - si * k11, si, si * k01 + co * k11
             else:
                 a00, a01, a10, a11 = co, -si, si, co
             L = ((a00 * sx, a01 * sy), (a10 * sx, a11 * sy))
-            if self.modo == "harmony":                    # A4-02: posición, offset y pivote se escalan por K antes de componer
-                kx, ky, _ = self._K
-                px, py, vx, vy = px * kx, py * ky, vx * kx, vy * ky
+            # A4-02: posición, offset y pivote se escalan por K antes de componer
+            if tipo == "READ":
+                vx += self.pivote_implicito_x()           # C02: el READ pivota además en (c_x, 0) campos; el PEG no
+            kx, ky, _ = self._K
+            px, py, vx, vy = px * kx, py * ky, vx * kx, vy * ky
             tx = px + vx - (L[0][0] * vx + L[0][1] * vy)
             ty = py + vy - (L[1][0] * vx + L[1][1] * vy)
             t = (((L[0][0], L[0][1], tx), (L[1][0], L[1][1], ty)), pz, hay_sesgo)
@@ -384,9 +697,15 @@ class Evaluador:
                 base = self._mun[act]
                 break
             pila.append(act)
+            pc = self._pc2_entre(act)
+            if pc is not None:                                   # R14: un PointConstraint2 que actúa REEMPLAZA lo que hay por encima de él
+                d = self._pc2_calc(pc, f)
+                if d["estado"] == "aplicado":
+                    base = d["mundo"]
+                    break
             est, sig = self._arriba(act)
             if est == _CORTE:
-                # R5 (paridad, P42/P43; sin medir en Harmony): la cadena termina en el READ/COMPOSITE (no lo cruza). Solo un nodo sin ningún transformador
+                # R5 (P42/P43; sin medir en Harmony): la cadena termina en el READ/COMPOSITE (no lo cruza). Solo un nodo sin ningún transformador
                 # propio ni aguas arriba (un READ cuya entrada es un COMPOSITE/READ) queda sin matriz.
                 n = self.e.nodos.get(act)
                 if n is None or n.tipo not in TRANSFORMADORES:
@@ -409,9 +728,7 @@ class Evaluador:
         return self._mun[ruta]
 
     def _a_campos(self, m):
-        """Matriz de espacio de matriz a campos: F = D⁻¹·M·D (A4-02, A7b-01); en paridad ya está en campos."""
-        if self.modo != "harmony":
-            return m
+        """Matriz de espacio de matriz a campos: F = D⁻¹·M·D (A4-02, A7b-01)."""
         kx, ky, _ = self._K
         return ((m[0][0], m[0][1] * ky / kx, m[0][2] / kx), (m[1][0] * kx / ky, m[1][1], m[1][2] / ky))
 
@@ -424,8 +741,18 @@ class Evaluador:
         else:
             m, z, sk = w
             matriz = [list(x) for x in self._a_campos(m)]
-            if sk and self.modo == "paridad":
-                avisos.append("sesgo en la cadena: no se considera en la matriz (R4)")
+        forma: list[str] = []
+        for s, t in self.cruzados(ruta):
+            if t == "PointConstraint2":
+                avisos.extend(self._pc2_aviso(s, f))
+            elif t == "KinematicOutputModule":
+                avisos.append(f"KinematicOutputModule no aplicado: la matriz no sigue la deformación de la que cuelga: {s} (R15)")
+            elif t in _FORMA:
+                forma.append(s)
+            elif t not in _SIN_AVISO:
+                avisos.append(f"{t} sin regla, cruzado por el puerto 0: {s} (R17)")
+        if forma:
+            avisos.append(f"deformación de la forma no aplicada: {len(forma)} CurveModule/OffsetModule, el más cercano {forma[0]} (R16)")
         return {"ruta": ruta, "tipo": n.tipo, "padre": None if n.grupo == RAIZ else n.grupo[len(RAIZ) + 1:], "apagado": bool(n.apagado),
                 "dibujable": not self.e.apagado_efectivo(ruta),   # A4-04, A7b-04
                 "matriz": matriz, "z": z, "dibujo": dibujo_str, "avisos": avisos}
@@ -454,7 +781,7 @@ class Evaluador:
     # ------------------------------------------------------------ volcado y dibujo
     def volcar_peg(self, ruta, desde, hasta) -> list[dict]:
         """Posición, escala y rotación de un PEG en cada fotograma de ``desde`` a ``hasta`` (inclusive).
-        Con ``peg_apagado="identidad"`` un PEG apagado vuelca la identidad (posición 0, escala 1, rotación 0): también el PEG de cámara (A8-02)."""
+        Un PEG apagado vuelca la identidad (posición 0, escala 1, rotación 0): también el PEG de cámara (A8-02)."""
         r = self._r(ruta)
         out = []
         ident = self._apagado_transforma(r)

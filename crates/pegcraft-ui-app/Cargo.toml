@@ -1,0 +1,19 @@
+[package]
+name = "pegcraft-ui-app"
+version = "0.1.0"
+edition = "2021"
+description = "Ejecutable de la interfaz de estudio: elige el backend (sintetico o un documento scene_ir) y abre el shell"
+license = "MIT OR Apache-2.0"
+
+[[bin]]
+name = "pegcraft-estudio"
+path = "src/main.rs"
+
+[dependencies]
+pegcraft-ui-contract = { path = "../pegcraft-ui-contract" }
+pegcraft-ui-shell = { path = "../pegcraft-ui-shell" }
+pegcraft-ui-mock = { path = "../pegcraft-ui-mock" }
+pegcraft-ui-ir = { path = "../pegcraft-ui-ir" }
+
+[dev-dependencies]
+egui = { version = "0.37", default-features = false }

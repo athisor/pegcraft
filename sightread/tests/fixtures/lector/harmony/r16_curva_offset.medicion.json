@@ -1,0 +1,705 @@
+{
+ "estado": "medido",
+ "origen": "harmony",
+ "version_harmony": "24.0.2 build 23443",
+ "fecha": "2026-11-30",
+ "metodo": "Escena creada por Harmony 24.0.2 (-batch) a partir de una copia de una escena vacia guardada por el usuario: el contenido (la red de nodos de `grafo`) se agrego con la API de scripting de Harmony, que escribe la escena; se le quito el bloque `metas` (guias vacias) para este repositorio. Lectura: node.getMatrix por nodo y render a PNG con alfa de 1920x1080 en el cuadro 1 (60 px por campo en x, 45 en y)",
+ "cadenas": {
+  "e": "control: PEG -> READ",
+  "dc": "PEG -> DeformationComposite -> READ (sin deformadores)",
+  "oa": "PEG -> Offset(omision) -> DC -> READ",
+  "ob": "PEG -> Offset(offset.x=4) -> DC -> READ",
+  "ob_ap": "como ob con el Offset apagado",
+  "ca": "PEG -> Offset(omision) -> Curve(omision) -> DC -> READ",
+  "cb": "PEG -> Offset(omision) -> Curve(offset.x=9) -> DC -> READ",
+  "oc": "PEG -> Offset(offset.x=4) -> Curve(omision) -> DC -> READ",
+  "oc_ap": "como oc con el Offset apagado",
+  "od": "PEG -> Offset(orientation=30) -> Curve(omision) -> DC -> READ",
+  "cb_ap": "como cb con el Curve apagado"
+ },
+ "render": {
+  "e": {
+   "sha256": "826b4e23e498c7c99dfe843c7f6099991b9f3e4ef87ef8f9c786548bce7c6af5",
+   "tam": [
+    1920,
+    1080
+   ],
+   "px_opacos": 6414,
+   "caja": [
+    789,
+    278,
+    1251,
+    624
+   ],
+   "activo": {
+    "R_e": true,
+    "P_e": true
+   },
+   "px_distintos_del_control": 0
+  },
+  "dc": {
+   "sha256": "826b4e23e498c7c99dfe843c7f6099991b9f3e4ef87ef8f9c786548bce7c6af5",
+   "tam": [
+    1920,
+    1080
+   ],
+   "px_opacos": 6414,
+   "caja": [
+    789,
+    278,
+    1251,
+    624
+   ],
+   "activo": {
+    "R_dc": true,
+    "P_dc": true,
+    "DC_dc": true
+   },
+   "px_distintos_del_control": 0
+  },
+  "oa": {
+   "sha256": "17e262da559153a4a4b086e8b7f98a63f431efb07034460e5000b2777d7a5f8e",
+   "tam": [
+    1920,
+    1080
+   ],
+   "px_opacos": 0,
+   "caja": null,
+   "activo": {
+    "R_oa": true,
+    "P_oa": true,
+    "O_oa": true,
+    "DC_oa": true
+   },
+   "px_distintos_del_control": 7098
+  },
+  "ob": {
+   "sha256": "17e262da559153a4a4b086e8b7f98a63f431efb07034460e5000b2777d7a5f8e",
+   "tam": [
+    1920,
+    1080
+   ],
+   "px_opacos": 0,
+   "caja": null,
+   "activo": {
+    "R_ob": true,
+    "P_ob": true,
+    "O_ob": true,
+    "DC_ob": true
+   },
+   "px_distintos_del_control": 7098
+  },
+  "ob_ap": {
+   "sha256": "17e262da559153a4a4b086e8b7f98a63f431efb07034460e5000b2777d7a5f8e",
+   "tam": [
+    1920,
+    1080
+   ],
+   "px_opacos": 0,
+   "caja": null,
+   "activo": {
+    "R_ob_ap": true,
+    "P_ob_ap": true,
+    "O_ob_ap": false,
+    "DC_ob_ap": true
+   },
+   "px_distintos_del_control": 7098
+  },
+  "ca": {
+   "sha256": "555a8d777c58b335747bd087334b0a29bf6986fd0fe7e49b1ce71affe81ee61b",
+   "tam": [
+    1920,
+    1080
+   ],
+   "px_opacos": 6414,
+   "caja": [
+    789,
+    278,
+    1251,
+    624
+   ],
+   "activo": {
+    "R_ca": true,
+    "P_ca": true,
+    "O_ca": true,
+    "C_ca": true,
+    "DC_ca": true
+   },
+   "px_distintos_del_control": 0
+  },
+  "cb": {
+   "sha256": "87e3b28643dc9895cddda92eb0aac8231aa4e3138f19fee2af09a9f939aae563",
+   "tam": [
+    1920,
+    1080
+   ],
+   "px_opacos": 7426,
+   "caja": [
+    789,
+    278,
+    1293,
+    624
+   ],
+   "activo": {
+    "R_cb": true,
+    "P_cb": true,
+    "O_cb": true,
+    "C_cb": true,
+    "DC_cb": true
+   },
+   "px_distintos_del_control": 4077
+  },
+  "oc": {
+   "sha256": "4cb25d44a6a9438ba56955c0f689088e88c5261f59b9725f9d52f02dc40e03e8",
+   "tam": [
+    1920,
+    1080
+   ],
+   "px_opacos": 6414,
+   "caja": [
+    969,
+    278,
+    1431,
+    624
+   ],
+   "activo": {
+    "R_oc": true,
+    "P_oc": true,
+    "O_oc": true,
+    "C_oc": true,
+    "DC_oc": true
+   },
+   "px_distintos_del_control": 9698
+  },
+  "oc_ap": {
+   "sha256": "555a8d777c58b335747bd087334b0a29bf6986fd0fe7e49b1ce71affe81ee61b",
+   "tam": [
+    1920,
+    1080
+   ],
+   "px_opacos": 6414,
+   "caja": [
+    789,
+    278,
+    1251,
+    624
+   ],
+   "activo": {
+    "R_oc_ap": true,
+    "P_oc_ap": true,
+    "O_oc_ap": false,
+    "C_oc_ap": true,
+    "DC_oc_ap": true
+   },
+   "px_distintos_del_control": 0
+  },
+  "od": {
+   "sha256": "e531a27a9c67d2179d377588a28d6adc888bad2022b58f007e84504fabc0fafa",
+   "tam": [
+    1920,
+    1080
+   ],
+   "px_opacos": 6601,
+   "caja": [
+    733,
+    252,
+    1293,
+    752
+   ],
+   "activo": {
+    "R_od": true,
+    "P_od": true,
+    "O_od": true,
+    "C_od": true,
+    "DC_od": true
+   },
+   "px_distintos_del_control": 13981
+  },
+  "cb_ap": {
+   "sha256": "555a8d777c58b335747bd087334b0a29bf6986fd0fe7e49b1ce71affe81ee61b",
+   "tam": [
+    1920,
+    1080
+   ],
+   "px_opacos": 6414,
+   "caja": [
+    789,
+    278,
+    1251,
+    624
+   ],
+   "activo": {
+    "R_cb_ap": true,
+    "P_cb_ap": true,
+    "O_cb_ap": true,
+    "C_cb_ap": false,
+    "DC_cb_ap": true
+   },
+   "px_distintos_del_control": 0
+  }
+ },
+ "matriz_READ_igual_a_la_del_control": {
+  "e": true,
+  "dc": true,
+  "oa": true,
+  "ob": true,
+  "ob_ap": true,
+  "ca": true,
+  "cb": true,
+  "oc": true,
+  "oc_ap": true,
+  "od": true,
+  "cb_ap": true
+ },
+ "px_por_campo": "60 en x, 45 en y (1920x1080, 4:3)",
+ "nota": "offset.X y orientation son atributos del nodo; el reposo del Offset es offset.X=1 y el de la Curve offset.X=6",
+ "grafo": {
+  "nodos": [
+   {
+    "n": "P_e",
+    "t": "PEG",
+    "a": {
+     "POSITION.X": 2,
+     "POSITION.Y": 1
+    }
+   },
+   {
+    "n": "P_dc",
+    "t": "PEG",
+    "a": {
+     "POSITION.X": 2,
+     "POSITION.Y": 1
+    }
+   },
+   {
+    "n": "DC_dc",
+    "t": "DeformationCompositeModule",
+    "a": {}
+   },
+   {
+    "n": "P_oa",
+    "t": "PEG",
+    "a": {
+     "POSITION.X": 2,
+     "POSITION.Y": 1
+    }
+   },
+   {
+    "n": "O_oa",
+    "t": "OffsetModule",
+    "a": {}
+   },
+   {
+    "n": "DC_oa",
+    "t": "DeformationCompositeModule",
+    "a": {}
+   },
+   {
+    "n": "P_ob",
+    "t": "PEG",
+    "a": {
+     "POSITION.X": 2,
+     "POSITION.Y": 1
+    }
+   },
+   {
+    "n": "O_ob",
+    "t": "OffsetModule",
+    "a": {
+     "offset.X": 4
+    }
+   },
+   {
+    "n": "DC_ob",
+    "t": "DeformationCompositeModule",
+    "a": {}
+   },
+   {
+    "n": "P_ob_ap",
+    "t": "PEG",
+    "a": {
+     "POSITION.X": 2,
+     "POSITION.Y": 1
+    }
+   },
+   {
+    "n": "O_ob_ap",
+    "t": "OffsetModule",
+    "a": {
+     "offset.X": 4
+    }
+   },
+   {
+    "n": "DC_ob_ap",
+    "t": "DeformationCompositeModule",
+    "a": {}
+   },
+   {
+    "n": "P_ca",
+    "t": "PEG",
+    "a": {
+     "POSITION.X": 2,
+     "POSITION.Y": 1
+    }
+   },
+   {
+    "n": "O_ca",
+    "t": "OffsetModule",
+    "a": {}
+   },
+   {
+    "n": "C_ca",
+    "t": "CurveModule",
+    "a": {}
+   },
+   {
+    "n": "DC_ca",
+    "t": "DeformationCompositeModule",
+    "a": {}
+   },
+   {
+    "n": "P_cb",
+    "t": "PEG",
+    "a": {
+     "POSITION.X": 2,
+     "POSITION.Y": 1
+    }
+   },
+   {
+    "n": "O_cb",
+    "t": "OffsetModule",
+    "a": {}
+   },
+   {
+    "n": "C_cb",
+    "t": "CurveModule",
+    "a": {
+     "offset.X": 9
+    }
+   },
+   {
+    "n": "DC_cb",
+    "t": "DeformationCompositeModule",
+    "a": {}
+   },
+   {
+    "n": "P_oc",
+    "t": "PEG",
+    "a": {
+     "POSITION.X": 2,
+     "POSITION.Y": 1
+    }
+   },
+   {
+    "n": "O_oc",
+    "t": "OffsetModule",
+    "a": {
+     "offset.X": 4
+    }
+   },
+   {
+    "n": "C_oc",
+    "t": "CurveModule",
+    "a": {}
+   },
+   {
+    "n": "DC_oc",
+    "t": "DeformationCompositeModule",
+    "a": {}
+   },
+   {
+    "n": "P_oc_ap",
+    "t": "PEG",
+    "a": {
+     "POSITION.X": 2,
+     "POSITION.Y": 1
+    }
+   },
+   {
+    "n": "O_oc_ap",
+    "t": "OffsetModule",
+    "a": {
+     "offset.X": 4
+    }
+   },
+   {
+    "n": "C_oc_ap",
+    "t": "CurveModule",
+    "a": {}
+   },
+   {
+    "n": "DC_oc_ap",
+    "t": "DeformationCompositeModule",
+    "a": {}
+   },
+   {
+    "n": "P_od",
+    "t": "PEG",
+    "a": {
+     "POSITION.X": 2,
+     "POSITION.Y": 1
+    }
+   },
+   {
+    "n": "O_od",
+    "t": "OffsetModule",
+    "a": {
+     "orientation": 30
+    }
+   },
+   {
+    "n": "C_od",
+    "t": "CurveModule",
+    "a": {}
+   },
+   {
+    "n": "DC_od",
+    "t": "DeformationCompositeModule",
+    "a": {}
+   },
+   {
+    "n": "P_cb_ap",
+    "t": "PEG",
+    "a": {
+     "POSITION.X": 2,
+     "POSITION.Y": 1
+    }
+   },
+   {
+    "n": "O_cb_ap",
+    "t": "OffsetModule",
+    "a": {}
+   },
+   {
+    "n": "C_cb_ap",
+    "t": "CurveModule",
+    "a": {
+     "offset.X": 9
+    }
+   },
+   {
+    "n": "DC_cb_ap",
+    "t": "DeformationCompositeModule",
+    "a": {}
+   }
+  ],
+  "enlaces": [
+   [
+    "P_e",
+    0,
+    "R_e",
+    0
+   ],
+   [
+    "P_dc",
+    0,
+    "DC_dc",
+    0
+   ],
+   [
+    "DC_dc",
+    0,
+    "R_dc",
+    0
+   ],
+   [
+    "P_oa",
+    0,
+    "O_oa",
+    0
+   ],
+   [
+    "O_oa",
+    0,
+    "DC_oa",
+    0
+   ],
+   [
+    "DC_oa",
+    0,
+    "R_oa",
+    0
+   ],
+   [
+    "P_ob",
+    0,
+    "O_ob",
+    0
+   ],
+   [
+    "O_ob",
+    0,
+    "DC_ob",
+    0
+   ],
+   [
+    "DC_ob",
+    0,
+    "R_ob",
+    0
+   ],
+   [
+    "P_ob_ap",
+    0,
+    "O_ob_ap",
+    0
+   ],
+   [
+    "O_ob_ap",
+    0,
+    "DC_ob_ap",
+    0
+   ],
+   [
+    "DC_ob_ap",
+    0,
+    "R_ob_ap",
+    0
+   ],
+   [
+    "P_ca",
+    0,
+    "O_ca",
+    0
+   ],
+   [
+    "O_ca",
+    0,
+    "C_ca",
+    0
+   ],
+   [
+    "C_ca",
+    0,
+    "DC_ca",
+    0
+   ],
+   [
+    "DC_ca",
+    0,
+    "R_ca",
+    0
+   ],
+   [
+    "P_cb",
+    0,
+    "O_cb",
+    0
+   ],
+   [
+    "O_cb",
+    0,
+    "C_cb",
+    0
+   ],
+   [
+    "C_cb",
+    0,
+    "DC_cb",
+    0
+   ],
+   [
+    "DC_cb",
+    0,
+    "R_cb",
+    0
+   ],
+   [
+    "P_oc",
+    0,
+    "O_oc",
+    0
+   ],
+   [
+    "O_oc",
+    0,
+    "C_oc",
+    0
+   ],
+   [
+    "C_oc",
+    0,
+    "DC_oc",
+    0
+   ],
+   [
+    "DC_oc",
+    0,
+    "R_oc",
+    0
+   ],
+   [
+    "P_oc_ap",
+    0,
+    "O_oc_ap",
+    0
+   ],
+   [
+    "O_oc_ap",
+    0,
+    "C_oc_ap",
+    0
+   ],
+   [
+    "C_oc_ap",
+    0,
+    "DC_oc_ap",
+    0
+   ],
+   [
+    "DC_oc_ap",
+    0,
+    "R_oc_ap",
+    0
+   ],
+   [
+    "P_od",
+    0,
+    "O_od",
+    0
+   ],
+   [
+    "O_od",
+    0,
+    "C_od",
+    0
+   ],
+   [
+    "C_od",
+    0,
+    "DC_od",
+    0
+   ],
+   [
+    "DC_od",
+    0,
+    "R_od",
+    0
+   ],
+   [
+    "P_cb_ap",
+    0,
+    "O_cb_ap",
+    0
+   ],
+   [
+    "O_cb_ap",
+    0,
+    "C_cb_ap",
+    0
+   ],
+   [
+    "C_cb_ap",
+    0,
+    "DC_cb_ap",
+    0
+   ],
+   [
+    "DC_cb_ap",
+    0,
+    "R_cb_ap",
+    0
+   ]
+  ]
+ }
+}

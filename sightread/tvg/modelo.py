@@ -17,8 +17,35 @@ def _hex_id(b, pos):
     return "%016x" % struct.unpack_from("<Q", b, pos)[0]
 
 
+def _degradado(cuerpo, tipo):
+    """Cuerpo de un TCGC -> {"tipo", "paradas"} o None si no es coherente.  # GR08
+    tipo (u32 antes del tag): 1 lineal, 2 radial. Cuerpo = u32 n + n x (f64 pos 0..1, RGBA); mide 4 + 12 n."""
+    if tipo not in (1, 2) or len(cuerpo) < 4:
+        return None
+    n = struct.unpack_from("<I", cuerpo, 0)[0]
+    if len(cuerpo) != 4 + 12 * n:
+        return None
+    paradas = []
+    for k in range(n):
+        p = 4 + 12 * k
+        paradas.append((struct.unpack_from("<d", cuerpo, p)[0], tuple(cuerpo[p + 8:p + 12])))
+    return {"tipo": "lineal" if tipo == 1 else "radial", "paradas": paradas}
+
+
+def _textura(cuerpo):
+    """Cuerpo de un TCTC -> {"ancho", "alto", "rgba"} o None si no es coherente.  # TX02
+    Registro = TCTC + u32 L (el largo del cuerpo, L = n + 19) + cuerpo; cuerpo = u8 cero + u32 n + u32 ancho + u32 alto + u32 bpp (= 32) + u16 cero + n bytes de pixeles.
+    Pixeles RGBA de 8 bit, alfa recto (no premultiplicado), fila 0 arriba. Solo se acepta si n = ancho x alto x 4 y el cuerpo mide 19 + n."""
+    if len(cuerpo) < 19:
+        return None
+    n, ancho, alto, bpp = struct.unpack_from("<4I", cuerpo, 1)
+    if bpp != 32 or ancho == 0 or alto == 0 or n != ancho * alto * 4 or len(cuerpo) != 19 + n:
+        return None
+    return {"ancho": ancho, "alto": alto, "rgba": bytes(cuerpo[19:])}
+
+
 def leer_paleta(carga, d1):
-    """TPAL -> {id_hex16: {nombre, rgba, paleta}}; rgba = None en las entradas de textura.  # TVG-v1 §4, CENSO-13"""
+    """TPAL -> {id_hex16: {nombre, rgba, paleta}}; rgba = None en las entradas de textura (con `textura` = la imagen si el TCTC es legible, TX02).  # TVG-v1 §4, CENSO-13"""
     out = {}
     if len(carga) < 4:
         return out
@@ -26,12 +53,14 @@ def leer_paleta(carga, d1):
     pos = 4
     for _ in range(k):
         kind = carga[pos]
-        if kind == 0x79:         # 79 00 + u32 subtipo (0 = solido: TCSC; 1 = degradado: TCGC, CENSO-13)
+        degradado = textura = None
+        if kind == 0x79:        # 79 00 + u32 subtipo (0 = solido: TCSC; 1 = degradado: TCGC, CENSO-13)
             etq, i, f = leer_registro(carga, pos + 6, d1)
             if etq == b"TCSC" and f - i >= 4:
                 rgba, tipo = tuple(carga[i:i + 4]), "solido"   # TCSC 01 04 R G B A: forma F=1 de 4 B
             elif etq == b"TCGC":
-                rgba, tipo = None, "degradado"   # las paradas y la matriz estan en la .plt y el TGCO
+                rgba, tipo = None, "degradado"   # la matriz esta en el TGCO; tipo y paradas, en "degradado" (GR08)
+                degradado = _degradado(bytes(carga[i:f]), u32(carga, pos + 2))
             else:
                 raise TvgIlegible(f"se esperaba TCSC o TCGC y hay {etq!r}")
         elif kind == 0x7C:       # textura (CENSO-13): 7c 00 + registro TCTC (imagen, no se decodifica) + TCID
@@ -39,6 +68,7 @@ def leer_paleta(carga, d1):
             if etq != b"TCTC":
                 raise TvgIlegible(f"se esperaba TCTC y hay {etq!r}")
             rgba, tipo = None, "textura"
+            textura = _textura(carga[i:f])                      # TX02: la imagen, o None si el registro no es coherente
         else:
             raise TvgIlegible(f"tipo de entrada {kind:#x} desconocido")
         pos = f
@@ -51,16 +81,26 @@ def leer_paleta(carga, d1):
         cid = _hex_id(carga, q)
         lp = u32(carga, q + 8)
         pal = carga[q + 12:q + 12 + 2 * lp].decode("utf-16-le", "replace")
-        out.setdefault(cid, {"nombre": nombre, "rgba": rgba, "paleta": pal, "tipo": tipo})
+        entrada = {"nombre": nombre, "rgba": rgba, "paleta": pal, "tipo": tipo}
+        if degradado is not None:
+            entrada["degradado"] = degradado
+        if textura is not None:
+            entrada["textura"] = textura
+        out.setdefault(cid, entrada)
         pos = f
     return out
 
 
 def _id_tgco(cuerpo):
-    # TGCO de 66 B: el id esta 17 B antes del final (TVG-v1 §3.5); en 114 B tambien en [49:57] (CENSO-2)
-    if len(cuerpo) < 57:
+    # TGCO de 66 B: el id esta 17 B antes del final (TVG-v1 §3.5); en 114 B tambien en [49:57] (CENSO-2).
+    # CENSO-R1: el byte 0 dice si siguen 6 doubles de matriz (1) o no (0). Sin matriz el TGCO mide 18 B y el id va en [1:9]
+    # (visto en un relleno de textura: el id es el de la entrada de textura de la paleta del propio dibujo).
+    if not cuerpo or cuerpo[0] not in (0, 1):
+        raise TvgIlegible(f"TGCO de {len(cuerpo)} B con byte 0 = {cuerpo[0] if cuerpo else None}")
+    pos = 49 if cuerpo[0] == 1 else 1
+    if len(cuerpo) < pos + 8:
         raise TvgIlegible(f"TGCO de {len(cuerpo)} B")
-    return _hex_id(cuerpo, 49)
+    return _hex_id(cuerpo, pos)
 
 
 def _ranura(b, p, d1, objs, ctx):

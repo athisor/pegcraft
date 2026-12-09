@@ -1,0 +1,159 @@
+{
+ "id": "GRF08",
+ "titulo": "lineal con 12 paradas pedidas: quedan las 8 primeras",
+ "tipo": "linear",
+ "paradas_harmony": [
+  [
+   0,
+   0,
+   0,
+   0,
+   255
+  ],
+  [
+   0.09090909361839294,
+   214,
+   220,
+   164,
+   255
+  ],
+  [
+   0.1818181872367859,
+   231,
+   222,
+   251,
+   255
+  ],
+  [
+   0.27272728085517883,
+   35,
+   4,
+   220,
+   255
+  ],
+  [
+   0.3636363744735718,
+   192,
+   217,
+   85,
+   255
+  ],
+  [
+   0.4545454680919647,
+   244,
+   224,
+   89,
+   255
+  ],
+  [
+   0.5454545617103577,
+   71,
+   8,
+   222,
+   255
+  ],
+  [
+   0.6363636255264282,
+   167,
+   215,
+   250,
+   255
+  ]
+ ],
+ "peg": {
+  "escala_x": 1,
+  "escala_y": 1,
+  "giro_grados": 0
+ },
+ "marco_y_compensacion": {
+  "marco": {
+   "ox": -500,
+   "oy": 0.0,
+   "xx": 1000,
+   "yy": 1000
+  },
+  "media_celda_px_imagen": [
+   -0.5,
+   0.5
+  ],
+  "delta_local": [
+   0.001157,
+   -0.001154
+  ]
+ },
+ "recorte_en_lienzo_1920x1080": [
+  737,
+  403,
+  1183,
+  677
+ ],
+ "comparar": {
+  "solo_interior": true,
+  "margen_px_del_borde": 3,
+  "tolerancia_8bit_color": 2,
+  "tolerancia_8bit_alfa": 2,
+  "nota": "el color de un pixel con alfa <= 8 no se compara (no esta definido en alfa straight)"
+ },
+ "error_medido_evaluacion_propia_vs_harmony": {
+  "color_max": 1.45,
+  "alfa_max": 0.0,
+  "media": 0.182,
+  "pixeles": 108204
+ },
+ "error_si_se_omite_la_media_celda": {
+  "color_max": 4.22,
+  "alfa_max": 0.0
+ },
+ "muestras_rgba": [
+  {
+   "x": 89,
+   "y": 137,
+   "rgba": [
+    214,
+    203,
+    248,
+    255
+   ]
+  },
+  {
+   "x": 178,
+   "y": 137,
+   "rgba": [
+    210,
+    219,
+    86,
+    255
+   ]
+  },
+  {
+   "x": 223,
+   "y": 137,
+   "rgba": [
+    157,
+    116,
+    155,
+    255
+   ]
+  },
+  {
+   "x": 267,
+   "y": 137,
+   "rgba": [
+    131,
+    136,
+    239,
+    255
+   ]
+  },
+  {
+   "x": 356,
+   "y": 137,
+   "rgba": [
+    167,
+    215,
+    250,
+    255
+   ]
+  }
+ ]
+}

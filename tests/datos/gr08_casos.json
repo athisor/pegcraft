@@ -1,0 +1,3687 @@
+{
+ "version": 1,
+ "fuente": "Harmony Premium 24.0.2 -batch, medido el 2026-12-01",
+ "marco_de_prueba": {
+  "M": [
+   [
+    15.557416973154204,
+    3983.878857863535
+   ],
+   [
+    -3983.878857863534,
+    15.557416973154204
+   ]
+  ],
+  "o": [
+   209.39728,
+   -1204.4047
+  ],
+  "regla": "GR05b: p = (u,v)*M + o; lineal t = u; radial t = sqrt(u^2+v^2); (u,v) = (p-o)*M^-1",
+  "lienzo": "1920x1080; punto de muestra del pixel (i,j): X=(i-960)/k, Y=(540-(j+1))/k (GR03, sin giro ni espejo); k = 0.28806 px por unidad",
+  "forma": "rectangulo relleno que cubre todo el lienzo"
+ },
+ "nota": "Cada caso: un rectangulo con relleno de degradado cuyo id se resuelve segun las paletas dadas. rgba_harmony = color leido del render en la muestra; con alfa 0 el RGB no cuenta.",
+ "casos": [
+  {
+   "id": "GRP01",
+   "prueba": "Paleta de escena con la fila del degradado = TCGC del .tvg (control).",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         0,
+         186,
+         225,
+         252,
+         255
+        ],
+        [
+         100,
+         114,
+         168,
+         237,
+         255
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tcgc_del_tvg": {
+    "tipo": 1,
+    "paradas": [
+     [
+      0,
+      186,
+      225,
+      252,
+      255
+     ],
+     [
+      100,
+      114,
+      168,
+      237,
+      255
+     ]
+    ]
+   },
+   "fuente_esperada": "paleta de escena",
+   "muestras": [
+    {
+     "pixel": [
+      960,
+      30
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1766.99,
+     "rgba_harmony": [
+      132,
+      182,
+      241,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      200
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1176.84,
+     "rgba_harmony": [
+      143,
+      191,
+      243,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      400
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 482.54,
+     "rgba_harmony": [
+      156,
+      201,
+      246,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      600
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -211.76,
+     "rgba_harmony": [
+      168,
+      211,
+      248,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      800
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -906.06,
+     "rgba_harmony": [
+      181,
+      221,
+      251,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      950
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -1426.79,
+     "rgba_harmony": [
+      186,
+      225,
+      252,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      300,
+      540
+     ],
+     "x_unidades": -2291.19,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      164,
+      208,
+      248,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      1600,
+      540
+     ],
+     "x_unidades": 2221.76,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      164,
+      208,
+      247,
+      255
+     ]
+    }
+   ],
+   "tolerancia_niveles": 1
+  },
+  {
+   "id": "GRP02",
+   "prueba": "La fila no esta en ninguna paleta: Harmony usa el TCGC del .tvg (tipo y paradas) y reescribe la fila en la paleta.",
+   "paletas_en_orden_de_PALETTE_LIST": [],
+   "tcgc_del_tvg": {
+    "tipo": 1,
+    "paradas": [
+     [
+      0,
+      186,
+      225,
+      252,
+      255
+     ],
+     [
+      100,
+      114,
+      168,
+      237,
+      255
+     ]
+    ]
+   },
+   "fuente_esperada": "TCGC del .tvg",
+   "muestras": [
+    {
+     "pixel": [
+      960,
+      30
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1766.99,
+     "rgba_harmony": [
+      132,
+      182,
+      241,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      200
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1176.84,
+     "rgba_harmony": [
+      143,
+      191,
+      243,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      400
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 482.54,
+     "rgba_harmony": [
+      156,
+      201,
+      246,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      600
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -211.76,
+     "rgba_harmony": [
+      168,
+      211,
+      248,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      800
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -906.06,
+     "rgba_harmony": [
+      181,
+      221,
+      251,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      950
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -1426.79,
+     "rgba_harmony": [
+      186,
+      225,
+      252,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      300,
+      540
+     ],
+     "x_unidades": -2291.19,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      164,
+      208,
+      248,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      1600,
+      540
+     ],
+     "x_unidades": 2221.76,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      164,
+      208,
+      247,
+      255
+     ]
+    }
+   ],
+   "tolerancia_niveles": 1
+  },
+  {
+   "id": "GRP03",
+   "prueba": "Paradas de la paleta distintas del TCGC: manda la paleta.",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         0,
+         255,
+         0,
+         0,
+         255
+        ],
+        [
+         100,
+         0,
+         0,
+         255,
+         255
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tcgc_del_tvg": {
+    "tipo": 1,
+    "paradas": [
+     [
+      0,
+      186,
+      225,
+      252,
+      255
+     ],
+     [
+      100,
+      114,
+      168,
+      237,
+      255
+     ]
+    ]
+   },
+   "fuente_esperada": "paleta de escena",
+   "muestras": [
+    {
+     "pixel": [
+      960,
+      30
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1766.99,
+     "rgba_harmony": [
+      65,
+      0,
+      190,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      200
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1176.84,
+     "rgba_harmony": [
+      103,
+      0,
+      152,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      400
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 482.54,
+     "rgba_harmony": [
+      147,
+      0,
+      108,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      600
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -211.76,
+     "rgba_harmony": [
+      192,
+      0,
+      63,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      800
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -906.06,
+     "rgba_harmony": [
+      236,
+      0,
+      19,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      950
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -1426.79,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      300,
+      540
+     ],
+     "x_unidades": -2291.19,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      179,
+      0,
+      76,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      1600,
+      540
+     ],
+     "x_unidades": 2221.76,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      178,
+      0,
+      77,
+      255
+     ]
+    }
+   ],
+   "tolerancia_niveles": 1
+  },
+  {
+   "id": "GRP04",
+   "prueba": "Posiciones 25 % y 75 %: pad a ambos lados.",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         25,
+         255,
+         0,
+         0,
+         255
+        ],
+        [
+         75,
+         0,
+         0,
+         255,
+         255
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tcgc_del_tvg": {
+    "tipo": 1,
+    "paradas": [
+     [
+      0,
+      186,
+      225,
+      252,
+      255
+     ],
+     [
+      100,
+      114,
+      168,
+      237,
+      255
+     ]
+    ]
+   },
+   "fuente_esperada": "paleta de escena",
+   "muestras": [
+    {
+     "pixel": [
+      960,
+      30
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1766.99,
+     "rgba_harmony": [
+      2,
+      0,
+      253,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      200
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1176.84,
+     "rgba_harmony": [
+      78,
+      0,
+      177,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      400
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 482.54,
+     "rgba_harmony": [
+      167,
+      0,
+      88,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      600
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -211.76,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      800
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -906.06,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      950
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -1426.79,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      300,
+      540
+     ],
+     "x_unidades": -2291.19,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      230,
+      0,
+      25,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      1600,
+      540
+     ],
+     "x_unidades": 2221.76,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      228,
+      0,
+      27,
+      255
+     ]
+    }
+   ],
+   "tolerancia_niveles": 1
+  },
+  {
+   "id": "GRP05",
+   "prueba": "La fila dice Radial y el TCGC dice Linear (tipo 1): manda la paleta; el marco TGCO es el mismo.",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Radial",
+       "id": "G1",
+       "paradas": [
+        [
+         0,
+         186,
+         225,
+         252,
+         255
+        ],
+        [
+         100,
+         114,
+         168,
+         237,
+         255
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tcgc_del_tvg": {
+    "tipo": 1,
+    "paradas": [
+     [
+      0,
+      186,
+      225,
+      252,
+      255
+     ],
+     [
+      100,
+      114,
+      168,
+      237,
+      255
+     ]
+    ]
+   },
+   "fuente_esperada": "paleta de escena",
+   "muestras": [
+    {
+     "pixel": [
+      960,
+      30
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1766.99,
+     "rgba_harmony": [
+      132,
+      182,
+      241,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      200
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1176.84,
+     "rgba_harmony": [
+      143,
+      191,
+      243,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      400
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 482.54,
+     "rgba_harmony": [
+      155,
+      201,
+      246,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      600
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -211.76,
+     "rgba_harmony": [
+      168,
+      210,
+      248,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      800
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -906.06,
+     "rgba_harmony": [
+      179,
+      220,
+      251,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      950
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -1426.79,
+     "rgba_harmony": [
+      181,
+      221,
+      251,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      300,
+      540
+     ],
+     "x_unidades": -2291.19,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      136,
+      185,
+      242,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      1600,
+      540
+     ],
+     "x_unidades": 2221.76,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      144,
+      191,
+      243,
+      255
+     ]
+    }
+   ],
+   "tolerancia_niveles": 1
+  },
+  {
+   "id": "GRP06",
+   "prueba": "Alfa 255 a 0 con el mismo color: alfa recto (sin premultiplicar).",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         0,
+         255,
+         0,
+         0,
+         255
+        ],
+        [
+         100,
+         255,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tcgc_del_tvg": {
+    "tipo": 1,
+    "paradas": [
+     [
+      0,
+      186,
+      225,
+      252,
+      255
+     ],
+     [
+      100,
+      114,
+      168,
+      237,
+      255
+     ]
+    ]
+   },
+   "fuente_esperada": "paleta de escena",
+   "muestras": [
+    {
+     "pixel": [
+      960,
+      30
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1766.99,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      65
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      200
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1176.84,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      103
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      400
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 482.54,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      147
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      600
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -211.76,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      192
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      800
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -906.06,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      236
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      950
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -1426.79,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      300,
+      540
+     ],
+     "x_unidades": -2291.19,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      179
+     ]
+    },
+    {
+     "pixel": [
+      1600,
+      540
+     ],
+     "x_unidades": 2221.76,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      178
+     ]
+    }
+   ],
+   "tolerancia_niveles": 1
+  },
+  {
+   "id": "GRP07",
+   "prueba": "Tres paradas.",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         0,
+         255,
+         0,
+         0,
+         255
+        ],
+        [
+         50,
+         0,
+         255,
+         0,
+         255
+        ],
+        [
+         100,
+         0,
+         0,
+         255,
+         255
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tcgc_del_tvg": {
+    "tipo": 1,
+    "paradas": [
+     [
+      0,
+      186,
+      225,
+      252,
+      255
+     ],
+     [
+      100,
+      114,
+      168,
+      237,
+      255
+     ]
+    ]
+   },
+   "fuente_esperada": "paleta de escena",
+   "muestras": [
+    {
+     "pixel": [
+      960,
+      30
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1766.99,
+     "rgba_harmony": [
+      0,
+      130,
+      125,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      200
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1176.84,
+     "rgba_harmony": [
+      0,
+      205,
+      50,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      400
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 482.54,
+     "rgba_harmony": [
+      39,
+      216,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      600
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -211.76,
+     "rgba_harmony": [
+      128,
+      127,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      800
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -906.06,
+     "rgba_harmony": [
+      217,
+      38,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      950
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -1426.79,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      300,
+      540
+     ],
+     "x_unidades": -2291.19,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      103,
+      152,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      1600,
+      540
+     ],
+     "x_unidades": 2221.76,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      100,
+      155,
+      0,
+      255
+     ]
+    }
+   ],
+   "tolerancia_niveles": 1
+  },
+  {
+   "id": "GRP08",
+   "prueba": "Filas de paradas desordenadas (100, 0, 50): se ordenan por posicion.",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         100,
+         0,
+         0,
+         255,
+         255
+        ],
+        [
+         0,
+         255,
+         0,
+         0,
+         255
+        ],
+        [
+         50,
+         0,
+         255,
+         0,
+         255
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tcgc_del_tvg": {
+    "tipo": 1,
+    "paradas": [
+     [
+      0,
+      186,
+      225,
+      252,
+      255
+     ],
+     [
+      100,
+      114,
+      168,
+      237,
+      255
+     ]
+    ]
+   },
+   "fuente_esperada": "paleta de escena",
+   "muestras": [
+    {
+     "pixel": [
+      960,
+      30
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1766.99,
+     "rgba_harmony": [
+      0,
+      130,
+      125,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      200
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1176.84,
+     "rgba_harmony": [
+      0,
+      205,
+      50,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      400
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 482.54,
+     "rgba_harmony": [
+      39,
+      216,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      600
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -211.76,
+     "rgba_harmony": [
+      128,
+      127,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      800
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -906.06,
+     "rgba_harmony": [
+      217,
+      38,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      950
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -1426.79,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      300,
+      540
+     ],
+     "x_unidades": -2291.19,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      103,
+      152,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      1600,
+      540
+     ],
+     "x_unidades": 2221.76,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      100,
+      155,
+      0,
+      255
+     ]
+    }
+   ],
+   "tolerancia_niveles": 1
+  },
+  {
+   "id": "GRP09",
+   "prueba": "Posiciones fuera de 0..100 (-20 y 120): se conservan; no se recortan a [0,100].",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         -20,
+         255,
+         0,
+         0,
+         255
+        ],
+        [
+         120,
+         0,
+         0,
+         255,
+         255
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tcgc_del_tvg": {
+    "tipo": 1,
+    "paradas": [
+     [
+      0,
+      186,
+      225,
+      252,
+      255
+     ],
+     [
+      100,
+      114,
+      168,
+      237,
+      255
+     ]
+    ]
+   },
+   "fuente_esperada": "paleta de escena",
+   "muestras": [
+    {
+     "pixel": [
+      960,
+      30
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1766.99,
+     "rgba_harmony": [
+      83,
+      0,
+      172,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      200
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1176.84,
+     "rgba_harmony": [
+      110,
+      0,
+      145,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      400
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 482.54,
+     "rgba_harmony": [
+      141,
+      0,
+      114,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      600
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -211.76,
+     "rgba_harmony": [
+      173,
+      0,
+      82,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      800
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -906.06,
+     "rgba_harmony": [
+      205,
+      0,
+      50,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      950
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -1426.79,
+     "rgba_harmony": [
+      229,
+      0,
+      26,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      300,
+      540
+     ],
+     "x_unidades": -2291.19,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      164,
+      0,
+      91,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      1600,
+      540
+     ],
+     "x_unidades": 2221.76,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      163,
+      0,
+      92,
+      255
+     ]
+    }
+   ],
+   "tolerancia_niveles": 1
+  },
+  {
+   "id": "GRP10",
+   "prueba": "Dos paradas en 50 %: corte duro (se excluye +-0,004 de t).",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         0,
+         255,
+         0,
+         0,
+         255
+        ],
+        [
+         50,
+         255,
+         0,
+         0,
+         255
+        ],
+        [
+         50,
+         0,
+         0,
+         255,
+         255
+        ],
+        [
+         100,
+         0,
+         0,
+         255,
+         255
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tcgc_del_tvg": {
+    "tipo": 1,
+    "paradas": [
+     [
+      0,
+      186,
+      225,
+      252,
+      255
+     ],
+     [
+      100,
+      114,
+      168,
+      237,
+      255
+     ]
+    ]
+   },
+   "fuente_esperada": "paleta de escena",
+   "muestras": [
+    {
+     "pixel": [
+      960,
+      30
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1766.99,
+     "rgba_harmony": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      200
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1176.84,
+     "rgba_harmony": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      400
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 482.54,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      600
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -211.76,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      800
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -906.06,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      950
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -1426.79,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      300,
+      540
+     ],
+     "x_unidades": -2291.19,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      1600,
+      540
+     ],
+     "x_unidades": 2221.76,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    }
+   ],
+   "tolerancia_niveles": 1
+  },
+  {
+   "id": "GRP11",
+   "prueba": "Una sola parada: color constante.",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         40,
+         255,
+         0,
+         0,
+         255
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tcgc_del_tvg": {
+    "tipo": 1,
+    "paradas": [
+     [
+      0,
+      186,
+      225,
+      252,
+      255
+     ],
+     [
+      100,
+      114,
+      168,
+      237,
+      255
+     ]
+    ]
+   },
+   "fuente_esperada": "paleta de escena",
+   "muestras": [
+    {
+     "pixel": [
+      960,
+      30
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1766.99,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      200
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1176.84,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      400
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 482.54,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      600
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -211.76,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      800
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -906.06,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      950
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -1426.79,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      300,
+      540
+     ],
+     "x_unidades": -2291.19,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      1600,
+      540
+     ],
+     "x_unidades": 2221.76,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    }
+   ],
+   "tolerancia_niveles": 1
+  },
+  {
+   "id": "GRP12",
+   "prueba": "Parada con alfa 0 y color rojo: el rojo cuenta en la interpolacion.",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         0,
+         255,
+         0,
+         0,
+         0
+        ],
+        [
+         100,
+         0,
+         0,
+         255,
+         255
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tcgc_del_tvg": {
+    "tipo": 1,
+    "paradas": [
+     [
+      0,
+      186,
+      225,
+      252,
+      255
+     ],
+     [
+      100,
+      114,
+      168,
+      237,
+      255
+     ]
+    ]
+   },
+   "fuente_esperada": "paleta de escena",
+   "muestras": [
+    {
+     "pixel": [
+      960,
+      30
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1766.99,
+     "rgba_harmony": [
+      65,
+      0,
+      190,
+      190
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      200
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1176.84,
+     "rgba_harmony": [
+      103,
+      0,
+      152,
+      152
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      400
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 482.54,
+     "rgba_harmony": [
+      147,
+      0,
+      108,
+      108
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      600
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -211.76,
+     "rgba_harmony": [
+      192,
+      0,
+      63,
+      63
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      800
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -906.06,
+     "rgba_harmony": [
+      236,
+      0,
+      19,
+      19
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      950
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -1426.79,
+     "rgba_harmony": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "pixel": [
+      300,
+      540
+     ],
+     "x_unidades": -2291.19,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      179,
+      0,
+      76,
+      76
+     ]
+    },
+    {
+     "pixel": [
+      1600,
+      540
+     ],
+     "x_unidades": 2221.76,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      178,
+      0,
+      77,
+      77
+     ]
+    }
+   ],
+   "tolerancia_niveles": 4
+  },
+  {
+   "id": "GRP13",
+   "prueba": "La fila con ese id es Solid: se pinta un color solido (la fila manda sobre el TCGC, tambien en el tipo).",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Solid",
+       "id": "G1",
+       "rgba": [
+        255,
+        0,
+        0,
+        255
+       ]
+      }
+     ]
+    }
+   ],
+   "tcgc_del_tvg": {
+    "tipo": 1,
+    "paradas": [
+     [
+      0,
+      186,
+      225,
+      252,
+      255
+     ],
+     [
+      100,
+      114,
+      168,
+      237,
+      255
+     ]
+    ]
+   },
+   "fuente_esperada": "paleta de escena (Solid)",
+   "muestras": [
+    {
+     "pixel": [
+      960,
+      30
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1766.99,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      200
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1176.84,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      400
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 482.54,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      600
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -211.76,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      800
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -906.06,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      950
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -1426.79,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      300,
+      540
+     ],
+     "x_unidades": -2291.19,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      1600,
+      540
+     ],
+     "x_unidades": 2221.76,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    }
+   ],
+   "tolerancia_niveles": 1
+  },
+  {
+   "id": "GRP14",
+   "prueba": "Dos paletas de escena con el mismo id, rojo-azul listada primero: gana la primera de PALETTE_LIST.",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         0,
+         255,
+         0,
+         0,
+         255
+        ],
+        [
+         100,
+         0,
+         0,
+         255,
+         255
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         0,
+         0,
+         255,
+         0,
+         255
+        ],
+        [
+         100,
+         255,
+         255,
+         0,
+         255
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tcgc_del_tvg": {
+    "tipo": 1,
+    "paradas": [
+     [
+      0,
+      186,
+      225,
+      252,
+      255
+     ],
+     [
+      100,
+      114,
+      168,
+      237,
+      255
+     ]
+    ]
+   },
+   "fuente_esperada": "primera paleta listada",
+   "muestras": [
+    {
+     "pixel": [
+      960,
+      30
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1766.99,
+     "rgba_harmony": [
+      65,
+      0,
+      190,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      200
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1176.84,
+     "rgba_harmony": [
+      103,
+      0,
+      152,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      400
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 482.54,
+     "rgba_harmony": [
+      147,
+      0,
+      108,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      600
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -211.76,
+     "rgba_harmony": [
+      192,
+      0,
+      63,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      800
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -906.06,
+     "rgba_harmony": [
+      236,
+      0,
+      19,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      950
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -1426.79,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      300,
+      540
+     ],
+     "x_unidades": -2291.19,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      179,
+      0,
+      76,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      1600,
+      540
+     ],
+     "x_unidades": 2221.76,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      178,
+      0,
+      77,
+      255
+     ]
+    }
+   ],
+   "tolerancia_niveles": 1
+  },
+  {
+   "id": "GRP15",
+   "prueba": "Las mismas dos paletas con el orden de PALETTE_LIST invertido: gana la que ahora va primero (no es orden alfabetico).",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         0,
+         0,
+         255,
+         0,
+         255
+        ],
+        [
+         100,
+         255,
+         255,
+         0,
+         255
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         0,
+         255,
+         0,
+         0,
+         255
+        ],
+        [
+         100,
+         0,
+         0,
+         255,
+         255
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tcgc_del_tvg": {
+    "tipo": 1,
+    "paradas": [
+     [
+      0,
+      186,
+      225,
+      252,
+      255
+     ],
+     [
+      100,
+      114,
+      168,
+      237,
+      255
+     ]
+    ]
+   },
+   "fuente_esperada": "primera paleta listada",
+   "muestras": [
+    {
+     "pixel": [
+      960,
+      30
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1766.99,
+     "rgba_harmony": [
+      190,
+      255,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      200
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1176.84,
+     "rgba_harmony": [
+      152,
+      255,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      400
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 482.54,
+     "rgba_harmony": [
+      108,
+      255,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      600
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -211.76,
+     "rgba_harmony": [
+      63,
+      255,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      800
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -906.06,
+     "rgba_harmony": [
+      19,
+      255,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      950
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -1426.79,
+     "rgba_harmony": [
+      0,
+      255,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      300,
+      540
+     ],
+     "x_unidades": -2291.19,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      76,
+      255,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      1600,
+      540
+     ],
+     "x_unidades": 2221.76,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      77,
+      255,
+      0,
+      255
+     ]
+    }
+   ],
+   "tolerancia_niveles": 1
+  },
+  {
+   "id": "GRP16",
+   "prueba": "Paleta de escena (rojo-azul) y paleta de elemento (verde-amarillo): gana la del elemento.",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         0,
+         255,
+         0,
+         0,
+         255
+        ],
+        [
+         100,
+         0,
+         0,
+         255,
+         255
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "donde": "elemento",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         0,
+         0,
+         255,
+         0,
+         255
+        ],
+        [
+         100,
+         255,
+         255,
+         0,
+         255
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tcgc_del_tvg": {
+    "tipo": 1,
+    "paradas": [
+     [
+      0,
+      186,
+      225,
+      252,
+      255
+     ],
+     [
+      100,
+      114,
+      168,
+      237,
+      255
+     ]
+    ]
+   },
+   "fuente_esperada": "paleta de elemento",
+   "muestras": [
+    {
+     "pixel": [
+      960,
+      30
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1766.99,
+     "rgba_harmony": [
+      190,
+      255,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      200
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1176.84,
+     "rgba_harmony": [
+      152,
+      255,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      400
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 482.54,
+     "rgba_harmony": [
+      108,
+      255,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      600
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -211.76,
+     "rgba_harmony": [
+      63,
+      255,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      800
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -906.06,
+     "rgba_harmony": [
+      19,
+      255,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      950
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -1426.79,
+     "rgba_harmony": [
+      0,
+      255,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      300,
+      540
+     ],
+     "x_unidades": -2291.19,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      76,
+      255,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      1600,
+      540
+     ],
+     "x_unidades": 2221.76,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      77,
+      255,
+      0,
+      255
+     ]
+    }
+   ],
+   "tolerancia_niveles": 1
+  },
+  {
+   "id": "GRP17",
+   "prueba": "Igual con los colores intercambiados: sigue ganando la del elemento.",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         0,
+         0,
+         255,
+         0,
+         255
+        ],
+        [
+         100,
+         255,
+         255,
+         0,
+         255
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "donde": "elemento",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         0,
+         255,
+         0,
+         0,
+         255
+        ],
+        [
+         100,
+         0,
+         0,
+         255,
+         255
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tcgc_del_tvg": {
+    "tipo": 1,
+    "paradas": [
+     [
+      0,
+      186,
+      225,
+      252,
+      255
+     ],
+     [
+      100,
+      114,
+      168,
+      237,
+      255
+     ]
+    ]
+   },
+   "fuente_esperada": "paleta de elemento",
+   "muestras": [
+    {
+     "pixel": [
+      960,
+      30
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1766.99,
+     "rgba_harmony": [
+      65,
+      0,
+      190,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      200
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1176.84,
+     "rgba_harmony": [
+      103,
+      0,
+      152,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      400
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 482.54,
+     "rgba_harmony": [
+      147,
+      0,
+      108,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      600
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -211.76,
+     "rgba_harmony": [
+      192,
+      0,
+      63,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      800
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -906.06,
+     "rgba_harmony": [
+      236,
+      0,
+      19,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      950
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -1426.79,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      300,
+      540
+     ],
+     "x_unidades": -2291.19,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      179,
+      0,
+      76,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      1600,
+      540
+     ],
+     "x_unidades": 2221.76,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      178,
+      0,
+      77,
+      255
+     ]
+    }
+   ],
+   "tolerancia_niveles": 1
+  },
+  {
+   "id": "GRP18",
+   "prueba": "Paleta declarada con nombre distinto del registrado en el .tvg: se encuentra igual (la busqueda es por id).",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         0,
+         255,
+         0,
+         0,
+         255
+        ],
+        [
+         100,
+         0,
+         0,
+         255,
+         255
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tcgc_del_tvg": {
+    "tipo": 1,
+    "paradas": [
+     [
+      0,
+      186,
+      225,
+      252,
+      255
+     ],
+     [
+      100,
+      114,
+      168,
+      237,
+      255
+     ]
+    ]
+   },
+   "fuente_esperada": "paleta de escena",
+   "muestras": [
+    {
+     "pixel": [
+      960,
+      30
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1766.99,
+     "rgba_harmony": [
+      65,
+      0,
+      190,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      200
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1176.84,
+     "rgba_harmony": [
+      103,
+      0,
+      152,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      400
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 482.54,
+     "rgba_harmony": [
+      147,
+      0,
+      108,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      600
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -211.76,
+     "rgba_harmony": [
+      192,
+      0,
+      63,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      800
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -906.06,
+     "rgba_harmony": [
+      236,
+      0,
+      19,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      950
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -1426.79,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      300,
+      540
+     ],
+     "x_unidades": -2291.19,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      179,
+      0,
+      76,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      1600,
+      540
+     ],
+     "x_unidades": 2221.76,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      178,
+      0,
+      77,
+      255
+     ]
+    }
+   ],
+   "tolerancia_niveles": 1
+  },
+  {
+   "id": "GRP19",
+   "prueba": "Archivo en palette-library con el nombre registrado en el .tvg y SIN declarar en PALETTE_LIST: se usa.",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": false,
+     "nombre_igual_al_registrado_en_el_tvg": true,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         0,
+         255,
+         0,
+         0,
+         255
+        ],
+        [
+         100,
+         0,
+         0,
+         255,
+         255
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tcgc_del_tvg": {
+    "tipo": 1,
+    "paradas": [
+     [
+      0,
+      186,
+      225,
+      252,
+      255
+     ],
+     [
+      100,
+      114,
+      168,
+      237,
+      255
+     ]
+    ]
+   },
+   "fuente_esperada": "paleta no declarada con el nombre del .tvg",
+   "muestras": [
+    {
+     "pixel": [
+      960,
+      30
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1766.99,
+     "rgba_harmony": [
+      65,
+      0,
+      190,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      200
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1176.84,
+     "rgba_harmony": [
+      103,
+      0,
+      152,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      400
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 482.54,
+     "rgba_harmony": [
+      147,
+      0,
+      108,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      600
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -211.76,
+     "rgba_harmony": [
+      192,
+      0,
+      63,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      800
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -906.06,
+     "rgba_harmony": [
+      236,
+      0,
+      19,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      950
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -1426.79,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      300,
+      540
+     ],
+     "x_unidades": -2291.19,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      179,
+      0,
+      76,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      1600,
+      540
+     ],
+     "x_unidades": 2221.76,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      178,
+      0,
+      77,
+      255
+     ]
+    }
+   ],
+   "tolerancia_niveles": 1
+  },
+  {
+   "id": "GRP20",
+   "prueba": "Archivo no declarado y con otro nombre: no se usa; sale el TCGC.",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": false,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         0,
+         255,
+         0,
+         0,
+         255
+        ],
+        [
+         100,
+         0,
+         0,
+         255,
+         255
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tcgc_del_tvg": {
+    "tipo": 1,
+    "paradas": [
+     [
+      0,
+      186,
+      225,
+      252,
+      255
+     ],
+     [
+      100,
+      114,
+      168,
+      237,
+      255
+     ]
+    ]
+   },
+   "fuente_esperada": "TCGC del .tvg",
+   "muestras": [
+    {
+     "pixel": [
+      960,
+      30
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1766.99,
+     "rgba_harmony": [
+      132,
+      182,
+      241,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      200
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1176.84,
+     "rgba_harmony": [
+      143,
+      191,
+      243,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      400
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 482.54,
+     "rgba_harmony": [
+      156,
+      201,
+      246,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      600
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -211.76,
+     "rgba_harmony": [
+      168,
+      211,
+      248,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      800
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -906.06,
+     "rgba_harmony": [
+      181,
+      221,
+      251,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      950
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -1426.79,
+     "rgba_harmony": [
+      186,
+      225,
+      252,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      300,
+      540
+     ],
+     "x_unidades": -2291.19,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      164,
+      208,
+      248,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      1600,
+      540
+     ],
+     "x_unidades": 2221.76,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      164,
+      208,
+      247,
+      255
+     ]
+    }
+   ],
+   "tolerancia_niveles": 1
+  },
+  {
+   "id": "GRP21",
+   "prueba": "Ocho paradas (el maximo fiable).",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {
+     "donde": "escena",
+     "declarada_en_PALETTE_LIST": true,
+     "nombre_igual_al_registrado_en_el_tvg": false,
+     "filas": [
+      {
+       "clase": "Linear",
+       "id": "G1",
+       "paradas": [
+        [
+         0.0,
+         255,
+         0,
+         0,
+         255
+        ],
+        [
+         14.3,
+         0,
+         255,
+         0,
+         255
+        ],
+        [
+         28.6,
+         0,
+         0,
+         255,
+         255
+        ],
+        [
+         42.9,
+         255,
+         255,
+         0,
+         255
+        ],
+        [
+         57.1,
+         0,
+         255,
+         255,
+         255
+        ],
+        [
+         71.4,
+         255,
+         0,
+         255,
+         255
+        ],
+        [
+         85.7,
+         0,
+         0,
+         0,
+         255
+        ],
+        [
+         100.0,
+         255,
+         255,
+         255,
+         255
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tcgc_del_tvg": {
+    "tipo": 1,
+    "paradas": [
+     [
+      0,
+      186,
+      225,
+      252,
+      255
+     ],
+     [
+      100,
+      114,
+      168,
+      237,
+      255
+     ]
+    ]
+   },
+   "fuente_esperada": "paleta de escena",
+   "muestras": [
+    {
+     "pixel": [
+      960,
+      30
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1766.99,
+     "rgba_harmony": [
+      198,
+      0,
+      198,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      200
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 1176.84,
+     "rgba_harmony": [
+      47,
+      208,
+      255,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      400
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": 482.54,
+     "rgba_harmony": [
+      245,
+      245,
+      10,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      600
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -211.76,
+     "rgba_harmony": [
+      0,
+      66,
+      189,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      800
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -906.06,
+     "rgba_harmony": [
+      122,
+      133,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      960,
+      950
+     ],
+     "x_unidades": 0.0,
+     "y_unidades": -1426.79,
+     "rgba_harmony": [
+      255,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      300,
+      540
+     ],
+     "x_unidades": -2291.19,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      23,
+      23,
+      232,
+      255
+     ]
+    },
+    {
+     "pixel": [
+      1600,
+      540
+     ],
+     "x_unidades": 2221.76,
+     "y_unidades": -3.47,
+     "rgba_harmony": [
+      31,
+      31,
+      224,
+      255
+     ]
+    }
+   ],
+   "tolerancia_niveles": 1
+  }
+ ]
+}

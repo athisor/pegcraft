@@ -1,0 +1,25 @@
+{
+ "nombre": "c26_camara_peg_apagado",
+ "descripcion": "La misma camara con su PEG apagado: render identico al de la camara sin PEG (A8-02).",
+ "camara": "Camara_A",
+ "fotogramas": 2,
+ "evaluar": [1],
+ "elementos": [
+  {"id": 2, "nombre": "Dibujo_A", "carpeta": "Dibujo_A", "dibujos": ["1"]}
+ ],
+ "columnas": [
+  {"nombre": "Col_Dibujo", "tipo": 0, "elemento": 2, "secuencias": [{"cuadros": "1-2", "dibujo": "1"}]}
+ ],
+ "nodos": [
+  {"tipo": "PEG", "nombre": "Camara_Peg", "attrs": {"position/x": 2, "position/y": 1.5, "rotation/anglez": 10, "scale/x": 1.25, "scale/y": 1.25}, "apagado": true},
+  {"tipo": "READ", "nombre": "Dibujo_A", "attrs": {"drawing/element": {"col": "Col_Dibujo"}, "offset/x": -1, "offset/y": 1}},
+  {"tipo": "CAMERA", "nombre": "Camara_A", "attrs": {"offset/x": {"val": 0, "defaultValue": 0}, "offset/y": {"val": 0, "defaultValue": 0}, "offset/z": {"val": 12, "defaultValue": 12}, "pivot/x": {"val": 0, "defaultValue": 0}, "pivot/y": {"val": 0, "defaultValue": 0}, "angle": {"val": 0, "defaultValue": 0}, "overrideSceneFov": false, "fov": {"val": 41.112, "defaultValue": 41.112}, "nearPlane": {"val": 1, "defaultValue": 1}, "farPlane": {"val": 1000, "defaultValue": 1000}}},
+  {"tipo": "COMPOSITE", "nombre": "Composite"},
+  {"tipo": "DISPLAY", "nombre": "Pantalla"}
+ ],
+ "enlaces": [
+  {"origen": "Camara_Peg", "destino": "Camara_A"},
+  {"origen": "Dibujo_A", "destino": "Composite"},
+  {"origen": "Composite", "destino": "Pantalla"}
+ ]
+}

@@ -1,0 +1,12 @@
+[package]
+name = "pegcraft-ui-mock"
+version = "0.1.0"
+edition = "2021"
+description = "Backend sintetico en memoria para la interfaz de estudio: escena geometrica, grafo de nodos y pila Undo/Redo"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+pegcraft-ui-contract = { path = "../pegcraft-ui-contract" }
+
+[dev-dependencies]
+serde_json = "1"

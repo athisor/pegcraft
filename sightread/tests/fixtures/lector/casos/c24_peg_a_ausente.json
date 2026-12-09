@@ -1,0 +1,21 @@
+{
+ "nombre": "c24_peg_a_ausente",
+ "descripcion": "Un READ sin PEG (referencia de A8-02).",
+ "fotogramas": 2,
+ "evaluar": [1],
+ "elementos": [
+  {"id": 2, "nombre": "Dibujo_A", "carpeta": "Dibujo_A", "dibujos": ["1"]}
+ ],
+ "columnas": [
+  {"nombre": "Col_Dibujo", "tipo": 0, "elemento": 2, "secuencias": [{"cuadros": "1-2", "dibujo": "1"}]}
+ ],
+ "nodos": [
+  {"tipo": "READ", "nombre": "Dibujo_A", "attrs": {"drawing/element": {"col": "Col_Dibujo"}, "offset/x": -1, "offset/y": 1}},
+  {"tipo": "COMPOSITE", "nombre": "Composite"},
+  {"tipo": "DISPLAY", "nombre": "Pantalla"}
+ ],
+ "enlaces": [
+  {"origen": "Dibujo_A", "destino": "Composite"},
+  {"origen": "Composite", "destino": "Pantalla"}
+ ]
+}

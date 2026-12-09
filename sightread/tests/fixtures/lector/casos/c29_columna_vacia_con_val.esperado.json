@@ -1,0 +1,1260 @@
+{
+ "caso": "c29_columna_vacia_con_val",
+ "version_formato": 1,
+ "descripcion": "A8-07: PEG con una columna de funcion SIN puntos asignada a un atributo con val propio (manda el val); controles sin columna y con un punto en 0.",
+ "origen": "convencion",
+ "origen_por_bloque": {
+  "grafo": "regla",
+  "atributos": "regla",
+  "evaluacion": "convencion",
+  "medicion": "harmony"
+ },
+ "medicion": {
+  "estado": "medido",
+  "origen": "harmony",
+  "version_harmony": "24.0.2 build 23443",
+  "fecha": "2026-11-30",
+  "metodo": "Medido en Harmony 24.0.2 (-batch) sobre una copia de una escena vacia creada por el usuario, a la que se le inserto el contenido del caso (por edicion de texto del XML o por la API de scripting de Harmony, que escribe la escena); la firma de la escena del usuario se conserva sin tocar. Lectura: getMatrix por nodo y render a PNG con alfa de 1920x1080 en el cuadro 1",
+  "error_lectura": {
+   "matriz_campos_xy": 5.1e-06,
+   "z_campos": 3.4e-05,
+   "nota": "xy: error de lectura de getMatrix en espacio de matriz; z cuantizada a 1/65536 en espacio de matriz"
+  },
+  "unidades": "angulo desde la matriz (grados), escala x y posicion x en campos (m03/KX)",
+  "casos": {
+   "giro_val_5_034_col_vacia_noframes": [
+    {
+     "f": 1,
+     "angulo_desde_matriz": 5.034,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "5.0340",
+     "texto_POSITION.X": "0.0000"
+    },
+    {
+     "f": 2,
+     "angulo_desde_matriz": 5.034,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "5.0340",
+     "texto_POSITION.X": "0.0000"
+    },
+    {
+     "f": 3,
+     "angulo_desde_matriz": 5.034,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "5.0340",
+     "texto_POSITION.X": "0.0000"
+    },
+    {
+     "f": 4,
+     "angulo_desde_matriz": 5.034,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "5.0340",
+     "texto_POSITION.X": "0.0000"
+    }
+   ],
+   "giro_val_5_034_col_vacia_sin_noframes": [
+    {
+     "f": 1,
+     "angulo_desde_matriz": 5.034,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "5.0340",
+     "texto_POSITION.X": "0.0000"
+    },
+    {
+     "f": 2,
+     "angulo_desde_matriz": 5.034,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "5.0340",
+     "texto_POSITION.X": "0.0000"
+    },
+    {
+     "f": 3,
+     "angulo_desde_matriz": 5.034,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "5.0340",
+     "texto_POSITION.X": "0.0000"
+    },
+    {
+     "f": 4,
+     "angulo_desde_matriz": 5.034,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "5.0340",
+     "texto_POSITION.X": "0.0000"
+    }
+   ],
+   "giro_val_5_034_sin_columna": [
+    {
+     "f": 1,
+     "angulo_desde_matriz": 5.034,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "5.0340",
+     "texto_POSITION.X": "0.0000"
+    },
+    {
+     "f": 2,
+     "angulo_desde_matriz": 5.034,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "5.0340",
+     "texto_POSITION.X": "0.0000"
+    },
+    {
+     "f": 3,
+     "angulo_desde_matriz": 5.034,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "5.0340",
+     "texto_POSITION.X": "0.0000"
+    },
+    {
+     "f": 4,
+     "angulo_desde_matriz": 5.034,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "5.0340",
+     "texto_POSITION.X": "0.0000"
+    }
+   ],
+   "escala_x_val_2_col_vacia_noframes": [
+    {
+     "f": 1,
+     "angulo_desde_matriz": 0.0,
+     "escala_x_desde_matriz": 2.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "0.0000",
+     "texto_POSITION.X": "0.0000"
+    },
+    {
+     "f": 2,
+     "angulo_desde_matriz": 0.0,
+     "escala_x_desde_matriz": 2.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "0.0000",
+     "texto_POSITION.X": "0.0000"
+    },
+    {
+     "f": 3,
+     "angulo_desde_matriz": 0.0,
+     "escala_x_desde_matriz": 2.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "0.0000",
+     "texto_POSITION.X": "0.0000"
+    },
+    {
+     "f": 4,
+     "angulo_desde_matriz": 0.0,
+     "escala_x_desde_matriz": 2.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "0.0000",
+     "texto_POSITION.X": "0.0000"
+    }
+   ],
+   "escala_x_val_2_sin_columna": [
+    {
+     "f": 1,
+     "angulo_desde_matriz": 0.0,
+     "escala_x_desde_matriz": 2.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "0.0000",
+     "texto_POSITION.X": "0.0000"
+    },
+    {
+     "f": 2,
+     "angulo_desde_matriz": 0.0,
+     "escala_x_desde_matriz": 2.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "0.0000",
+     "texto_POSITION.X": "0.0000"
+    },
+    {
+     "f": 3,
+     "angulo_desde_matriz": 0.0,
+     "escala_x_desde_matriz": 2.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "0.0000",
+     "texto_POSITION.X": "0.0000"
+    },
+    {
+     "f": 4,
+     "angulo_desde_matriz": 0.0,
+     "escala_x_desde_matriz": 2.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "0.0000",
+     "texto_POSITION.X": "0.0000"
+    }
+   ],
+   "posicion_x_val_3_col_vacia_noframes": [
+    {
+     "f": 1,
+     "angulo_desde_matriz": 0.0,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 3.0,
+     "texto_ROTATION.ANGLEZ": "0.0000",
+     "texto_POSITION.X": "3.0000"
+    },
+    {
+     "f": 2,
+     "angulo_desde_matriz": 0.0,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 3.0,
+     "texto_ROTATION.ANGLEZ": "0.0000",
+     "texto_POSITION.X": "3.0000"
+    },
+    {
+     "f": 3,
+     "angulo_desde_matriz": 0.0,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 3.0,
+     "texto_ROTATION.ANGLEZ": "0.0000",
+     "texto_POSITION.X": "3.0000"
+    },
+    {
+     "f": 4,
+     "angulo_desde_matriz": 0.0,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 3.0,
+     "texto_ROTATION.ANGLEZ": "0.0000",
+     "texto_POSITION.X": "3.0000"
+    }
+   ],
+   "posicion_x_val_3_sin_columna": [
+    {
+     "f": 1,
+     "angulo_desde_matriz": 0.0,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 3.0,
+     "texto_ROTATION.ANGLEZ": "0.0000",
+     "texto_POSITION.X": "3.0000"
+    },
+    {
+     "f": 2,
+     "angulo_desde_matriz": 0.0,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 3.0,
+     "texto_ROTATION.ANGLEZ": "0.0000",
+     "texto_POSITION.X": "3.0000"
+    },
+    {
+     "f": 3,
+     "angulo_desde_matriz": 0.0,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 3.0,
+     "texto_ROTATION.ANGLEZ": "0.0000",
+     "texto_POSITION.X": "3.0000"
+    },
+    {
+     "f": 4,
+     "angulo_desde_matriz": 0.0,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 3.0,
+     "texto_ROTATION.ANGLEZ": "0.0000",
+     "texto_POSITION.X": "3.0000"
+    }
+   ],
+   "giro_val_5_034_col_un_punto_en_cero": [
+    {
+     "f": 1,
+     "angulo_desde_matriz": 0.0,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "0.0000",
+     "texto_POSITION.X": "0.0000"
+    },
+    {
+     "f": 2,
+     "angulo_desde_matriz": 0.0,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "0.0000",
+     "texto_POSITION.X": "0.0000"
+    },
+    {
+     "f": 3,
+     "angulo_desde_matriz": 0.0,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "0.0000",
+     "texto_POSITION.X": "0.0000"
+    },
+    {
+     "f": 4,
+     "angulo_desde_matriz": 0.0,
+     "escala_x_desde_matriz": 1.0,
+     "pos_x_campos": 0.0,
+     "texto_ROTATION.ANGLEZ": "0.0000",
+     "texto_POSITION.X": "0.0000"
+    }
+   ]
+  },
+  "notas": [
+   "Una columna con UN punto en el cuadro 1 con y = 0 SI manda (giro 0): la columna vacia es distinta de una columna con un punto en 0."
+  ]
+ },
+ "escena": {
+  "fotogramas": 4,
+  "fps": 24
+ },
+ "nodos": [
+  {
+   "ruta": "Top/Peg_giro_val_5_034_col_vacia_noframes",
+   "tipo": "PEG",
+   "nombre": "Peg_giro_val_5_034_col_vacia_noframes",
+   "padre": null,
+   "apagado": false,
+   "apagado_efectivo": false
+  },
+  {
+   "ruta": "Top/Peg_giro_val_5_034_col_vacia_sin_noframes",
+   "tipo": "PEG",
+   "nombre": "Peg_giro_val_5_034_col_vacia_sin_noframes",
+   "padre": null,
+   "apagado": false,
+   "apagado_efectivo": false
+  },
+  {
+   "ruta": "Top/Peg_giro_val_5_034_sin_columna",
+   "tipo": "PEG",
+   "nombre": "Peg_giro_val_5_034_sin_columna",
+   "padre": null,
+   "apagado": false,
+   "apagado_efectivo": false
+  },
+  {
+   "ruta": "Top/Peg_escala_x_val_2_col_vacia_noframes",
+   "tipo": "PEG",
+   "nombre": "Peg_escala_x_val_2_col_vacia_noframes",
+   "padre": null,
+   "apagado": false,
+   "apagado_efectivo": false
+  },
+  {
+   "ruta": "Top/Peg_escala_x_val_2_sin_columna",
+   "tipo": "PEG",
+   "nombre": "Peg_escala_x_val_2_sin_columna",
+   "padre": null,
+   "apagado": false,
+   "apagado_efectivo": false
+  },
+  {
+   "ruta": "Top/Peg_posicion_x_val_3_col_vacia_noframes",
+   "tipo": "PEG",
+   "nombre": "Peg_posicion_x_val_3_col_vacia_noframes",
+   "padre": null,
+   "apagado": false,
+   "apagado_efectivo": false
+  },
+  {
+   "ruta": "Top/Peg_posicion_x_val_3_sin_columna",
+   "tipo": "PEG",
+   "nombre": "Peg_posicion_x_val_3_sin_columna",
+   "padre": null,
+   "apagado": false,
+   "apagado_efectivo": false
+  },
+  {
+   "ruta": "Top/Peg_giro_val_5_034_col_un_punto_en_cero",
+   "tipo": "PEG",
+   "nombre": "Peg_giro_val_5_034_col_un_punto_en_cero",
+   "padre": null,
+   "apagado": false,
+   "apagado_efectivo": false
+  },
+  {
+   "ruta": "Top/Composite",
+   "tipo": "COMPOSITE",
+   "nombre": "Composite",
+   "padre": null,
+   "apagado": false,
+   "apagado_efectivo": false
+  },
+  {
+   "ruta": "Top/Pantalla",
+   "tipo": "DISPLAY",
+   "nombre": "Pantalla",
+   "padre": null,
+   "apagado": false,
+   "apagado_efectivo": false
+  }
+ ],
+ "cables_literales": [
+  [
+   "Top",
+   "Top/Composite",
+   0,
+   "Top/Pantalla",
+   0
+  ]
+ ],
+ "fuentes": {
+  "Top/Pantalla": {
+   "0": [
+    [
+     "Top/Composite",
+     0
+    ]
+   ]
+  }
+ },
+ "puertos_composite": {},
+ "atributos": {},
+ "evaluacion": {
+  "1": {
+   "Top/Peg_giro_val_5_034_col_vacia_noframes": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_giro_val_5_034_col_vacia_noframes"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 1.0,
+     "escala.y": 1.0,
+     "rotacion": 5.034,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 0.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": null,
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/Peg_giro_val_5_034_col_vacia_sin_noframes": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_giro_val_5_034_col_vacia_sin_noframes"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 1.0,
+     "escala.y": 1.0,
+     "rotacion": 5.034,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 0.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": null,
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/Peg_giro_val_5_034_sin_columna": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_giro_val_5_034_sin_columna"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 1.0,
+     "escala.y": 1.0,
+     "rotacion": 5.034,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 0.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": null,
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/Peg_escala_x_val_2_col_vacia_noframes": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_escala_x_val_2_col_vacia_noframes"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 2.0,
+     "escala.y": 1.0,
+     "rotacion": 0.0,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 0.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": [
+     [
+      2.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ]
+    ],
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/Peg_escala_x_val_2_sin_columna": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_escala_x_val_2_sin_columna"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 2.0,
+     "escala.y": 1.0,
+     "rotacion": 0.0,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 0.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": [
+     [
+      2.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ]
+    ],
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/Peg_posicion_x_val_3_col_vacia_noframes": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_posicion_x_val_3_col_vacia_noframes"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 1.0,
+     "escala.y": 1.0,
+     "rotacion": 0.0,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 3.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": null,
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/Peg_posicion_x_val_3_sin_columna": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_posicion_x_val_3_sin_columna"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 1.0,
+     "escala.y": 1.0,
+     "rotacion": 0.0,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 3.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": null,
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/Peg_giro_val_5_034_col_un_punto_en_cero": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_giro_val_5_034_col_un_punto_en_cero"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 1.0,
+     "escala.y": 1.0,
+     "rotacion": 0.0,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 0.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ]
+    ],
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   }
+  },
+  "2": {
+   "Top/Peg_giro_val_5_034_col_vacia_noframes": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_giro_val_5_034_col_vacia_noframes"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 1.0,
+     "escala.y": 1.0,
+     "rotacion": 5.034,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 0.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": null,
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/Peg_giro_val_5_034_col_vacia_sin_noframes": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_giro_val_5_034_col_vacia_sin_noframes"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 1.0,
+     "escala.y": 1.0,
+     "rotacion": 5.034,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 0.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": null,
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/Peg_giro_val_5_034_sin_columna": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_giro_val_5_034_sin_columna"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 1.0,
+     "escala.y": 1.0,
+     "rotacion": 5.034,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 0.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": null,
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/Peg_escala_x_val_2_col_vacia_noframes": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_escala_x_val_2_col_vacia_noframes"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 2.0,
+     "escala.y": 1.0,
+     "rotacion": 0.0,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 0.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": [
+     [
+      2.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ]
+    ],
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/Peg_escala_x_val_2_sin_columna": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_escala_x_val_2_sin_columna"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 2.0,
+     "escala.y": 1.0,
+     "rotacion": 0.0,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 0.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": [
+     [
+      2.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ]
+    ],
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/Peg_posicion_x_val_3_col_vacia_noframes": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_posicion_x_val_3_col_vacia_noframes"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 1.0,
+     "escala.y": 1.0,
+     "rotacion": 0.0,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 3.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": null,
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/Peg_posicion_x_val_3_sin_columna": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_posicion_x_val_3_sin_columna"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 1.0,
+     "escala.y": 1.0,
+     "rotacion": 0.0,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 3.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": null,
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/Peg_giro_val_5_034_col_un_punto_en_cero": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_giro_val_5_034_col_un_punto_en_cero"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 1.0,
+     "escala.y": 1.0,
+     "rotacion": 0.0,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 0.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ]
+    ],
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   }
+  },
+  "4": {
+   "Top/Peg_giro_val_5_034_col_vacia_noframes": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_giro_val_5_034_col_vacia_noframes"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 1.0,
+     "escala.y": 1.0,
+     "rotacion": 5.034,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 0.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": null,
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/Peg_giro_val_5_034_col_vacia_sin_noframes": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_giro_val_5_034_col_vacia_sin_noframes"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 1.0,
+     "escala.y": 1.0,
+     "rotacion": 5.034,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 0.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": null,
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/Peg_giro_val_5_034_sin_columna": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_giro_val_5_034_sin_columna"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 1.0,
+     "escala.y": 1.0,
+     "rotacion": 5.034,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 0.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": null,
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/Peg_escala_x_val_2_col_vacia_noframes": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_escala_x_val_2_col_vacia_noframes"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 2.0,
+     "escala.y": 1.0,
+     "rotacion": 0.0,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 0.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": [
+     [
+      2.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ]
+    ],
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/Peg_escala_x_val_2_sin_columna": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_escala_x_val_2_sin_columna"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 2.0,
+     "escala.y": 1.0,
+     "rotacion": 0.0,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 0.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": [
+     [
+      2.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ]
+    ],
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/Peg_posicion_x_val_3_col_vacia_noframes": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_posicion_x_val_3_col_vacia_noframes"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 1.0,
+     "escala.y": 1.0,
+     "rotacion": 0.0,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 3.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": null,
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/Peg_posicion_x_val_3_sin_columna": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_posicion_x_val_3_sin_columna"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 1.0,
+     "escala.y": 1.0,
+     "rotacion": 0.0,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 3.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": null,
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/Peg_giro_val_5_034_col_un_punto_en_cero": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/Peg_giro_val_5_034_col_un_punto_en_cero"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 1.0,
+     "escala.y": 1.0,
+     "rotacion": 0.0,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 0.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ]
+    ],
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   }
+  }
+ }
+}

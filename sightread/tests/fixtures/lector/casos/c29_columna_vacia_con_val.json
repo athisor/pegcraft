@@ -1,0 +1,26 @@
+{
+ "nombre": "c29_columna_vacia_con_val",
+ "descripcion": "A8-07: PEG con una columna de funcion SIN puntos asignada a un atributo con val propio (manda el val); controles sin columna y con un punto en 0.",
+ "fotogramas": 4,
+ "evaluar": [1, 2, 4],
+ "columnas": [
+  {"nombre": "Col_vacia_nf", "tipo": 3, "puntos": [], "sin_cuadros": true},
+  {"nombre": "Col_vacia_pts", "tipo": 3, "puntos": []},
+  {"nombre": "Col_un_punto_cero", "tipo": 3, "puntos": [{"x": "1", "y": 0.0, "constSeg": false}]}
+ ],
+ "nodos": [
+  {"tipo": "PEG", "nombre": "Peg_giro_val_5_034_col_vacia_noframes", "attrs": {"rotation/anglez": {"val": 5.034, "col": "Col_vacia_nf"}}},
+  {"tipo": "PEG", "nombre": "Peg_giro_val_5_034_col_vacia_sin_noframes", "attrs": {"rotation/anglez": {"val": 5.034, "col": "Col_vacia_pts"}}},
+  {"tipo": "PEG", "nombre": "Peg_giro_val_5_034_sin_columna", "attrs": {"rotation/anglez": 5.034}},
+  {"tipo": "PEG", "nombre": "Peg_escala_x_val_2_col_vacia_noframes", "attrs": {"scale/x": {"val": 2, "col": "Col_vacia_nf"}}},
+  {"tipo": "PEG", "nombre": "Peg_escala_x_val_2_sin_columna", "attrs": {"scale/x": 2}},
+  {"tipo": "PEG", "nombre": "Peg_posicion_x_val_3_col_vacia_noframes", "attrs": {"position/separate": true, "position/x": {"val": 3, "col": "Col_vacia_nf"}}},
+  {"tipo": "PEG", "nombre": "Peg_posicion_x_val_3_sin_columna", "attrs": {"position/separate": true, "position/x": 3}},
+  {"tipo": "PEG", "nombre": "Peg_giro_val_5_034_col_un_punto_en_cero", "attrs": {"rotation/anglez": {"val": 5.034, "col": "Col_un_punto_cero"}}},
+  {"tipo": "COMPOSITE", "nombre": "Composite"},
+  {"tipo": "DISPLAY", "nombre": "Pantalla"}
+ ],
+ "enlaces": [
+  {"origen": "Composite", "destino": "Pantalla"}
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "scene_ir": 1,
+ "canvas": {
+  "width": 446,
+  "height": 230
+ },
+ "layers": [
+  {
+   "type": "shape",
+   "id": "grf19",
+   "transform": [
+    216.164705882,
+    0.0,
+    0.0,
+    108.341503268,
+    222.980392157,
+    114.660457516
+   ],
+   "geometry": {
+    "path": "M -1 1 C -1 -1 1 -1 1 1 Z"
+   },
+   "fill": {
+    "paint": {
+     "type": "radial",
+     "cx": 0.002313051,
+     "cy": -0.004615037,
+     "r": 1,
+     "stops": [
+      {
+       "offset": 0.0,
+       "color": "#000000"
+      },
+      {
+       "offset": 1.0,
+       "color": "#ffffff"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

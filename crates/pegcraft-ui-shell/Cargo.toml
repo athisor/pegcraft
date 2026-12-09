@@ -1,0 +1,30 @@
+[package]
+name = "pegcraft-ui-shell"
+version = "0.1.0"
+edition = "2021"
+description = "Interfaz de estudio (egui) desacoplada del motor: dibuja un StudioSnapshot y emite UiCommand"
+license = "MIT OR Apache-2.0"
+
+[lib]
+name = "pegcraft_ui_shell"
+
+[dependencies]
+# El contrato no depende de egui; el shell solo depende del contrato (frontera estricta). Ver docs/plan-interfaz-desacoplada.md §3.
+pegcraft-ui-contract = { path = "../pegcraft-ui-contract" }
+egui = { version = "0.37", default-features = false, features = ["default_fonts"] }
+egui_dock = "0.22"
+# Iconos: SVG propios 24x24 trazados como vectores por egui; roxmltree (MIT/Apache-2.0) solo lee el XML.
+roxmltree = "0.21"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# capturas --screenshot: codificador PNG (MIT/Apache-2.0)
+png = "0.18"
+
+[dependencies.eframe]
+version = "0.37"
+default-features = false
+features = ["default_fonts", "glow"]
+
+[dev-dependencies]
+pegcraft-ui-mock = { path = "../pegcraft-ui-mock" }
+pegcraft-ui-ir = { path = "../pegcraft-ui-ir" }

@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "fuente": "Harmony Premium 24.0.2 -batch, medido el 2026-12-01 (A/B por edicion de paletas sobre copias; render 1920x1080 de un cuadro)",
+ "nota": "Cada caso: un dibujo con rellenos solidos cuyo id de color es 0x0000000000000003 (el id mas bajo del formato). El .tvg lo trae en su paleta embebida con rgba E=(0,198,203,255). Las paletas de escena estan declaradas en PALETTE_LIST en el orden dado, y ambas son archivos existentes. Muestra = pixel interior de un relleno de id 3 (lejos de bordes), leido del render. Tolerancia 0 niveles: el color es exacto. En todos los casos los rellenos con otros ids no cambian (0 pixeles distintos fuera de la huella del id 3).",
+ "casos": [
+  {
+   "id": "PL02-01",
+   "prueba": "Dos paletas de escena con id 3: P1 = E, P2 = negro. Gana la primera.",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {"nombre": "P1", "filas": [{"id": "0x0000000000000003", "rgba": [0, 198, 203, 255]}]},
+    {"nombre": "P2", "filas": [{"id": "0x0000000000000003", "rgba": [0, 0, 0, 255]}]}
+   ],
+   "rgba_harmony": [0, 198, 203, 255]
+  },
+  {
+   "id": "PL02-02",
+   "prueba": "Igual, con la fila de P1 cambiada a rojo: la fila de la paleta de escena gana sobre el color embebido en el .tvg.",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {"nombre": "P1", "filas": [{"id": "0x0000000000000003", "rgba": [255, 0, 0, 255]}]},
+    {"nombre": "P2", "filas": [{"id": "0x0000000000000003", "rgba": [0, 0, 0, 255]}]}
+   ],
+   "rgba_harmony": [255, 0, 0, 255]
+  },
+  {
+   "id": "PL02-03",
+   "prueba": "Orden invertido en PALETTE_LIST: P2 (azul) antes que P1 (rojo). Gana la primera de la lista.",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {"nombre": "P2", "filas": [{"id": "0x0000000000000003", "rgba": [0, 0, 255, 255]}]},
+    {"nombre": "P1", "filas": [{"id": "0x0000000000000003", "rgba": [255, 0, 0, 255]}]}
+   ],
+   "rgba_harmony": [0, 0, 255, 255]
+  },
+  {
+   "id": "PL02-04",
+   "prueba": "Ninguna paleta de escena trae el id 3 (las filas llevan otro id, 0x0000000000000099): el relleno queda con el color embebido en el .tvg, E. No es negro ni transparente.",
+   "paletas_en_orden_de_PALETTE_LIST": [
+    {"nombre": "P1", "filas": [{"id": "0x0000000000000099", "rgba": [0, 198, 203, 255]}]},
+    {"nombre": "P2", "filas": [{"id": "0x0000000000000099", "rgba": [0, 0, 0, 255]}]}
+   ],
+   "rgba_harmony": [0, 198, 203, 255]
+  }
+ ],
+ "motor_comprobado": "Un motor que pinta el id 3 siempre negro (observado en el motor del 2026-12-01, pegcraft 7447ad8, que da (0,0,0) en PL02-01, 02, 03 y 04 con estas mismas escenas) falla los cuatro casos."
+}

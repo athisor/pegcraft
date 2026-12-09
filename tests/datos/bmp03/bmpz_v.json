@@ -1,0 +1,427 @@
+{
+ "nombre": "bmpz_v",
+ "descripcion": "bitmap/vector bajo cadena de PEG y Apply-Peg",
+ "fotogramas": 1,
+ "evaluar": [
+  1
+ ],
+ "elementos": [
+  {
+   "id": 2,
+   "nombre": "Dibujo_A",
+   "carpeta": "Dibujo_A",
+   "dibujos": [
+    "1"
+   ]
+  }
+ ],
+ "columnas": [
+  {
+   "nombre": "Col_Dibujo",
+   "tipo": 0,
+   "elemento": 2,
+   "secuencias": [
+    {
+     "cuadros": "1-999",
+     "dibujo": "1"
+    }
+   ]
+  }
+ ],
+ "nodos": [
+  {
+   "tipo": "READ",
+   "nombre": "v00_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col_Dibujo"
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "v00_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "v00"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "v03_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col_Dibujo"
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "v03_P0",
+   "attrs": {
+    "position/x": 0.0,
+    "position/y": 0.0,
+    "position/z": 5.696,
+    "position/separate": true,
+    "scale/x": 0.525,
+    "scale/y": 0.525
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "v03_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "v03"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "v05_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col_Dibujo"
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "v05_P0",
+   "attrs": {
+    "position/x": 3.0,
+    "position/y": 2.0,
+    "position/z": 3.0,
+    "position/separate": true,
+    "scale/x": 0.5,
+    "scale/y": 0.8,
+    "rotation/anglez": 30.0
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "v05_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "v05"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "v08_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col_Dibujo"
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "v08_P0",
+   "attrs": {
+    "position/x": 1.0,
+    "position/y": 1.0,
+    "position/z": 2.0,
+    "position/separate": true,
+    "scale/x": 0.7,
+    "scale/y": 0.7,
+    "rotation/anglez": 15.0
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "v08_P1",
+   "attrs": {
+    "position/x": -2.0,
+    "position/y": 0.0,
+    "position/z": 1.0,
+    "position/separate": true,
+    "scale/x": 0.6,
+    "scale/y": 0.9,
+    "rotation/anglez": -20.0,
+    "pivot/x": 1.0,
+    "pivot/y": 0.5
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "v08_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "v08"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "v09_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col_Dibujo"
+    },
+    "offset/x": 2.0,
+    "offset/y": 1.0,
+    "scale/x": 0.5,
+    "scale/y": 0.5,
+    "rotation/anglez": 25.0,
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "v09_P0",
+   "attrs": {
+    "position/x": 0.0,
+    "position/y": 0.0,
+    "position/z": 3.0,
+    "position/separate": true,
+    "scale/x": 0.8,
+    "scale/y": 0.8
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "v09_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "v09"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "v10_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col_Dibujo"
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "v10_P0",
+   "attrs": {
+    "position/x": 0.0,
+    "position/y": 0.0,
+    "position/z": 5.696,
+    "position/separate": true,
+    "scale/x": 0.525,
+    "scale/y": 0.525
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "v10_K1"
+  },
+  {
+   "tipo": "PEG_APPLY3_V2",
+   "nombre": "v10_AP",
+   "apagado": false
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "v10_PA",
+   "attrs": {
+    "position/x": 5.42,
+    "position/y": 4.03,
+    "position/z": 0.0,
+    "position/separate": true,
+    "scale/x": 0.346,
+    "scale/y": 0.346
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "v10_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "v10"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "v11_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col_Dibujo"
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "v11_P0",
+   "attrs": {
+    "position/x": 2.0,
+    "position/y": 1.0,
+    "position/z": 3.0,
+    "position/separate": true,
+    "scale/x": 0.8,
+    "scale/y": 0.8,
+    "rotation/anglez": 20.0
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "v11_K1"
+  },
+  {
+   "tipo": "PEG_APPLY3_V2",
+   "nombre": "v11_AP",
+   "apagado": false
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "v11_PA",
+   "attrs": {
+    "position/x": 1.0,
+    "position/y": 2.0,
+    "position/z": 1.0,
+    "position/separate": true,
+    "scale/x": 0.6,
+    "scale/y": 0.6,
+    "rotation/anglez": -15.0
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "v11_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "v11"
+  },
+  {
+   "tipo": "DISPLAY",
+   "nombre": "Pantalla"
+  }
+ ],
+ "enlaces": [
+  {
+   "origen": "v00_R",
+   "destino": "v00_K"
+  },
+  {
+   "origen": "v00_K",
+   "destino": "v00"
+  },
+  {
+   "origen": "v03_P0",
+   "destino": "v03_R"
+  },
+  {
+   "origen": "v03_R",
+   "destino": "v03_K"
+  },
+  {
+   "origen": "v03_K",
+   "destino": "v03"
+  },
+  {
+   "origen": "v05_P0",
+   "destino": "v05_R"
+  },
+  {
+   "origen": "v05_R",
+   "destino": "v05_K"
+  },
+  {
+   "origen": "v05_K",
+   "destino": "v05"
+  },
+  {
+   "origen": "v08_P0",
+   "destino": "v08_P1"
+  },
+  {
+   "origen": "v08_P1",
+   "destino": "v08_R"
+  },
+  {
+   "origen": "v08_R",
+   "destino": "v08_K"
+  },
+  {
+   "origen": "v08_K",
+   "destino": "v08"
+  },
+  {
+   "origen": "v09_P0",
+   "destino": "v09_R"
+  },
+  {
+   "origen": "v09_R",
+   "destino": "v09_K"
+  },
+  {
+   "origen": "v09_K",
+   "destino": "v09"
+  },
+  {
+   "origen": "v10_P0",
+   "destino": "v10_R"
+  },
+  {
+   "origen": "v10_R",
+   "destino": "v10_K1"
+  },
+  {
+   "origen": "v10_K1",
+   "destino": "v10_AP"
+  },
+  {
+   "origen": "v10_PA",
+   "destino": "v10_AP",
+   "puerto_destino": 2
+  },
+  {
+   "origen": "v10_AP",
+   "destino": "v10_K"
+  },
+  {
+   "origen": "v10_K",
+   "destino": "v10"
+  },
+  {
+   "origen": "v11_P0",
+   "destino": "v11_R"
+  },
+  {
+   "origen": "v11_R",
+   "destino": "v11_K1"
+  },
+  {
+   "origen": "v11_K1",
+   "destino": "v11_AP"
+  },
+  {
+   "origen": "v11_PA",
+   "destino": "v11_AP",
+   "puerto_destino": 2
+  },
+  {
+   "origen": "v11_AP",
+   "destino": "v11_K"
+  },
+  {
+   "origen": "v11_K",
+   "destino": "v11"
+  }
+ ]
+}

@@ -2,11 +2,11 @@
  "caso": "c17_peg_traslacion_pivote",
  "version_formato": 1,
  "descripcion": "Dos cadenas: Peg_Traslacion (posicion 3, -1,5, 0,5; sin giro) y Peg_Pivote (posicion 1, 0,5; pivote 1, 2; rotacion 30; escala 2, 3). Fija la unidad de la traslacion y del pivote de la matriz.",
- "origen": "paridad",
+ "origen": "convencion",
  "origen_por_bloque": {
   "grafo": "regla",
   "atributos": "regla",
-  "evaluacion": "paridad",
+  "evaluacion": "convencion",
   "medicion": "harmony"
  },
  "medicion": {
@@ -393,11 +393,11 @@
     "matriz": null,
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    },
    "Top/Peg_Pivote": {
@@ -424,11 +424,11 @@
     "matriz": null,
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    },
    "Top/Dibujo_T": {
@@ -462,12 +462,12 @@
     "matriz": null,
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
      "dibujo": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    },
    "Top/Dibujo_P": {
@@ -501,12 +501,12 @@
     "matriz": null,
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
      "dibujo": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    }
   },
@@ -535,11 +535,11 @@
     "matriz": null,
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    },
    "Top/Peg_Pivote": {
@@ -566,11 +566,11 @@
     "matriz": null,
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    },
    "Top/Dibujo_T": {
@@ -604,12 +604,12 @@
     "matriz": null,
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
      "dibujo": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    },
    "Top/Dibujo_P": {
@@ -643,12 +643,12 @@
     "matriz": null,
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
      "dibujo": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    }
   }

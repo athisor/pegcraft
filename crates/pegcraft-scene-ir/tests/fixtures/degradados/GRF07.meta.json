@@ -1,0 +1,131 @@
+{
+ "id": "GRF07",
+ "titulo": "lineal cuatro paradas con alfa",
+ "tipo": "linear",
+ "paradas_harmony": [
+  [
+   0.0,
+   255,
+   0,
+   0,
+   255
+  ],
+  [
+   0.3,
+   0,
+   255,
+   0,
+   0
+  ],
+  [
+   0.6,
+   0,
+   0,
+   255,
+   255
+  ],
+  [
+   1.0,
+   255,
+   255,
+   0,
+   128
+  ]
+ ],
+ "peg": {
+  "escala_x": 1,
+  "escala_y": 1,
+  "giro_grados": 0
+ },
+ "marco_y_compensacion": {
+  "marco": {
+   "ox": -500,
+   "oy": 0.0,
+   "xx": 1000,
+   "yy": 1000
+  },
+  "media_celda_px_imagen": [
+   -0.5,
+   0.5
+  ],
+  "delta_local": [
+   0.001157,
+   -0.001154
+  ]
+ },
+ "recorte_en_lienzo_1920x1080": [
+  737,
+  403,
+  1183,
+  677
+ ],
+ "comparar": {
+  "solo_interior": true,
+  "margen_px_del_borde": 3,
+  "tolerancia_8bit_color": 2,
+  "tolerancia_8bit_alfa": 2,
+  "nota": "el color de un pixel con alfa <= 8 no se compara (no esta definido en alfa straight)"
+ },
+ "error_medido_evaluacion_propia_vs_harmony": {
+  "color_max": 0.82,
+  "alfa_max": 0.82,
+  "media": 0.235,
+  "pixeles": 108204
+ },
+ "error_si_se_omite_la_media_celda": {
+  "color_max": 1.8,
+  "alfa_max": 1.8
+ },
+ "muestras_rgba": [
+  {
+   "x": 89,
+   "y": 137,
+   "rgba": [
+    94,
+    161,
+    0,
+    94
+   ]
+  },
+  {
+   "x": 178,
+   "y": 137,
+   "rgba": [
+    0,
+    174,
+    81,
+    81
+   ]
+  },
+  {
+   "x": 223,
+   "y": 137,
+   "rgba": [
+    0,
+    85,
+    170,
+    170
+   ]
+  },
+  {
+   "x": 267,
+   "y": 137,
+   "rgba": [
+    1,
+    1,
+    254,
+    254
+   ]
+  },
+  {
+   "x": 356,
+   "y": 137,
+   "rgba": [
+    133,
+    133,
+    122,
+    189
+   ]
+  }
+ ]
+}

@@ -1,0 +1,800 @@
+[
+  {
+    "nombre": "angled",
+    "categoria": "vista",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "animate_current",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "animate_off",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "animate_range",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "brush",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "center",
+    "categoria": "vista",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "centerline_editor",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "check",
+    "categoria": "interfaz",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "chevron_down",
+    "categoria": "interfaz",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "chevron_right",
+    "categoria": "interfaz",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "close",
+    "categoria": "interfaz",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "close_gap",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "contour_editor",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "copy",
+    "categoria": "edicion",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "cut",
+    "categoria": "edicion",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "drawing_pivot",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "dropper",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "ellipse",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "envelope",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "eraser",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "eye",
+    "categoria": "vista",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "eye_off",
+    "categoria": "vista",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "first",
+    "categoria": "transporte",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "fit_all",
+    "categoria": "vista",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "gradient",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "grid",
+    "categoria": "vista",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "hand",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "ink",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "inverse_kinematics",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "invisible_line",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "keyframe",
+    "categoria": "interfaz",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "knife",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "lasso",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "last",
+    "categoria": "transporte",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "lighttable",
+    "categoria": "vista",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "line",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "lock",
+    "categoria": "vista",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "loop",
+    "categoria": "transporte",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "menu",
+    "categoria": "interfaz",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "mirror",
+    "categoria": "vista",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "morphing",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "new",
+    "categoria": "archivo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "next",
+    "categoria": "transporte",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "node_autopatch",
+    "categoria": "nodo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "node_blur",
+    "categoria": "nodo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "node_colorart",
+    "categoria": "nodo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "node_composite",
+    "categoria": "nodo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "node_curve_deformer",
+    "categoria": "nodo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "node_cutter",
+    "categoria": "nodo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "node_display",
+    "categoria": "nodo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "node_glow",
+    "categoria": "nodo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "node_group",
+    "categoria": "nodo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "node_lineart",
+    "categoria": "nodo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "node_master_controller",
+    "categoria": "nodo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "node_offset_deformer",
+    "categoria": "nodo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "node_peg",
+    "categoria": "nodo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "node_point_constraint",
+    "categoria": "nodo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "node_port_in",
+    "categoria": "nodo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "node_port_out",
+    "categoria": "nodo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "node_read",
+    "categoria": "nodo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "node_static_constraint",
+    "categoria": "nodo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "node_transformation_switch",
+    "categoria": "nodo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "node_write",
+    "categoria": "nodo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "onion",
+    "categoria": "vista",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "open",
+    "categoria": "archivo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "paint",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "paint_unpainted",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "panel_camera",
+    "categoria": "panel",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "panel_colour",
+    "categoria": "panel",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "panel_console",
+    "categoria": "panel",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "panel_controllers",
+    "categoria": "panel",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "panel_curves",
+    "categoria": "panel",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "panel_drawing_view",
+    "categoria": "panel",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "panel_message_log",
+    "categoria": "panel",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "panel_node_library",
+    "categoria": "panel",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "panel_node_properties",
+    "categoria": "panel",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "panel_node_view",
+    "categoria": "panel",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "panel_substitutions",
+    "categoria": "panel",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "panel_timeline",
+    "categoria": "panel",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "panel_tool_properties",
+    "categoria": "panel",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "panel_toolbar",
+    "categoria": "panel",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "panel_top_view",
+    "categoria": "panel",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "panel_xsheet",
+    "categoria": "panel",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "paste",
+    "categoria": "edicion",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "pattern_brush",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "pause",
+    "categoria": "transporte",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "pencil",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "pencil_editor",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "perspective",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "play",
+    "categoria": "transporte",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "plus",
+    "categoria": "interfaz",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "polyline",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "prev",
+    "categoria": "transporte",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "rectangle",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "redo",
+    "categoria": "edicion",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "repaint",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "reposition_all",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "reset",
+    "categoria": "interfaz",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "reset_view",
+    "categoria": "vista",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "root",
+    "categoria": "vista",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "rotate_view",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "save",
+    "categoria": "archivo",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "search",
+    "categoria": "interfaz",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "select",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "smooth",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "stamp",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "terminal",
+    "categoria": "interfaz",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "text",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "transform",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "trash",
+    "categoria": "interfaz",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "undo",
+    "categoria": "edicion",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "unlock",
+    "categoria": "vista",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "unpaint",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  },
+  {
+    "nombre": "zoom",
+    "categoria": "herramienta",
+    "origen": "propio",
+    "autor": "equipo pegcraft",
+    "licencia": "MIT OR Apache-2.0"
+  }
+]

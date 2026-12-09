@@ -3,7 +3,7 @@
 Procedencia: tipos presentes en escenas reales P16; tipo 0 P18/P30; tipo 3 P17/P31-P35; tipo 2 P19/P34; opacas P36; una columna tipo 2 sin `path3D` (o sin
 puntos) existe en escenas reales y se trata como opaca (A3-02); «nunca lanza» es una regla propia de robustez (A3-01, A4-08).
 
-    cols = leer_columnas(escena_xml, metricas)       # perezoso: cada columna se construye al pedirla
+    cols = leer_columnas(escena_xml, metricas)       # perezoso: cada columna se construye al pedirla (cols.cargar_todas() las construye todas, más rápido)
     cols["Drawing"].dibujo(5)                        # ColExposicion -> (dibujo, id_elemento) | None
     cols["C_x"].valor(12.5)                          # ColFuncion -> float
     cols["C_pos"].posicion(12)                       # ColTrayectoria3D -> (x, y, z) en campos
@@ -14,6 +14,7 @@ from __future__ import annotations
 import xml.etree.ElementTree as ET
 from collections.abc import Mapping
 
+from .._gc import sin_recoleccion
 from .base import Columna, Metricas
 from .exposicion import ColExposicion
 from .funcion import ColFuncion
@@ -37,10 +38,16 @@ class Columnas(Mapping):
             if n is None:
                 self.avisos.append("columna sin nombre ignorada")
                 continue
-            if n in self._elems:
+            previa = self._elems.get(n)
+            if previa is not None:
+                if previa.get("type") == "0" and c.get("type") == "0":
+                    # DX01: con varias columnas de dibujo del mismo nombre, Harmony usa solo la primera del archivo; las demás se ignoran
+                    self.avisos.append(f"nombre de columna de dibujo repetido (gana la primera, DX01): {n}")
+                    continue
                 self.avisos.append(f"nombre de columna repetido (gana la última): {n}")
             self._elems[n] = c
         self._cache: dict[str, Columna] = {}
+        self._memo: dict = {}                    # columnas con el mismo contenido comparten el cálculo (ver ColFuncion y ColTrayectoria3D)
 
     def __len__(self) -> int:
         return len(self._elems)
@@ -57,6 +64,15 @@ class Columnas(Mapping):
             col = self._cache[nombre] = self._construir(nombre, self._elems[nombre])   # KeyError si no existe (contrato de Mapping)
         return col
 
+    def cargar_todas(self) -> int:
+        """Construye de una vez las columnas que aún no se han pedido y devuelve cuántas son en total. Equivale a `for n in cols: cols[n]`, pero con el
+        recolector de ciclos en pausa: en una escena grande (miles de columnas) cada pasada completa recorre todo el XML cargado y llegaba a ser un
+        tercio del tiempo. No cambia ninguna columna ni ningún aviso."""
+        with sin_recoleccion():
+            for nombre in self._elems:
+                self[nombre]
+        return len(self._elems)
+
     def _construir(self, nombre: str, c: ET.Element) -> Columna:
         try:
             tipo = int(c.get("type"))
@@ -66,11 +82,11 @@ class Columnas(Mapping):
             if tipo == 0:
                 return ColExposicion(nombre, tipo, c, self._validos)      # P18, P30
             if tipo == 3:
-                return ColFuncion(nombre, tipo, c)                        # P17, P31-P33
+                return ColFuncion(nombre, tipo, c, memo=self._memo)       # P17, P31-P33
             if tipo == 2:                                                 # P19, P34
                 if c.find("path3D") is None:                              # A3-02
                     return ColOpaca(nombre, tipo, c, "columna tipo 2 sin path3D: no se evalúa")
-                col = ColTrayectoria3D(nombre, tipo, c, self._metricas)
+                col = ColTrayectoria3D(nombre, tipo, c, self._metricas, memo=self._memo)
                 for a in self._avisos_metricas:
                     col.aviso(a)
                 return col

@@ -1,4 +1,4 @@
-"""escena Harmony (.xstage) -> directorio de plano externo (D-Fmt) usando el horneado existente (pegcraft.bake.hornear).
+"""escena Harmony (.xstage) -> directorio de plano externo (D-Fmt) usando el horneado de `bake2` (scene_ir 1.3 con `piece`).
 
 Layout escrito (salida = DIR):
   DIR/plano/scene.json                       Scene (timing, camera, instancia `escena`, library) + bloque `x-harmony`
@@ -7,7 +7,7 @@ Layout escrito (salida = DIR):
   DIR/biblioteca/rigs/<id>/definition.json   rig plano (1 peg por rama de READ, matrices MUNDO) + slots
   DIR/biblioteca/rigs/<id>/drawings/*.svg    SVG derivados (cache) + fuentes.json (ruta+hash del .tvg original)
   DIR/LEEME.md
-  DIR/_horneado/                             escena_f<N>.json + dibujos/ del horneado (intermedio, se puede borrar)
+  DIR/_horneado/dibujos/                     activos del horneado (intermedio, se puede borrar)
 """
 import json, hashlib, shutil, sys
 from pathlib import Path
@@ -28,7 +28,7 @@ Origen: {escena}  fotogramas {f0}:{f1}  ({n} cuadros)
 ## Que NO cabe y viaja como extension (el formato externo no lo lee ni lo dibuja hoy)
 - `extension_channels` (atributos que `Attribute` no tiene): `x:ShearX`, `x:Opacity`, `x:Order` (orden de apilado por cuadro), `x:Z`.
 - `escena.x-harmony.json`: capas de arte por rama (underlay/colour/line/overlay), CUTTER + mattes (recorte), puertos de composite,
-  razon del orden, avisos. Sin esto el render NO se reproduce (cutters = 0,053 de px_ok medido en PLANO fN).
+  razon del orden, avisos. Sin esto el render NO se reproduce (los recortes de los cutters no se pueden rearmar).
 
 ## Que se pierde (no esta en el horneado, y por tanto tampoco aqui)
 - La jerarquia de pegs (se hornea la matriz mundo: animar un brazo ya no mueve a sus hijos), pivotes, expresiones, 3D path/velocidad,
@@ -56,33 +56,27 @@ def _indice_tvg(esc):
     return ix
 
 
-def _nombres(piezas):
-    vistos, out = {}, []
-    for p in piezas:
-        k = f"{p['id']}@{'.'.join(str(x) for x in p.get('puertos', []))}"
-        n = vistos.get(k, 0); vistos[k] = n + 1
-        out.append(k if n == 0 else f"{k}#{n}")
-    return out
-
-
-def exportar(xs, f0, f1, salida, rid=None, **kw_hornear):
-    from ..bake.hornear import hornear
+def exportar(xs, f0, f1, salida, rid=None):
+    """Hornea con `bake2` (`scene_ir` 1.3, con `piece`) y deja los activos como `<clave>.json` (el contenido de cada pieza)."""
     xs = str(xs); out = Path(salida); esc = Path(xs).parent
     rid = rid or Path(xs).stem
     work = out / "_horneado"; work.mkdir(parents=True, exist_ok=True)
     frames = list(range(f0, f1 + 1)); J = {}
+    from ..bake2 import hornear as hornear2
+    from .desde_ir import escena_de_ir
     for f in frames:
-        ruta, _ = hornear(xs, f, str(work), nombre=f"escena_f{f}.json", **kw_hornear)
-        J[f] = json.load(open(ruta, encoding="utf-8"))
+        h = hornear2(xs, f, procedencia=True)
+        J[f] = escena_de_ir(h.scene_ir, h.avisos, work / "dibujos")
 
     # --- series por rama de READ
     P = {}
     for f in frames:
-        for k, p in zip(_nombres(J[f]["piezas"]), J[f]["piezas"]):
+        for k, p in zip(comun.nombres_piezas(J[f]["piezas"]), J[f]["piezas"]):
             P.setdefault(k, {"id": p["id"], "puertos": p.get("puertos", []), "fr": [], "rec": []})
             P[k]["fr"].append(f); P[k]["rec"].append(p)
 
     dib = {}      # id de dibujo -> archivo svg
+    tvg_de = {}   # id de dibujo -> .tvg de origen (lo declara la pieza)
     def reg(rel):
         n = Path(rel).name; dib[Path(rel).stem] = n; return Path(rel).stem
 
@@ -101,6 +95,9 @@ def exportar(xs, f0, f1, salida, rid=None, **kw_hornear):
         ext.append({"path": path, "attribute": "x:Order", "curve": comun.claves_hold(fr, [p["orden"] for p in rec])})
         ext.append({"path": path, "attribute": "x:Z", "curve": comun.claves_hold(fr, [p["z"] for p in rec])})
         ids = [reg(p["dibujo"]) for p in rec]
+        for p, i_ in zip(rec, ids):
+            if p.get("tvg"):
+                tvg_de[i_] = p["tvg"]
         expo.append({"path": path, "level": d["id"], "runs": comun.runs(fr, ids)})
         extras = []
         for p in rec:
@@ -121,7 +118,8 @@ def exportar(xs, f0, f1, salida, rid=None, **kw_hornear):
             fuentes[did] = {"archivo": arch, "aviso": "svg no encontrado en el horneado"}; continue
         shutil.copyfile(src, dd / arch)
         base, defo = (did.split("__def_", 1) + [None])[:2] if "__def_" in did else (did, None)
-        t = tvg.get(base)
+        t = tvg.get(base) or (esc / tvg_de[did] if tvg_de.get(did) else None)
+        t = t if t is not None and Path(t).is_file() else None
         fuentes[did] = {"archivo": arch, "sha256_svg": _sha(src), "derivado_de": base if defo else None, "deformador": defo,
                         "tvg": (str(t.relative_to(esc)).replace("\\", "/") if t else None), "sha256_tvg": (_sha(t) if t else None)}
     json.dump({"escena": xs, "nota": "SVG = cache derivado; el .tvg es la fuente (solo lectura)", "dibujos": fuentes},

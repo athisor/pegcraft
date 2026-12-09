@@ -1,0 +1,117 @@
+{
+ "id": "GRF10",
+ "titulo": "radial con la caja descentrada",
+ "tipo": "radial",
+ "paradas_harmony": [
+  [
+   0.0,
+   0,
+   0,
+   0,
+   255
+  ],
+  [
+   1.0,
+   255,
+   255,
+   255,
+   255
+  ]
+ ],
+ "peg": {
+  "escala_x": 1,
+  "escala_y": 1,
+  "giro_grados": 0
+ },
+ "marco_y_compensacion": {
+  "marco": {
+   "ox": -200.0,
+   "oy": 0.0,
+   "xx": 700.0,
+   "yy": 200.0
+  },
+  "media_celda_px_imagen": [
+   -0.5,
+   0.5
+  ],
+  "delta_local": [
+   0.001652,
+   -0.005769
+  ]
+ },
+ "recorte_en_lienzo_1920x1080": [
+  564,
+  447,
+  1183,
+  633
+ ],
+ "comparar": {
+  "solo_interior": true,
+  "margen_px_del_borde": 3,
+  "tolerancia_8bit_color": 2,
+  "tolerancia_8bit_alfa": 2,
+  "nota": "el color de un pixel con alfa <= 8 no se compara (no esta definido en alfa straight)"
+ },
+ "error_medido_evaluacion_propia_vs_harmony": {
+  "color_max": 1.29,
+  "alfa_max": 0.0,
+  "media": 0.24,
+  "pixeles": 100632
+ },
+ "error_si_se_omite_la_media_celda": {
+  "color_max": 2.81,
+  "alfa_max": 0.0
+ },
+ "muestras_rgba": [
+  {
+   "x": 123,
+   "y": 93,
+   "rgba": [
+    157,
+    157,
+    157,
+    255
+   ]
+  },
+  {
+   "x": 247,
+   "y": 93,
+   "rgba": [
+    53,
+    53,
+    53,
+    255
+   ]
+  },
+  {
+   "x": 309,
+   "y": 93,
+   "rgba": [
+    3,
+    3,
+    3,
+    255
+   ]
+  },
+  {
+   "x": 371,
+   "y": 93,
+   "rgba": [
+    52,
+    52,
+    52,
+    255
+   ]
+  },
+  {
+   "x": 495,
+   "y": 93,
+   "rgba": [
+    156,
+    156,
+    156,
+    255
+   ]
+  }
+ ]
+}

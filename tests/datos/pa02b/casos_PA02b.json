@@ -1,0 +1,9319 @@
+{
+ "nota": "Unidades: x 60 px/campo, y 45 px/campo, y hacia arriba en la escena; la caja de Harmony esta en px del lienzo 1920x1080 (y hacia abajo). Imagen: rectangulo de 463x347 px con centro (-59.5,+43.5) px. Persp(z)=12/(12-z). 'pred' es la regla PA02b aplicada a la cadena que hereda la imagen; err_px_max = max(|dcx|,|dcy|,|dw|).",
+ "casos": [
+  {
+   "id": "t0",
+   "descripcion": "control plano: READ(PEG_A) -> APPLY.0 ; PEG_B -> APPLY.2 ; APPLY -> SALIDA",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "READ": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     }
+    },
+    "enlaces": [
+     [
+      "READ",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1007,
+      440,
+      1123,
+      528
+     ],
+     "pred_centro": [
+      1065.1,
+      484.1
+     ],
+     "pred_ancho": 115.8,
+     "pred_alto": 86.8,
+     "err_px_max": 0.25
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "pred_centro": [
+      1080.3,
+      451.0
+     ],
+     "pred_ancho": 308.7,
+     "pred_alto": 231.3,
+     "err_px_max": 0.33
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1023,
+      407,
+      1178,
+      524
+     ],
+     "pred_centro": [
+      1100.2,
+      465.5
+     ],
+     "pred_ancho": 154.3,
+     "pred_alto": 115.7,
+     "err_px_max": 0.67
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "pred_centro": [
+      1080.2,
+      450.8
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      573,
+      251,
+      1190,
+      713
+     ],
+     "pred_centro": [
+      880.7,
+      482.0
+     ],
+     "pred_ancho": 617.3,
+     "pred_alto": 462.7,
+     "err_px_max": 0.83
+    }
+   ]
+  },
+  {
+   "id": "t1",
+   "descripcion": "READ_1(PEG_A) -> COMP_1 -> READ_2 (entrada de imagen) -> COMP_2 -> APPLY.0 ; composites 'como mapa de bits' (el valor por omision al crearlos)",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "COMP_2": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_2",
+      0,
+      "COMP_2",
+      0
+     ],
+     [
+      "COMP_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1007,
+      440,
+      1123,
+      528
+     ],
+     "pred_centro": [
+      1065.1,
+      484.1
+     ],
+     "pred_ancho": 115.8,
+     "pred_alto": 86.8,
+     "err_px_max": 0.25
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "pred_centro": [
+      1080.3,
+      451.0
+     ],
+     "pred_ancho": 308.7,
+     "pred_alto": 231.3,
+     "err_px_max": 0.33
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1023,
+      407,
+      1178,
+      524
+     ],
+     "pred_centro": [
+      1100.2,
+      465.5
+     ],
+     "pred_ancho": 154.3,
+     "pred_alto": 115.7,
+     "err_px_max": 0.67
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "pred_centro": [
+      1080.2,
+      450.8
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      573,
+      251,
+      1190,
+      713
+     ],
+     "pred_centro": [
+      880.7,
+      482.0
+     ],
+     "pred_ancho": 617.3,
+     "pred_alto": 462.7,
+     "err_px_max": 0.83
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "descripcion": "READ_1(PEG_A) -> COMP_1 -> APPLY.0 (composite directo al Apply)",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "COMP_1",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1007,
+      440,
+      1123,
+      528
+     ],
+     "pred_centro": [
+      1065.1,
+      484.1
+     ],
+     "pred_ancho": 115.8,
+     "pred_alto": 86.8,
+     "err_px_max": 0.25
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "pred_centro": [
+      1080.3,
+      451.0
+     ],
+     "pred_ancho": 308.7,
+     "pred_alto": 231.3,
+     "err_px_max": 0.33
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1023,
+      407,
+      1178,
+      524
+     ],
+     "pred_centro": [
+      1100.2,
+      465.5
+     ],
+     "pred_ancho": 154.3,
+     "pred_alto": 115.7,
+     "err_px_max": 0.67
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "pred_centro": [
+      1080.2,
+      450.8
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      573,
+      251,
+      1190,
+      713
+     ],
+     "pred_centro": [
+      880.7,
+      482.0
+     ],
+     "pred_ancho": 617.3,
+     "pred_alto": 462.7,
+     "err_px_max": 0.83
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "descripcion": "sin Apply: READ_1(PEG_A) -> COMP_1 -> READ_2 -> SALIDA (que dibuja READ_2)",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_2",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      814,
+      431,
+      1046,
+      605
+     ],
+     "pred_centro": [
+      930.2,
+      518.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      573,
+      251,
+      1190,
+      713
+     ],
+     "pred_centro": [
+      880.7,
+      482.0
+     ],
+     "pred_ancho": 617.3,
+     "pred_alto": 462.7,
+     "err_px_max": 0.83
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      766,
+      395,
+      1075,
+      627
+     ],
+     "pred_centro": [
+      920.3,
+      511.0
+     ],
+     "pred_ancho": 308.7,
+     "pred_alto": 231.3,
+     "err_px_max": 0.33
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      729,
+      278,
+      1192,
+      625
+     ],
+     "pred_centro": [
+      960.5,
+      451.5
+     ],
+     "pred_ancho": 463.0,
+     "pred_alto": 347.0,
+     "err_px_max": 0.0
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      669,
+      323,
+      1132,
+      670
+     ],
+     "pred_centro": [
+      900.5,
+      496.5
+     ],
+     "pred_ancho": 463.0,
+     "pred_alto": 347.0,
+     "err_px_max": 0.0
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      669,
+      323,
+      1132,
+      670
+     ],
+     "pred_centro": [
+      900.5,
+      496.5
+     ],
+     "pred_ancho": 463.0,
+     "pred_alto": 347.0,
+     "err_px_max": 0.0
+    }
+   ]
+  },
+  {
+   "id": "t1p",
+   "descripcion": "igual que t1 con los dos composites en modo Atravesar (passthrough)",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {
+       "COMPOSITE_MODE": "compositePassthrough"
+      }
+     },
+     "COMP_2": {
+      "tipo": "COMPOSITE",
+      "atributos": {
+       "COMPOSITE_MODE": "compositePassthrough"
+      }
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_2",
+      0,
+      "COMP_2",
+      0
+     ],
+     [
+      "COMP_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1007,
+      440,
+      1123,
+      528
+     ],
+     "pred_centro": [
+      1065.1,
+      484.1
+     ],
+     "pred_ancho": 115.8,
+     "pred_alto": 86.8,
+     "err_px_max": 0.25
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "pred_centro": [
+      1080.3,
+      451.0
+     ],
+     "pred_ancho": 308.7,
+     "pred_alto": 231.3,
+     "err_px_max": 0.33
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1023,
+      407,
+      1178,
+      524
+     ],
+     "pred_centro": [
+      1100.2,
+      465.5
+     ],
+     "pred_ancho": 154.3,
+     "pred_alto": 115.7,
+     "err_px_max": 0.67
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "pred_centro": [
+      1080.2,
+      450.8
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      573,
+      251,
+      1190,
+      713
+     ],
+     "pred_centro": [
+      880.7,
+      482.0
+     ],
+     "pred_ancho": 617.3,
+     "pred_alto": 462.7,
+     "err_px_max": 0.83
+    }
+   ]
+  },
+  {
+   "id": "t1pb",
+   "descripcion": "t1 con COMP_1 passthrough y COMP_2 bitmap",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {
+       "COMPOSITE_MODE": "compositePassthrough"
+      }
+     },
+     "COMP_2": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_2",
+      0,
+      "COMP_2",
+      0
+     ],
+     [
+      "COMP_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1007,
+      440,
+      1123,
+      528
+     ],
+     "pred_centro": [
+      1065.1,
+      484.1
+     ],
+     "pred_ancho": 115.8,
+     "pred_alto": 86.8,
+     "err_px_max": 0.25
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "pred_centro": [
+      1080.3,
+      451.0
+     ],
+     "pred_ancho": 308.7,
+     "pred_alto": 231.3,
+     "err_px_max": 0.33
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1023,
+      407,
+      1178,
+      524
+     ],
+     "pred_centro": [
+      1100.2,
+      465.5
+     ],
+     "pred_ancho": 154.3,
+     "pred_alto": 115.7,
+     "err_px_max": 0.67
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "pred_centro": [
+      1080.2,
+      450.8
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      573,
+      251,
+      1190,
+      713
+     ],
+     "pred_centro": [
+      880.7,
+      482.0
+     ],
+     "pred_ancho": 617.3,
+     "pred_alto": 462.7,
+     "err_px_max": 0.83
+    }
+   ]
+  },
+  {
+   "id": "t1bp",
+   "descripcion": "t1 con COMP_1 bitmap y COMP_2 passthrough",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "COMP_2": {
+      "tipo": "COMPOSITE",
+      "atributos": {
+       "COMPOSITE_MODE": "compositePassthrough"
+      }
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_2",
+      0,
+      "COMP_2",
+      0
+     ],
+     [
+      "COMP_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1007,
+      440,
+      1123,
+      528
+     ],
+     "pred_centro": [
+      1065.1,
+      484.1
+     ],
+     "pred_ancho": 115.8,
+     "pred_alto": 86.8,
+     "err_px_max": 0.25
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "pred_centro": [
+      1080.3,
+      451.0
+     ],
+     "pred_ancho": 308.7,
+     "pred_alto": 231.3,
+     "err_px_max": 0.33
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1023,
+      407,
+      1178,
+      524
+     ],
+     "pred_centro": [
+      1100.2,
+      465.5
+     ],
+     "pred_ancho": 154.3,
+     "pred_alto": 115.7,
+     "err_px_max": 0.67
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "pred_centro": [
+      1080.2,
+      450.8
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      573,
+      251,
+      1190,
+      713
+     ],
+     "pred_centro": [
+      880.7,
+      482.0
+     ],
+     "pred_ancho": 617.3,
+     "pred_alto": 462.7,
+     "err_px_max": 0.83
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "descripcion": "como t1 pero con grupos: G1={READ_1,COMP_1}, G2={READ_2,COMP_2} (Multi-Port-In/Out automaticos); la topologia del caso real",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "COMP_2": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_2",
+      0,
+      "COMP_2",
+      0
+     ],
+     [
+      "COMP_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": [
+     {
+      "nombre": "G1",
+      "nodos": [
+       "READ_1",
+       "COMP_1"
+      ]
+     },
+     {
+      "nombre": "G2",
+      "nodos": [
+       "READ_2",
+       "COMP_2"
+      ]
+     }
+    ]
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1007,
+      440,
+      1123,
+      528
+     ],
+     "pred_centro": [
+      1065.1,
+      484.1
+     ],
+     "pred_ancho": 115.8,
+     "pred_alto": 86.8,
+     "err_px_max": 0.25
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "pred_centro": [
+      1080.3,
+      451.0
+     ],
+     "pred_ancho": 308.7,
+     "pred_alto": 231.3,
+     "err_px_max": 0.33
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1023,
+      407,
+      1178,
+      524
+     ],
+     "pred_centro": [
+      1100.2,
+      465.5
+     ],
+     "pred_ancho": 154.3,
+     "pred_alto": 115.7,
+     "err_px_max": 0.67
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "pred_centro": [
+      1080.2,
+      450.8
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      573,
+      251,
+      1190,
+      713
+     ],
+     "pred_centro": [
+      880.7,
+      482.0
+     ],
+     "pred_ancho": 617.3,
+     "pred_alto": 462.7,
+     "err_px_max": 0.83
+    }
+   ]
+  },
+  {
+   "id": "t4p",
+   "descripcion": "t4 con composites passthrough",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {
+       "COMPOSITE_MODE": "compositePassthrough"
+      }
+     },
+     "COMP_2": {
+      "tipo": "COMPOSITE",
+      "atributos": {
+       "COMPOSITE_MODE": "compositePassthrough"
+      }
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_2",
+      0,
+      "COMP_2",
+      0
+     ],
+     [
+      "COMP_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": [
+     {
+      "nombre": "G1",
+      "nodos": [
+       "READ_1",
+       "COMP_1"
+      ]
+     },
+     {
+      "nombre": "G2",
+      "nodos": [
+       "READ_2",
+       "COMP_2"
+      ]
+     }
+    ]
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1007,
+      440,
+      1123,
+      528
+     ],
+     "pred_centro": [
+      1065.1,
+      484.1
+     ],
+     "pred_ancho": 115.8,
+     "pred_alto": 86.8,
+     "err_px_max": 0.25
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "pred_centro": [
+      1080.3,
+      451.0
+     ],
+     "pred_ancho": 308.7,
+     "pred_alto": 231.3,
+     "err_px_max": 0.33
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1023,
+      407,
+      1178,
+      524
+     ],
+     "pred_centro": [
+      1100.2,
+      465.5
+     ],
+     "pred_ancho": 154.3,
+     "pred_alto": 115.7,
+     "err_px_max": 0.67
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "pred_centro": [
+      1080.2,
+      450.8
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      573,
+      251,
+      1190,
+      713
+     ],
+     "pred_centro": [
+      880.7,
+      482.0
+     ],
+     "pred_ancho": 617.3,
+     "pred_alto": 462.7,
+     "err_px_max": 0.83
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "descripcion": "t1 con solo G1={READ_1,COMP_1}",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "COMP_2": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_2",
+      0,
+      "COMP_2",
+      0
+     ],
+     [
+      "COMP_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": [
+     {
+      "nombre": "G1",
+      "nodos": [
+       "READ_1",
+       "COMP_1"
+      ]
+     }
+    ]
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1007,
+      440,
+      1123,
+      528
+     ],
+     "pred_centro": [
+      1065.1,
+      484.1
+     ],
+     "pred_ancho": 115.8,
+     "pred_alto": 86.8,
+     "err_px_max": 0.25
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "pred_centro": [
+      1080.3,
+      451.0
+     ],
+     "pred_ancho": 308.7,
+     "pred_alto": 231.3,
+     "err_px_max": 0.33
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1023,
+      407,
+      1178,
+      524
+     ],
+     "pred_centro": [
+      1100.2,
+      465.5
+     ],
+     "pred_ancho": 154.3,
+     "pred_alto": 115.7,
+     "err_px_max": 0.67
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "pred_centro": [
+      1080.2,
+      450.8
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      573,
+      251,
+      1190,
+      713
+     ],
+     "pred_centro": [
+      880.7,
+      482.0
+     ],
+     "pred_ancho": 617.3,
+     "pred_alto": 462.7,
+     "err_px_max": 0.83
+    }
+   ]
+  },
+  {
+   "id": "t5b",
+   "descripcion": "t1 con solo G2={READ_2,COMP_2}",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "COMP_2": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_2",
+      0,
+      "COMP_2",
+      0
+     ],
+     [
+      "COMP_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": [
+     {
+      "nombre": "G2",
+      "nodos": [
+       "READ_2",
+       "COMP_2"
+      ]
+     }
+    ]
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1007,
+      440,
+      1123,
+      528
+     ],
+     "pred_centro": [
+      1065.1,
+      484.1
+     ],
+     "pred_ancho": 115.8,
+     "pred_alto": 86.8,
+     "err_px_max": 0.25
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "pred_centro": [
+      1080.3,
+      451.0
+     ],
+     "pred_ancho": 308.7,
+     "pred_alto": 231.3,
+     "err_px_max": 0.33
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1023,
+      407,
+      1178,
+      524
+     ],
+     "pred_centro": [
+      1100.2,
+      465.5
+     ],
+     "pred_ancho": 154.3,
+     "pred_alto": 115.7,
+     "err_px_max": 0.67
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "pred_centro": [
+      1080.2,
+      450.8
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      573,
+      251,
+      1190,
+      713
+     ],
+     "pred_centro": [
+      880.7,
+      482.0
+     ],
+     "pred_ancho": 617.3,
+     "pred_alto": 462.7,
+     "err_px_max": 0.83
+    }
+   ]
+  },
+  {
+   "id": "t6m",
+   "descripcion": "READ_2 lee una columna SIN exposicion: READ_1(PEG_A) -> COMP_1 -> READ_2 -> SALIDA. Resultado: no dibuja nada (READ_2 no pasa la imagen de arriba, dibuja la suya)",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "ninguno (columna sin exposicion)",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_2",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": [
+      0.5,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_harmony": null
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": [
+      1,
+      3,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_harmony": null
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": [
+      0.5,
+      3,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_harmony": null
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": [
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_harmony": null
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_harmony": null
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      1,
+      0,
+      3
+     ],
+     "caja_harmony": null
+    }
+   ]
+  },
+  {
+   "id": "t7",
+   "descripcion": "READ_1(PEG_A) -> COMP_1 -> READ_2 -> APPLY.0 (sin COMP_2)",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1007,
+      440,
+      1123,
+      528
+     ],
+     "pred_centro": [
+      1065.1,
+      484.1
+     ],
+     "pred_ancho": 115.8,
+     "pred_alto": 86.8,
+     "err_px_max": 0.25
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "pred_centro": [
+      1080.3,
+      451.0
+     ],
+     "pred_ancho": 308.7,
+     "pred_alto": 231.3,
+     "err_px_max": 0.33
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1023,
+      407,
+      1178,
+      524
+     ],
+     "pred_centro": [
+      1100.2,
+      465.5
+     ],
+     "pred_ancho": 154.3,
+     "pred_alto": 115.7,
+     "err_px_max": 0.67
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "pred_centro": [
+      1080.2,
+      450.8
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      573,
+      251,
+      1190,
+      713
+     ],
+     "pred_centro": [
+      880.7,
+      482.0
+     ],
+     "pred_ancho": 617.3,
+     "pred_alto": 462.7,
+     "err_px_max": 0.83
+    }
+   ]
+  },
+  {
+   "id": "t8",
+   "descripcion": "READ_1(PEG_A) -> READ_2 (puerto 0 de un READ conectado a otro READ) -> APPLY.0",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "READ_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1007,
+      440,
+      1123,
+      528
+     ],
+     "pred_centro": [
+      1065.1,
+      484.1
+     ],
+     "pred_ancho": 115.8,
+     "pred_alto": 86.8,
+     "err_px_max": 0.25
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "pred_centro": [
+      1080.3,
+      451.0
+     ],
+     "pred_ancho": 308.7,
+     "pred_alto": 231.3,
+     "err_px_max": 0.33
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1023,
+      407,
+      1178,
+      524
+     ],
+     "pred_centro": [
+      1100.2,
+      465.5
+     ],
+     "pred_ancho": 154.3,
+     "pred_alto": 115.7,
+     "err_px_max": 0.67
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "pred_centro": [
+      1080.2,
+      450.8
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      573,
+      251,
+      1190,
+      713
+     ],
+     "pred_centro": [
+      880.7,
+      482.0
+     ],
+     "pred_ancho": 617.3,
+     "pred_alto": 462.7,
+     "err_px_max": 0.83
+    }
+   ]
+  },
+  {
+   "id": "t9",
+   "descripcion": "READ_1(PEG_A) -> COMP_0 -> COMP_1 -> READ_2 -> APPLY.0 (composites anidados)",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "COMP_0": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_0",
+      0
+     ],
+     [
+      "COMP_0",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1007,
+      440,
+      1123,
+      528
+     ],
+     "pred_centro": [
+      1065.1,
+      484.1
+     ],
+     "pred_ancho": 115.8,
+     "pred_alto": 86.8,
+     "err_px_max": 0.25
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "pred_centro": [
+      1080.3,
+      451.0
+     ],
+     "pred_ancho": 308.7,
+     "pred_alto": 231.3,
+     "err_px_max": 0.33
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1023,
+      407,
+      1178,
+      524
+     ],
+     "pred_centro": [
+      1100.2,
+      465.5
+     ],
+     "pred_ancho": 154.3,
+     "pred_alto": 115.7,
+     "err_px_max": 0.67
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "pred_centro": [
+      1080.2,
+      450.8
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      573,
+      251,
+      1190,
+      713
+     ],
+     "pred_centro": [
+      880.7,
+      482.0
+     ],
+     "pred_ancho": 617.3,
+     "pred_alto": 462.7,
+     "err_px_max": 0.83
+    }
+   ]
+  },
+  {
+   "id": "t5c",
+   "descripcion": "t1 con solo G1={READ_1}",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "COMP_2": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_2",
+      0,
+      "COMP_2",
+      0
+     ],
+     [
+      "COMP_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": [
+     {
+      "nombre": "G1",
+      "nodos": [
+       "READ_1"
+      ]
+     }
+    ]
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1007,
+      440,
+      1123,
+      528
+     ],
+     "pred_centro": [
+      1065.1,
+      484.1
+     ],
+     "pred_ancho": 115.8,
+     "pred_alto": 86.8,
+     "err_px_max": 0.25
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "pred_centro": [
+      1080.3,
+      451.0
+     ],
+     "pred_ancho": 308.7,
+     "pred_alto": 231.3,
+     "err_px_max": 0.33
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1023,
+      407,
+      1178,
+      524
+     ],
+     "pred_centro": [
+      1100.2,
+      465.5
+     ],
+     "pred_ancho": 154.3,
+     "pred_alto": 115.7,
+     "err_px_max": 0.67
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "pred_centro": [
+      1080.2,
+      450.8
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      573,
+      251,
+      1190,
+      713
+     ],
+     "pred_centro": [
+      880.7,
+      482.0
+     ],
+     "pred_ancho": 617.3,
+     "pred_alto": 462.7,
+     "err_px_max": 0.83
+    }
+   ]
+  },
+  {
+   "id": "t4_equiv",
+   "descripcion": "t4 con los parametros del caso real (A: escala .525, z 5.696; B: pos 5.42/4.03, escala .346)",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "COMP_2": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_2",
+      0,
+      "COMP_2",
+      0
+     ],
+     [
+      "COMP_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": [
+     {
+      "nombre": "G1",
+      "nodos": [
+       "READ_1",
+       "COMP_1"
+      ]
+     },
+     {
+      "nombre": "G2",
+      "nodos": [
+       "READ_2",
+       "COMP_2"
+      ]
+     }
+    ]
+   },
+   "filas": [
+    {
+     "caso": "equivalente al caso real",
+     "A": {
+      "escala": 0.525,
+      "z": 5.696,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       5.42,
+       4.03
+      ],
+      "escala": 0.346,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": "la de PEG_A",
+     "caja_harmony": [
+      1478,
+      120,
+      1639,
+      240
+     ],
+     "pred_centro": [
+      1558.5,
+      179.7
+     ],
+     "pred_ancho": 160.1,
+     "pred_alto": 120.0,
+     "err_px_max": 0.9
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "descripcion": "2 fuentes en COMP_1 (puerto 0: READ_1(PEG_A), puerto 1: READ_1b(PEG_X)) -> READ_2 -> APPLY.0  [la cadena heredada por READ_2/APPLY es la de: ultimo puerto (PEG_X)]",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "PEG_X": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "1",
+       "position.y": "0",
+       "scale.x": "0.5",
+       "scale.y": "0.5",
+       "position.z": "2"
+      }
+     },
+     "PEG_Y": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "-1",
+       "position.y": "1",
+       "scale.x": "0.25",
+       "scale.y": "0.25",
+       "position.z": "1"
+      }
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_1b": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_X"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_1b",
+      0,
+      "COMP_1",
+      1
+     ],
+     [
+      "READ_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1052,
+      421,
+      1192,
+      525
+     ],
+     "pred_centro": [
+      1122.2,
+      472.9
+     ],
+     "pred_ancho": 138.9,
+     "pred_alto": 104.1,
+     "err_px_max": 1.1
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1052,
+      421,
+      1192,
+      525
+     ],
+     "pred_centro": [
+      1122.2,
+      472.9
+     ],
+     "pred_ancho": 138.9,
+     "pred_alto": 104.1,
+     "err_px_max": 1.1
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1052,
+      421,
+      1192,
+      525
+     ],
+     "pred_centro": [
+      1122.2,
+      472.9
+     ],
+     "pred_ancho": 138.9,
+     "pred_alto": 104.1,
+     "err_px_max": 1.1
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1052,
+      421,
+      1192,
+      525
+     ],
+     "pred_centro": [
+      1122.2,
+      472.9
+     ],
+     "pred_ancho": 138.9,
+     "pred_alto": 104.1,
+     "err_px_max": 1.1
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1052,
+      421,
+      1192,
+      525
+     ],
+     "pred_centro": [
+      1122.2,
+      472.9
+     ],
+     "pred_ancho": 138.9,
+     "pred_alto": 104.1,
+     "err_px_max": 1.1
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      814,
+      354,
+      1211,
+      651
+     ],
+     "pred_centro": [
+      1011.9,
+      502.7
+     ],
+     "pred_ancho": 396.9,
+     "pred_alto": 297.4,
+     "err_px_max": 0.64
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "descripcion": "2 fuentes en COMP_1 invertidas (puerto 0: READ_1b(PEG_X), puerto 1: READ_1(PEG_A))  [la cadena heredada por READ_2/APPLY es la de: ultimo puerto (PEG_A)]",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "PEG_X": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "1",
+       "position.y": "0",
+       "scale.x": "0.5",
+       "scale.y": "0.5",
+       "position.z": "2"
+      }
+     },
+     "PEG_Y": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "-1",
+       "position.y": "1",
+       "scale.x": "0.25",
+       "scale.y": "0.25",
+       "position.z": "1"
+      }
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "READ_1b": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_X"
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1b",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      1
+     ],
+     [
+      "READ_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      0,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1007,
+      440,
+      1123,
+      528
+     ],
+     "pred_centro": [
+      1065.1,
+      484.1
+     ],
+     "pred_ancho": 115.8,
+     "pred_alto": 86.8,
+     "err_px_max": 0.25
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      1,
+      3,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "pred_centro": [
+      1080.3,
+      451.0
+     ],
+     "pred_ancho": 308.7,
+     "pred_alto": 231.3,
+     "err_px_max": 0.33
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      3,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1023,
+      407,
+      1178,
+      524
+     ],
+     "pred_centro": [
+      1100.2,
+      465.5
+     ],
+     "pred_ancho": 154.3,
+     "pred_alto": 115.7,
+     "err_px_max": 0.67
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "caja_harmony": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "pred_centro": [
+      1080.2,
+      450.8
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      573,
+      251,
+      1190,
+      713
+     ],
+     "pred_centro": [
+      880.7,
+      482.0
+     ],
+     "pred_ancho": 617.3,
+     "pred_alto": 462.7,
+     "err_px_max": 0.83
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "descripcion": "2 fuentes: puerto 0 READ_1(PEG_A), puerto 1 READ_n(PEG_ID identidad)  [la cadena heredada por READ_2/APPLY es la de: ultimo puerto (cadena identidad)]",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "PEG_X": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "1",
+       "position.y": "0",
+       "scale.x": "0.5",
+       "scale.y": "0.5",
+       "position.z": "2"
+      }
+     },
+     "PEG_Y": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "-1",
+       "position.y": "1",
+       "scale.x": "0.25",
+       "scale.y": "0.25",
+       "position.z": "1"
+      }
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "PEG_ID": {
+      "tipo": "PEG",
+      "atributos": {}
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_n": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_ID"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_n",
+      0,
+      "COMP_1",
+      1
+     ],
+     [
+      "READ_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      573,
+      251,
+      1190,
+      713
+     ],
+     "pred_centro": [
+      880.7,
+      482.0
+     ],
+     "pred_ancho": 617.3,
+     "pred_alto": 462.7,
+     "err_px_max": 0.83
+    }
+   ]
+  },
+  {
+   "id": "m6",
+   "descripcion": "3 fuentes: PEG_A, PEG_X, PEG_Y en los puertos 0,1,2  [la cadena heredada por READ_2/APPLY es la de: ultimo puerto (PEG_Y)]",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "PEG_X": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "1",
+       "position.y": "0",
+       "scale.x": "0.5",
+       "scale.y": "0.5",
+       "position.z": "2"
+      }
+     },
+     "PEG_Y": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "-1",
+       "position.y": "1",
+       "scale.x": "0.25",
+       "scale.y": "0.25",
+       "position.z": "1"
+      }
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_1b": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_X"
+     },
+     "READ_1c": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_Y"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_1b",
+      0,
+      "COMP_1",
+      1
+     ],
+     [
+      "READ_1c",
+      0,
+      "COMP_1",
+      2
+     ],
+     [
+      "READ_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.25,
+      1,
+      -1,
+      1,
+      0
+     ],
+     "caja_harmony": [
+      1018,
+      436,
+      1082,
+      484
+     ],
+     "pred_centro": [
+      1050.1,
+      460.4
+     ],
+     "pred_ancho": 63.1,
+     "pred_alto": 47.3,
+     "err_px_max": 0.86
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.25,
+      1,
+      -1,
+      1,
+      0
+     ],
+     "caja_harmony": [
+      1018,
+      436,
+      1082,
+      484
+     ],
+     "pred_centro": [
+      1050.1,
+      460.4
+     ],
+     "pred_ancho": 63.1,
+     "pred_alto": 47.3,
+     "err_px_max": 0.86
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.25,
+      1,
+      -1,
+      1,
+      0
+     ],
+     "caja_harmony": [
+      1018,
+      436,
+      1082,
+      484
+     ],
+     "pred_centro": [
+      1050.1,
+      460.4
+     ],
+     "pred_ancho": 63.1,
+     "pred_alto": 47.3,
+     "err_px_max": 0.86
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.25,
+      1,
+      -1,
+      1,
+      0
+     ],
+     "caja_harmony": [
+      1018,
+      436,
+      1082,
+      484
+     ],
+     "pred_centro": [
+      1050.1,
+      460.4
+     ],
+     "pred_ancho": 63.1,
+     "pred_alto": 47.3,
+     "err_px_max": 0.86
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.25,
+      1,
+      -1,
+      1,
+      0
+     ],
+     "caja_harmony": [
+      1018,
+      436,
+      1082,
+      484
+     ],
+     "pred_centro": [
+      1050.1,
+      460.4
+     ],
+     "pred_ancho": 63.1,
+     "pred_alto": 47.3,
+     "err_px_max": 0.86
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": [
+      0.25,
+      1,
+      -1,
+      1,
+      0
+     ],
+     "caja_harmony": [
+      761,
+      391,
+      935,
+      521
+     ],
+     "pred_centro": [
+      847.7,
+      456.2
+     ],
+     "pred_ancho": 173.6,
+     "pred_alto": 130.1,
+     "err_px_max": 0.38
+    }
+   ]
+  },
+  {
+   "id": "m6b",
+   "descripcion": "3 fuentes: PEG_Y, PEG_A, PEG_X en los puertos 0,1,2  [la cadena heredada por READ_2/APPLY es la de: ultimo puerto (PEG_X)]",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "PEG_X": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "1",
+       "position.y": "0",
+       "scale.x": "0.5",
+       "scale.y": "0.5",
+       "position.z": "2"
+      }
+     },
+     "PEG_Y": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "-1",
+       "position.y": "1",
+       "scale.x": "0.25",
+       "scale.y": "0.25",
+       "position.z": "1"
+      }
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {}
+     },
+     "READ_1c": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_Y"
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_1b": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_X"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1c",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      1
+     ],
+     [
+      "READ_1b",
+      0,
+      "COMP_1",
+      2
+     ],
+     [
+      "READ_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1052,
+      421,
+      1192,
+      525
+     ],
+     "pred_centro": [
+      1122.2,
+      472.9
+     ],
+     "pred_ancho": 138.9,
+     "pred_alto": 104.1,
+     "err_px_max": 1.1
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1052,
+      421,
+      1192,
+      525
+     ],
+     "pred_centro": [
+      1122.2,
+      472.9
+     ],
+     "pred_ancho": 138.9,
+     "pred_alto": 104.1,
+     "err_px_max": 1.1
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1052,
+      421,
+      1192,
+      525
+     ],
+     "pred_centro": [
+      1122.2,
+      472.9
+     ],
+     "pred_ancho": 138.9,
+     "pred_alto": 104.1,
+     "err_px_max": 1.1
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1052,
+      421,
+      1192,
+      525
+     ],
+     "pred_centro": [
+      1122.2,
+      472.9
+     ],
+     "pred_ancho": 138.9,
+     "pred_alto": 104.1,
+     "err_px_max": 1.1
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1052,
+      421,
+      1192,
+      525
+     ],
+     "pred_centro": [
+      1122.2,
+      472.9
+     ],
+     "pred_ancho": 138.9,
+     "pred_alto": 104.1,
+     "err_px_max": 1.1
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      814,
+      354,
+      1211,
+      651
+     ],
+     "pred_centro": [
+      1011.9,
+      502.7
+     ],
+     "pred_ancho": 396.9,
+     "pred_alto": 297.4,
+     "err_px_max": 0.64
+    }
+   ]
+  },
+  {
+   "id": "m7",
+   "descripcion": "m1 con OUTPUT_Z = RIGHTMOST en COMP_1  [la cadena heredada por READ_2/APPLY es la de: puerto 0 (PEG_A)]",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "PEG_X": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "1",
+       "position.y": "0",
+       "scale.x": "0.5",
+       "scale.y": "0.5",
+       "position.z": "2"
+      }
+     },
+     "PEG_Y": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "-1",
+       "position.y": "1",
+       "scale.x": "0.25",
+       "scale.y": "0.25",
+       "position.z": "1"
+      }
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {
+       "OUTPUT_Z": "RIGHTMOST"
+      }
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_1b": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_X"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_1b",
+      0,
+      "COMP_1",
+      1
+     ],
+     [
+      "READ_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      0,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1007,
+      440,
+      1123,
+      528
+     ],
+     "pred_centro": [
+      1065.1,
+      484.1
+     ],
+     "pred_ancho": 115.8,
+     "pred_alto": 86.8,
+     "err_px_max": 0.25
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      1,
+      3,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "pred_centro": [
+      1080.3,
+      451.0
+     ],
+     "pred_ancho": 308.7,
+     "pred_alto": 231.3,
+     "err_px_max": 0.33
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      3,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1023,
+      407,
+      1178,
+      524
+     ],
+     "pred_centro": [
+      1100.2,
+      465.5
+     ],
+     "pred_ancho": 154.3,
+     "pred_alto": 115.7,
+     "err_px_max": 0.67
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "caja_harmony": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "pred_centro": [
+      1080.2,
+      450.8
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      573,
+      251,
+      1190,
+      713
+     ],
+     "pred_centro": [
+      880.7,
+      482.0
+     ],
+     "pred_ancho": 617.3,
+     "pred_alto": 462.7,
+     "err_px_max": 0.83
+    }
+   ]
+  },
+  {
+   "id": "m7f",
+   "descripcion": "m1 con OUTPUT_Z = FRONTMOST  [la cadena heredada por READ_2/APPLY es la de: la de mayor Z acumulada]",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "PEG_X": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "1",
+       "position.y": "0",
+       "scale.x": "0.5",
+       "scale.y": "0.5",
+       "position.z": "2"
+      }
+     },
+     "PEG_Y": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "-1",
+       "position.y": "1",
+       "scale.x": "0.25",
+       "scale.y": "0.25",
+       "position.z": "1"
+      }
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {
+       "OUTPUT_Z": "FRONTMOST"
+      }
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_1b": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_X"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_1b",
+      0,
+      "COMP_1",
+      1
+     ],
+     [
+      "READ_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1052,
+      421,
+      1192,
+      525
+     ],
+     "pred_centro": [
+      1122.2,
+      472.9
+     ],
+     "pred_ancho": 138.9,
+     "pred_alto": 104.1,
+     "err_px_max": 1.1
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      1,
+      3,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "pred_centro": [
+      1080.3,
+      451.0
+     ],
+     "pred_ancho": 308.7,
+     "pred_alto": 231.3,
+     "err_px_max": 0.33
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      3,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1023,
+      407,
+      1178,
+      524
+     ],
+     "pred_centro": [
+      1100.2,
+      465.5
+     ],
+     "pred_ancho": 154.3,
+     "pred_alto": 115.7,
+     "err_px_max": 0.67
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1052,
+      421,
+      1192,
+      525
+     ],
+     "pred_centro": [
+      1122.2,
+      472.9
+     ],
+     "pred_ancho": 138.9,
+     "pred_alto": 104.1,
+     "err_px_max": 1.1
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1052,
+      421,
+      1192,
+      525
+     ],
+     "pred_centro": [
+      1122.2,
+      472.9
+     ],
+     "pred_ancho": 138.9,
+     "pred_alto": 104.1,
+     "err_px_max": 1.1
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      814,
+      354,
+      1211,
+      651
+     ],
+     "pred_centro": [
+      1011.9,
+      502.7
+     ],
+     "pred_ancho": 396.9,
+     "pred_alto": 297.4,
+     "err_px_max": 0.64
+    }
+   ]
+  },
+  {
+   "id": "m7b",
+   "descripcion": "m1 con OUTPUT_Z = BACKMOST  [la cadena heredada por READ_2/APPLY es la de: la de menor Z acumulada]",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "PEG_X": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "1",
+       "position.y": "0",
+       "scale.x": "0.5",
+       "scale.y": "0.5",
+       "position.z": "2"
+      }
+     },
+     "PEG_Y": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "-1",
+       "position.y": "1",
+       "scale.x": "0.25",
+       "scale.y": "0.25",
+       "position.z": "1"
+      }
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {
+       "OUTPUT_Z": "BACKMOST"
+      }
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_1b": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_X"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_1b",
+      0,
+      "COMP_1",
+      1
+     ],
+     [
+      "READ_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      0,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1007,
+      440,
+      1123,
+      528
+     ],
+     "pred_centro": [
+      1065.1,
+      484.1
+     ],
+     "pred_ancho": 115.8,
+     "pred_alto": 86.8,
+     "err_px_max": 0.25
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1052,
+      421,
+      1192,
+      525
+     ],
+     "pred_centro": [
+      1122.2,
+      472.9
+     ],
+     "pred_ancho": 138.9,
+     "pred_alto": 104.1,
+     "err_px_max": 1.1
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1052,
+      421,
+      1192,
+      525
+     ],
+     "pred_centro": [
+      1122.2,
+      472.9
+     ],
+     "pred_ancho": 138.9,
+     "pred_alto": 104.1,
+     "err_px_max": 1.1
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "caja_harmony": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "pred_centro": [
+      1080.2,
+      450.8
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      573,
+      251,
+      1190,
+      713
+     ],
+     "pred_centro": [
+      880.7,
+      482.0
+     ],
+     "pred_ancho": 617.3,
+     "pred_alto": 462.7,
+     "err_px_max": 0.83
+    }
+   ]
+  },
+  {
+   "id": "m8",
+   "descripcion": "m1 con OUTPUT_Z = PORTNUMBER, OUTPUT_Z_INPUT_PORT = 0 (se satura al primero)  [la cadena heredada por READ_2/APPLY es la de: puerto 0 (PEG_A)]",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "PEG_X": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "1",
+       "position.y": "0",
+       "scale.x": "0.5",
+       "scale.y": "0.5",
+       "position.z": "2"
+      }
+     },
+     "PEG_Y": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "-1",
+       "position.y": "1",
+       "scale.x": "0.25",
+       "scale.y": "0.25",
+       "position.z": "1"
+      }
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {
+       "OUTPUT_Z": "PORTNUMBER",
+       "OUTPUT_Z_INPUT_PORT": "0"
+      }
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_1b": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_X"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_1b",
+      0,
+      "COMP_1",
+      1
+     ],
+     [
+      "READ_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      0,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1007,
+      440,
+      1123,
+      528
+     ],
+     "pred_centro": [
+      1065.1,
+      484.1
+     ],
+     "pred_ancho": 115.8,
+     "pred_alto": 86.8,
+     "err_px_max": 0.25
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      1,
+      3,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "pred_centro": [
+      1080.3,
+      451.0
+     ],
+     "pred_ancho": 308.7,
+     "pred_alto": 231.3,
+     "err_px_max": 0.33
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      3,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1023,
+      407,
+      1178,
+      524
+     ],
+     "pred_centro": [
+      1100.2,
+      465.5
+     ],
+     "pred_ancho": 154.3,
+     "pred_alto": 115.7,
+     "err_px_max": 0.67
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "caja_harmony": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "pred_centro": [
+      1080.2,
+      450.8
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      573,
+      251,
+      1190,
+      713
+     ],
+     "pred_centro": [
+      880.7,
+      482.0
+     ],
+     "pred_ancho": 617.3,
+     "pred_alto": 462.7,
+     "err_px_max": 0.83
+    }
+   ]
+  },
+  {
+   "id": "m9",
+   "descripcion": "m6 con PORTNUMBER 1  [la cadena heredada por READ_2/APPLY es la de: puerto 0 (PEG_A)]",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "PEG_X": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "1",
+       "position.y": "0",
+       "scale.x": "0.5",
+       "scale.y": "0.5",
+       "position.z": "2"
+      }
+     },
+     "PEG_Y": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "-1",
+       "position.y": "1",
+       "scale.x": "0.25",
+       "scale.y": "0.25",
+       "position.z": "1"
+      }
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {
+       "OUTPUT_Z": "PORTNUMBER",
+       "OUTPUT_Z_INPUT_PORT": "1"
+      }
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_1b": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_X"
+     },
+     "READ_1c": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_Y"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_1b",
+      0,
+      "COMP_1",
+      1
+     ],
+     [
+      "READ_1c",
+      0,
+      "COMP_1",
+      2
+     ],
+     [
+      "READ_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      0,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1007,
+      440,
+      1123,
+      528
+     ],
+     "pred_centro": [
+      1065.1,
+      484.1
+     ],
+     "pred_ancho": 115.8,
+     "pred_alto": 86.8,
+     "err_px_max": 0.25
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      1,
+      3,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "pred_centro": [
+      1080.3,
+      451.0
+     ],
+     "pred_ancho": 308.7,
+     "pred_alto": 231.3,
+     "err_px_max": 0.33
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      3,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1023,
+      407,
+      1178,
+      524
+     ],
+     "pred_centro": [
+      1100.2,
+      465.5
+     ],
+     "pred_ancho": 154.3,
+     "pred_alto": 115.7,
+     "err_px_max": 0.67
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "caja_harmony": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "pred_centro": [
+      1080.2,
+      450.8
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      934,
+      386,
+      1166,
+      560
+     ],
+     "pred_centro": [
+      1050.2,
+      473.2
+     ],
+     "pred_ancho": 231.5,
+     "pred_alto": 173.5,
+     "err_px_max": 0.5
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      573,
+      251,
+      1190,
+      713
+     ],
+     "pred_centro": [
+      880.7,
+      482.0
+     ],
+     "pred_ancho": 617.3,
+     "pred_alto": 462.7,
+     "err_px_max": 0.83
+    }
+   ]
+  },
+  {
+   "id": "m9b",
+   "descripcion": "m6 con PORTNUMBER 2  [la cadena heredada por READ_2/APPLY es la de: puerto 1 (PEG_X)]",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "PEG_X": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "1",
+       "position.y": "0",
+       "scale.x": "0.5",
+       "scale.y": "0.5",
+       "position.z": "2"
+      }
+     },
+     "PEG_Y": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "-1",
+       "position.y": "1",
+       "scale.x": "0.25",
+       "scale.y": "0.25",
+       "position.z": "1"
+      }
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {
+       "OUTPUT_Z": "PORTNUMBER",
+       "OUTPUT_Z_INPUT_PORT": "2"
+      }
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_1b": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_X"
+     },
+     "READ_1c": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_Y"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_1b",
+      0,
+      "COMP_1",
+      1
+     ],
+     [
+      "READ_1c",
+      0,
+      "COMP_1",
+      2
+     ],
+     [
+      "READ_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1052,
+      421,
+      1192,
+      525
+     ],
+     "pred_centro": [
+      1122.2,
+      472.9
+     ],
+     "pred_ancho": 138.9,
+     "pred_alto": 104.1,
+     "err_px_max": 1.1
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1052,
+      421,
+      1192,
+      525
+     ],
+     "pred_centro": [
+      1122.2,
+      472.9
+     ],
+     "pred_ancho": 138.9,
+     "pred_alto": 104.1,
+     "err_px_max": 1.1
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1052,
+      421,
+      1192,
+      525
+     ],
+     "pred_centro": [
+      1122.2,
+      472.9
+     ],
+     "pred_ancho": 138.9,
+     "pred_alto": 104.1,
+     "err_px_max": 1.1
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1052,
+      421,
+      1192,
+      525
+     ],
+     "pred_centro": [
+      1122.2,
+      472.9
+     ],
+     "pred_ancho": 138.9,
+     "pred_alto": 104.1,
+     "err_px_max": 1.1
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1052,
+      421,
+      1192,
+      525
+     ],
+     "pred_centro": [
+      1122.2,
+      472.9
+     ],
+     "pred_ancho": 138.9,
+     "pred_alto": 104.1,
+     "err_px_max": 1.1
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": [
+      0.5,
+      2,
+      1,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      814,
+      354,
+      1211,
+      651
+     ],
+     "pred_centro": [
+      1011.9,
+      502.7
+     ],
+     "pred_ancho": 396.9,
+     "pred_alto": 297.4,
+     "err_px_max": 0.64
+    }
+   ]
+  },
+  {
+   "id": "m9c",
+   "descripcion": "m6 con PORTNUMBER 3  [la cadena heredada por READ_2/APPLY es la de: puerto 2 (PEG_Y)]",
+   "topologia": {
+    "nodos": {
+     "PEG_A": {
+      "tipo": "PEG"
+     },
+     "PEG_B": {
+      "tipo": "PEG"
+     },
+     "APPLY": {
+      "tipo": "PEG_APPLY3_V2"
+     },
+     "PEG_X": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "1",
+       "position.y": "0",
+       "scale.x": "0.5",
+       "scale.y": "0.5",
+       "position.z": "2"
+      }
+     },
+     "PEG_Y": {
+      "tipo": "PEG",
+      "atributos": {
+       "position.separate": "Y",
+       "scale.separate": "Y",
+       "enable3d": "Y",
+       "rotation.separate": "Y",
+       "position.x": "-1",
+       "position.y": "1",
+       "scale.x": "0.25",
+       "scale.y": "0.25",
+       "position.z": "1"
+      }
+     },
+     "COMP_1": {
+      "tipo": "COMPOSITE",
+      "atributos": {
+       "OUTPUT_Z": "PORTNUMBER",
+       "OUTPUT_Z_INPUT_PORT": "3"
+      }
+     },
+     "READ_1": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_A"
+     },
+     "READ_1b": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_X"
+     },
+     "READ_1c": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "PEG_Y"
+     },
+     "READ_2": {
+      "tipo": "READ",
+      "dibujo": "rectangulo",
+      "padre_puerto0": "COMP_1"
+     }
+    },
+    "enlaces": [
+     [
+      "READ_1",
+      0,
+      "COMP_1",
+      0
+     ],
+     [
+      "READ_1b",
+      0,
+      "COMP_1",
+      1
+     ],
+     [
+      "READ_1c",
+      0,
+      "COMP_1",
+      2
+     ],
+     [
+      "READ_2",
+      0,
+      "APPLY",
+      0
+     ],
+     [
+      "PEG_B",
+      0,
+      "APPLY",
+      2
+     ],
+     [
+      "APPLY",
+      0,
+      "SALIDA",
+      0
+     ]
+    ],
+    "grupos": []
+   },
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.25,
+      1,
+      -1,
+      1,
+      0
+     ],
+     "caja_harmony": [
+      1018,
+      436,
+      1082,
+      484
+     ],
+     "pred_centro": [
+      1050.1,
+      460.4
+     ],
+     "pred_ancho": 63.1,
+     "pred_alto": 47.3,
+     "err_px_max": 0.86
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.25,
+      1,
+      -1,
+      1,
+      0
+     ],
+     "caja_harmony": [
+      1018,
+      436,
+      1082,
+      484
+     ],
+     "pred_centro": [
+      1050.1,
+      460.4
+     ],
+     "pred_ancho": 63.1,
+     "pred_alto": 47.3,
+     "err_px_max": 0.86
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": {
+      "escala": 0.5,
+      "z": 3,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.25,
+      1,
+      -1,
+      1,
+      0
+     ],
+     "caja_harmony": [
+      1018,
+      436,
+      1082,
+      484
+     ],
+     "pred_centro": [
+      1050.1,
+      460.4
+     ],
+     "pred_ancho": 63.1,
+     "pred_alto": 47.3,
+     "err_px_max": 0.86
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       1,
+       1
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.25,
+      1,
+      -1,
+      1,
+      0
+     ],
+     "caja_harmony": [
+      1018,
+      436,
+      1082,
+      484
+     ],
+     "pred_centro": [
+      1050.1,
+      460.4
+     ],
+     "pred_ancho": 63.1,
+     "pred_alto": 47.3,
+     "err_px_max": 0.86
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       2,
+       1
+      ],
+      "escala": 0.5,
+      "giro": 0,
+      "z": 0
+     },
+     "cadena_heredada": [
+      0.25,
+      1,
+      -1,
+      1,
+      0
+     ],
+     "caja_harmony": [
+      1018,
+      436,
+      1082,
+      484
+     ],
+     "pred_centro": [
+      1050.1,
+      460.4
+     ],
+     "pred_ancho": 63.1,
+     "pred_alto": 47.3,
+     "err_px_max": 0.86
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": {
+      "escala": 1,
+      "z": 0,
+      "pos": [
+       0,
+       0
+      ],
+      "giro": 0
+     },
+     "B": {
+      "pos": [
+       0,
+       0
+      ],
+      "escala": 1,
+      "giro": 0,
+      "z": 3
+     },
+     "cadena_heredada": [
+      0.25,
+      1,
+      -1,
+      1,
+      0
+     ],
+     "caja_harmony": [
+      761,
+      391,
+      935,
+      521
+     ],
+     "pred_centro": [
+      847.7,
+      456.2
+     ],
+     "pred_ancho": 173.6,
+     "pred_alto": 130.1,
+     "err_px_max": 0.38
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "descripcion": "COMP_1 con 2 fuentes (puerto 0 READ_1(PEG_A), puerto 1 READ_1b(PEG_X)) directo a APPLY.0: cada READ conserva su cadena; la caja es la UNION de las dos",
+   "topologia": "READ_1(PEG_A), READ_1b(PEG_X) -> COMP_1 -> APPLY.0 ; PEG_B -> APPLY.2",
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": [
+      0.5,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1007,
+      421,
+      1192,
+      528
+     ]
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": [
+      1,
+      3,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      926,
+      335,
+      1235,
+      567
+     ]
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": [
+      0.5,
+      3,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1023,
+      407,
+      1192,
+      525
+     ]
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": [
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      964,
+      364,
+      1196,
+      538
+     ]
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      934,
+      386,
+      1192,
+      560
+     ]
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      1,
+      0,
+      3
+     ],
+     "caja_harmony": [
+      573,
+      251,
+      1211,
+      713
+     ]
+    }
+   ],
+   "union_predicha": {
+    "pb_m3:A=s.5 B=(2,1,.5)": {
+     "caja_medida": [
+      1007,
+      421,
+      1192,
+      528
+     ],
+     "union_predicha": [
+      1007.2,
+      420.9,
+      1191.6,
+      527.5
+     ],
+     "err_px_max": 0.5
+    },
+    "pb_m3:A=z3 B=(2,1,.5)": {
+     "caja_medida": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "union_predicha": [
+      926.0,
+      335.3,
+      1234.7,
+      566.7
+     ],
+     "err_px_max": 0.33
+    },
+    "pb_m3:A=s.5,z3 B=(2,1,.5)": {
+     "caja_medida": [
+      1023,
+      407,
+      1192,
+      525
+     ],
+     "union_predicha": [
+      1023.0,
+      407.7,
+      1191.6,
+      525.0
+     ],
+     "err_px_max": 0.67
+    },
+    "pb_m3:A=pos(1,1) B=(2,1,.5)": {
+     "caja_medida": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "union_predicha": [
+      964.5,
+      364.0,
+      1196.0,
+      537.5
+     ],
+     "err_px_max": 0.5
+    },
+    "pb_m3:A=id B=(2,1,.5)": {
+     "caja_medida": [
+      934,
+      386,
+      1192,
+      560
+     ],
+     "union_predicha": [
+      934.5,
+      386.5,
+      1191.6,
+      560.0
+     ],
+     "err_px_max": 0.5
+    },
+    "pb_m3:A=id B=z3": {
+     "caja_medida": [
+      573,
+      251,
+      1211,
+      713
+     ],
+     "union_predicha": [
+      572.0,
+      250.7,
+      1210.3,
+      713.3
+     ],
+     "err_px_max": 1.0
+    },
+    "pb_m4:A=s.5 B=(2,1,.5)": {
+     "caja_medida": [
+      1007,
+      421,
+      1192,
+      528
+     ],
+     "union_predicha": [
+      1007.2,
+      420.9,
+      1191.6,
+      527.5
+     ],
+     "err_px_max": 0.5
+    },
+    "pb_m4:A=z3 B=(2,1,.5)": {
+     "caja_medida": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "union_predicha": [
+      926.0,
+      335.3,
+      1234.7,
+      566.7
+     ],
+     "err_px_max": 0.33
+    },
+    "pb_m4:A=s.5,z3 B=(2,1,.5)": {
+     "caja_medida": [
+      1023,
+      407,
+      1192,
+      525
+     ],
+     "union_predicha": [
+      1023.0,
+      407.7,
+      1191.6,
+      525.0
+     ],
+     "err_px_max": 0.67
+    },
+    "pb_m4:A=pos(1,1) B=(2,1,.5)": {
+     "caja_medida": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "union_predicha": [
+      964.5,
+      364.0,
+      1196.0,
+      537.5
+     ],
+     "err_px_max": 0.5
+    },
+    "pb_m4:A=id B=(2,1,.5)": {
+     "caja_medida": [
+      934,
+      386,
+      1192,
+      560
+     ],
+     "union_predicha": [
+      934.5,
+      386.5,
+      1191.6,
+      560.0
+     ],
+     "err_px_max": 0.5
+    },
+    "pb_m4:A=id B=z3": {
+     "caja_medida": [
+      573,
+      251,
+      1211,
+      713
+     ],
+     "union_predicha": [
+      572.0,
+      250.7,
+      1210.3,
+      713.3
+     ],
+     "err_px_max": 1.0
+    }
+   }
+  },
+  {
+   "id": "m4",
+   "descripcion": "como m3 con los puertos invertidos",
+   "topologia": "READ_1(PEG_A), READ_1b(PEG_X) -> COMP_1 -> APPLY.0 ; PEG_B -> APPLY.2",
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": [
+      0.5,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1007,
+      421,
+      1192,
+      528
+     ]
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": [
+      1,
+      3,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      926,
+      335,
+      1235,
+      567
+     ]
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": [
+      0.5,
+      3,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      1023,
+      407,
+      1192,
+      525
+     ]
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": [
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      964,
+      364,
+      1196,
+      538
+     ]
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_harmony": [
+      934,
+      386,
+      1192,
+      560
+     ]
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      1,
+      0,
+      3
+     ],
+     "caja_harmony": [
+      573,
+      251,
+      1211,
+      713
+     ]
+    }
+   ],
+   "union_predicha": {
+    "pb_m3:A=s.5 B=(2,1,.5)": {
+     "caja_medida": [
+      1007,
+      421,
+      1192,
+      528
+     ],
+     "union_predicha": [
+      1007.2,
+      420.9,
+      1191.6,
+      527.5
+     ],
+     "err_px_max": 0.5
+    },
+    "pb_m3:A=z3 B=(2,1,.5)": {
+     "caja_medida": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "union_predicha": [
+      926.0,
+      335.3,
+      1234.7,
+      566.7
+     ],
+     "err_px_max": 0.33
+    },
+    "pb_m3:A=s.5,z3 B=(2,1,.5)": {
+     "caja_medida": [
+      1023,
+      407,
+      1192,
+      525
+     ],
+     "union_predicha": [
+      1023.0,
+      407.7,
+      1191.6,
+      525.0
+     ],
+     "err_px_max": 0.67
+    },
+    "pb_m3:A=pos(1,1) B=(2,1,.5)": {
+     "caja_medida": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "union_predicha": [
+      964.5,
+      364.0,
+      1196.0,
+      537.5
+     ],
+     "err_px_max": 0.5
+    },
+    "pb_m3:A=id B=(2,1,.5)": {
+     "caja_medida": [
+      934,
+      386,
+      1192,
+      560
+     ],
+     "union_predicha": [
+      934.5,
+      386.5,
+      1191.6,
+      560.0
+     ],
+     "err_px_max": 0.5
+    },
+    "pb_m3:A=id B=z3": {
+     "caja_medida": [
+      573,
+      251,
+      1211,
+      713
+     ],
+     "union_predicha": [
+      572.0,
+      250.7,
+      1210.3,
+      713.3
+     ],
+     "err_px_max": 1.0
+    },
+    "pb_m4:A=s.5 B=(2,1,.5)": {
+     "caja_medida": [
+      1007,
+      421,
+      1192,
+      528
+     ],
+     "union_predicha": [
+      1007.2,
+      420.9,
+      1191.6,
+      527.5
+     ],
+     "err_px_max": 0.5
+    },
+    "pb_m4:A=z3 B=(2,1,.5)": {
+     "caja_medida": [
+      926,
+      335,
+      1235,
+      567
+     ],
+     "union_predicha": [
+      926.0,
+      335.3,
+      1234.7,
+      566.7
+     ],
+     "err_px_max": 0.33
+    },
+    "pb_m4:A=s.5,z3 B=(2,1,.5)": {
+     "caja_medida": [
+      1023,
+      407,
+      1192,
+      525
+     ],
+     "union_predicha": [
+      1023.0,
+      407.7,
+      1191.6,
+      525.0
+     ],
+     "err_px_max": 0.67
+    },
+    "pb_m4:A=pos(1,1) B=(2,1,.5)": {
+     "caja_medida": [
+      964,
+      364,
+      1196,
+      538
+     ],
+     "union_predicha": [
+      964.5,
+      364.0,
+      1196.0,
+      537.5
+     ],
+     "err_px_max": 0.5
+    },
+    "pb_m4:A=id B=(2,1,.5)": {
+     "caja_medida": [
+      934,
+      386,
+      1192,
+      560
+     ],
+     "union_predicha": [
+      934.5,
+      386.5,
+      1191.6,
+      560.0
+     ],
+     "err_px_max": 0.5
+    },
+    "pb_m4:A=id B=z3": {
+     "caja_medida": [
+      573,
+      251,
+      1211,
+      713
+     ],
+     "union_predicha": [
+      572.0,
+      250.7,
+      1210.3,
+      713.3
+     ],
+     "err_px_max": 1.0
+    }
+   }
+  }
+ ]
+}

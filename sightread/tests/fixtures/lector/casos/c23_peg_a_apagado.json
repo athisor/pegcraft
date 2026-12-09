@@ -1,0 +1,23 @@
+{
+ "nombre": "c23_peg_a_apagado",
+ "descripcion": "El mismo PEG, apagado: el READ queda como si no hubiera PEG (A8-02).",
+ "fotogramas": 2,
+ "evaluar": [1],
+ "elementos": [
+  {"id": 2, "nombre": "Dibujo_A", "carpeta": "Dibujo_A", "dibujos": ["1"]}
+ ],
+ "columnas": [
+  {"nombre": "Col_Dibujo", "tipo": 0, "elemento": 2, "secuencias": [{"cuadros": "1-2", "dibujo": "1"}]}
+ ],
+ "nodos": [
+  {"tipo": "PEG", "nombre": "Peg_A", "attrs": {"position/x": 2, "position/y": 1.5, "position/z": 2, "rotation/anglez": 10, "scale/x": 1.5, "scale/y": 0.75}, "apagado": true},
+  {"tipo": "READ", "nombre": "Dibujo_A", "attrs": {"drawing/element": {"col": "Col_Dibujo"}, "offset/x": -1, "offset/y": 1}},
+  {"tipo": "COMPOSITE", "nombre": "Composite"},
+  {"tipo": "DISPLAY", "nombre": "Pantalla"}
+ ],
+ "enlaces": [
+  {"origen": "Peg_A", "destino": "Dibujo_A"},
+  {"origen": "Dibujo_A", "destino": "Composite"},
+  {"origen": "Composite", "destino": "Pantalla"}
+ ]
+}

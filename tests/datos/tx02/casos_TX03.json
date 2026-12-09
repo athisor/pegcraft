@@ -1,0 +1,655 @@
+{
+ "version": "TX03",
+ "estado": "derivado: el modelo de posicion es el de TX02 (medido); el recorte por la forma sale de un dibujo real (ver regla_TX03.md) y NO se midio con una imagen sintetica porque un .tvg no se puede crear ni parchear (firma)",
+ "convenciones": "resolucion 1920x1080, fieldChart 12, k=0.288, READ con escala S y sin offset; px: x hacia la derecha, y hacia abajo; sobre fondo transparente",
+ "caso_recorte_por_la_forma": {
+  "imagen": {
+   "ancho": 8,
+   "alto": 4,
+   "bpp": 32,
+   "pixel(i,j)": "RGBA = (32*i, 64*j, 128, 255), fila 0 arriba"
+  },
+  "TGCO": [
+   8000.0,
+   0,
+   0,
+   4000.0,
+   -4000.0,
+   -2000.0
+  ],
+  "READ": {
+   "escala": 0.5,
+   "angulo": 0
+  },
+  "forma": "rectangulo X en [-4000, 1200], Y en [-2000, 2000] (cubre todo el alto y el 65 % del ancho de la imagen)",
+  "regla": "se pinta solo la interseccion de la forma con la caja de la imagen; fuera de la forma no se pinta aunque la imagen tenga pixeles opacos",
+  "muestras": [
+   {
+    "texel": [
+     0,
+     0
+    ],
+    "px": [
+     456.0,
+     324.0
+    ],
+    "dentro_de_la_forma": true,
+    "rgba_esperado": [
+     0,
+     0,
+     128,
+     255
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     1,
+     0
+    ],
+    "px": [
+     600.0,
+     324.0
+    ],
+    "dentro_de_la_forma": true,
+    "rgba_esperado": [
+     32,
+     0,
+     128,
+     255
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     2,
+     0
+    ],
+    "px": [
+     744.0,
+     324.0
+    ],
+    "dentro_de_la_forma": true,
+    "rgba_esperado": [
+     64,
+     0,
+     128,
+     255
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     3,
+     0
+    ],
+    "px": [
+     888.0,
+     324.0
+    ],
+    "dentro_de_la_forma": true,
+    "rgba_esperado": [
+     96,
+     0,
+     128,
+     255
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     4,
+     0
+    ],
+    "px": [
+     1032.0,
+     324.0
+    ],
+    "dentro_de_la_forma": true,
+    "rgba_esperado": [
+     128,
+     0,
+     128,
+     255
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     5,
+     0
+    ],
+    "px": [
+     1176.0,
+     324.0
+    ],
+    "dentro_de_la_forma": false,
+    "rgba_esperado": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     6,
+     0
+    ],
+    "px": [
+     1320.0,
+     324.0
+    ],
+    "dentro_de_la_forma": false,
+    "rgba_esperado": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     7,
+     0
+    ],
+    "px": [
+     1464.0,
+     324.0
+    ],
+    "dentro_de_la_forma": false,
+    "rgba_esperado": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     0,
+     1
+    ],
+    "px": [
+     456.0,
+     468.0
+    ],
+    "dentro_de_la_forma": true,
+    "rgba_esperado": [
+     0,
+     64,
+     128,
+     255
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     1,
+     1
+    ],
+    "px": [
+     600.0,
+     468.0
+    ],
+    "dentro_de_la_forma": true,
+    "rgba_esperado": [
+     32,
+     64,
+     128,
+     255
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     2,
+     1
+    ],
+    "px": [
+     744.0,
+     468.0
+    ],
+    "dentro_de_la_forma": true,
+    "rgba_esperado": [
+     64,
+     64,
+     128,
+     255
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     3,
+     1
+    ],
+    "px": [
+     888.0,
+     468.0
+    ],
+    "dentro_de_la_forma": true,
+    "rgba_esperado": [
+     96,
+     64,
+     128,
+     255
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     4,
+     1
+    ],
+    "px": [
+     1032.0,
+     468.0
+    ],
+    "dentro_de_la_forma": true,
+    "rgba_esperado": [
+     128,
+     64,
+     128,
+     255
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     5,
+     1
+    ],
+    "px": [
+     1176.0,
+     468.0
+    ],
+    "dentro_de_la_forma": false,
+    "rgba_esperado": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     6,
+     1
+    ],
+    "px": [
+     1320.0,
+     468.0
+    ],
+    "dentro_de_la_forma": false,
+    "rgba_esperado": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     7,
+     1
+    ],
+    "px": [
+     1464.0,
+     468.0
+    ],
+    "dentro_de_la_forma": false,
+    "rgba_esperado": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     0,
+     2
+    ],
+    "px": [
+     456.0,
+     612.0
+    ],
+    "dentro_de_la_forma": true,
+    "rgba_esperado": [
+     0,
+     128,
+     128,
+     255
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     1,
+     2
+    ],
+    "px": [
+     600.0,
+     612.0
+    ],
+    "dentro_de_la_forma": true,
+    "rgba_esperado": [
+     32,
+     128,
+     128,
+     255
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     2,
+     2
+    ],
+    "px": [
+     744.0,
+     612.0
+    ],
+    "dentro_de_la_forma": true,
+    "rgba_esperado": [
+     64,
+     128,
+     128,
+     255
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     3,
+     2
+    ],
+    "px": [
+     888.0,
+     612.0
+    ],
+    "dentro_de_la_forma": true,
+    "rgba_esperado": [
+     96,
+     128,
+     128,
+     255
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     4,
+     2
+    ],
+    "px": [
+     1032.0,
+     612.0
+    ],
+    "dentro_de_la_forma": true,
+    "rgba_esperado": [
+     128,
+     128,
+     128,
+     255
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     5,
+     2
+    ],
+    "px": [
+     1176.0,
+     612.0
+    ],
+    "dentro_de_la_forma": false,
+    "rgba_esperado": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     6,
+     2
+    ],
+    "px": [
+     1320.0,
+     612.0
+    ],
+    "dentro_de_la_forma": false,
+    "rgba_esperado": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     7,
+     2
+    ],
+    "px": [
+     1464.0,
+     612.0
+    ],
+    "dentro_de_la_forma": false,
+    "rgba_esperado": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     0,
+     3
+    ],
+    "px": [
+     456.0,
+     756.0
+    ],
+    "dentro_de_la_forma": true,
+    "rgba_esperado": [
+     0,
+     192,
+     128,
+     255
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     1,
+     3
+    ],
+    "px": [
+     600.0,
+     756.0
+    ],
+    "dentro_de_la_forma": true,
+    "rgba_esperado": [
+     32,
+     192,
+     128,
+     255
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     2,
+     3
+    ],
+    "px": [
+     744.0,
+     756.0
+    ],
+    "dentro_de_la_forma": true,
+    "rgba_esperado": [
+     64,
+     192,
+     128,
+     255
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     3,
+     3
+    ],
+    "px": [
+     888.0,
+     756.0
+    ],
+    "dentro_de_la_forma": true,
+    "rgba_esperado": [
+     96,
+     192,
+     128,
+     255
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     4,
+     3
+    ],
+    "px": [
+     1032.0,
+     756.0
+    ],
+    "dentro_de_la_forma": true,
+    "rgba_esperado": [
+     128,
+     192,
+     128,
+     255
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     5,
+     3
+    ],
+    "px": [
+     1176.0,
+     756.0
+    ],
+    "dentro_de_la_forma": false,
+    "rgba_esperado": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     6,
+     3
+    ],
+    "px": [
+     1320.0,
+     756.0
+    ],
+    "dentro_de_la_forma": false,
+    "rgba_esperado": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tol_por_canal": 8
+   },
+   {
+    "texel": [
+     7,
+     3
+    ],
+    "px": [
+     1464.0,
+     756.0
+    ],
+    "dentro_de_la_forma": false,
+    "rgba_esperado": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tol_por_canal": 8
+   }
+  ]
+ },
+ "caso_forma_dentro_de_la_imagen_o_igual": {
+  "regla": "si la forma ocupa toda la caja de la imagen (3 de los 4 dibujos reales medidos), la huella en pantalla es la caja (e,f,a,d) con error <= 1 px",
+  "ejemplo": {
+   "TGCO": [
+    8000.0,
+    0,
+    0,
+    4000.0,
+    -4000.0,
+    -2000.0
+   ],
+   "S": 0.5,
+   "caja_px_esperada": {
+    "x": [
+     384.0,
+     1536.0
+    ],
+    "y": [
+     252.0,
+     828.0
+    ]
+   },
+   "tol_px": 1.0
+  }
+ },
+ "caso_rotacion_del_READ": {
+  "regla": "la imagen gira rigida con el READ (un angulo de 30 grados en el READ): el area de la huella se conserva y la caja es la del rectangulo girado",
+  "ejemplo_real_medido": {
+   "rect_px": [
+    72.5,
+    108.2
+   ],
+   "angulo_grados": 30,
+   "caja_prevista_px": [
+    116.9,
+    130.0
+   ],
+   "caja_medida_px": [
+    118,
+    130
+   ],
+   "area_huella_px_sin_girar": 8136,
+   "area_huella_px_girada": 8103
+  },
+  "no_medido": "el signo del giro y su pivote (el rectangulo medido esta centrado en el origen del READ)"
+ },
+ "caso_asociacion_id": {
+  "regla": "cada relleno lleva un TGCO cuyos 8 bytes de id (justo tras los 6 doubles + 1 byte) son los 8 bytes del TCID de su entrada de paleta; en un dibujo con un TGCO de textura y otro de color, solo el primero se pinta con imagen",
+  "ejemplo": "dibujo con dos TGCO: uno (198.8, 0, 0, 198.8, -215.3, 92.1) de id distinto del TCID de la textura (no es textura) y otro (2518.2, 0, 0, 3755.5, -1259.1, -1877.7) cuyo id es el del TCID 'Image'"
+ }
+}

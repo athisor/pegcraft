@@ -18,10 +18,11 @@ def _n(v):
 
 
 def _color(paleta, cid):
-    """id -> ('#rrggbb', opacidad) o None.  # TVG-v1 §4: el id ...03 se pinta negro opaco"""
-    if cid == ID_DEFECTO:
-        return "#000000", 1.0
+    """id -> ('#rrggbb', opacidad) o None.  # PL02: el id ...03 se resuelve por la paleta como cualquier otro id
+    Solo si ninguna paleta lo trae (ni la declarada ni la copia del .tvg) queda el negro opaco de TVG-v1 §4 (el lapiz por omision, sin medir)."""
     c = paleta.get(cid)
+    if c is None and cid == ID_DEFECTO:
+        return "#000000", 1.0
     if c is None or c["rgba"] is None:    # id fuera de la paleta o textura (no se decodifica)
         return None
     r, g, b, a = c["rgba"]

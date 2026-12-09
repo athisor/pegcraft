@@ -4,6 +4,9 @@
 - `esperado.py`: calcula el `<caso>.esperado.json` desde la especificación (nunca desde el `.xstage` ni desde un lector).
 - Uso y formato de los fixtures: `tests/fixtures/lector/LEEME.md`. Procedencia de las reglas: `docs/PROCEDENCIA.md`.
 
+Opciones de la especificacion que salieron del paso 1 (30-11-2026): `sin_metrics` (no escribe `options/metrics`: P02), `metrics` (valores distintos de 4, 3, 24, 24, 12) y
+`camara` (nombre del nodo `CAMERA`, que se escribe en `scene/options/camera`: A8-02). Un nodo `CAMERA` (o cualquier tipo sin plantilla) se escribe como modulo generico con sus `attrs`.
+
 ## Cómo se hacen las mediciones en Harmony
 
 Las escenas sintéticas de este directorio son para las pruebas públicas: no las abre Harmony. Las mediciones (la sección `medicion` de los esperados)

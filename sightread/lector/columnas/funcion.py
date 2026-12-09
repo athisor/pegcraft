@@ -84,7 +84,10 @@ def _resolver(X, Y, f):
 class ColFuncion(Columna):
     """Columna tipo 3 (o la `velocity` de una trayectoria, con modo="velocidad"). `valor(f)` nunca lanza."""
 
-    def __init__(self, nombre: str, tipo: int, elem: ET.Element, modo: str = "escalar"):
+    def __init__(self, nombre: str, tipo: int, elem: ET.Element, modo: str = "escalar", memo: dict | None = None):
+        """`memo` (opcional): dict que comparten las columnas de una misma escena. Las columnas con exactamente los mismos `<pt>` (mismos atributos, mismo
+        orden) y el mismo `modo` dan el mismo resultado, así que se construye una vez y las demás reciben copias de sus puntos (cada columna tiene sus
+        propios objetos `Punto`). El resultado es idéntico al de construir sin `memo`."""
         super().__init__(nombre, tipo, elem)
         self.modo = modo
         self.exacto = True
@@ -92,7 +95,22 @@ class ColFuncion(Columna):
         self._xs: list[float] = []
         self._tramos: list[tuple | None] = []
         try:
+            clave = None
+            if memo is not None:
+                clave = ("f", modo, tuple(tuple(pt.attrib.items()) for pt in elem.iter("pt")))
+                snap = memo.get(clave)
+                if snap is not None:
+                    pts, tramos, exacto, avisos = snap
+                    self._pts = [Punto(*t) for t in pts]
+                    self._xs = [t[0] for t in pts]
+                    self._tramos = list(tramos)
+                    self.exacto = exacto
+                    self.avisos.extend(avisos)
+                    return
             self._construir(elem)
+            if clave is not None:
+                memo[clave] = (tuple((p.x, p.y, p.cs, p.continuidad, p.lraw, p.rraw, p.lx, p.ly, p.rx, p.ry) for p in self._pts),
+                               tuple(self._tramos), self.exacto, tuple(self.avisos))
         except Exception as e:  # noqa: BLE001 - nunca lanza
             self.exacto = False
             self.aviso(f"función: no se pudo leer la columna ({type(e).__name__}: {e})")
@@ -106,27 +124,60 @@ class ColFuncion(Columna):
     def _leer_puntos(self, el):
         vel = self.modo == "velocidad"
         pts, frac = [], []
+        isfinite = math.isfinite
+
+        def num(a, k):
+            # camino rápido de `numero(a.get(k), 0.0, self, k)`: mismo valor y mismos avisos, sin la llamada en el caso común
+            s = a.get(k)
+            if s is None:
+                return 0.0
+            try:
+                v = float(s)
+                if isfinite(v):
+                    return v
+            except ValueError:
+                pass
+            return numero(s, 0.0, self, k)
+
+        FR = ((False, False), (False, True), (True, False), (True, True))
         for pt in el.iter("pt"):
             a = pt.attrib
-            if "x" not in a:
+            get = a.get
+            xt = get("x")
+            if xt is None:
                 self.aviso("punto sin x ignorado")
                 continue
-            xs = expandir_x(a["x"], self)
-            if "yLocal" in a:                                                   # P33: yLocal manda sobre y
-                y = numero(a["yLocal"], 0.0, self, "yLocal")
-            else:
-                y = numero(a.get("y"), 0.0, self, "y")
-            cs = a.get("constSeg") == "true"
-            lraw = (numero(a.get("lhx"), 0.0, self, "lhx"), numero(a.get("lhy"), 0.0, self, "lhy"))
-            rraw = (numero(a.get("rhx"), 0.0, self, "rhx"), numero(a.get("rhy"), 0.0, self, "rhy"))
-            fr = (any(k in a for k in ("lhx", "lhy")), any(k in a for k in ("rhx", "rhy")))
-            cont = a.get("continuity", "corner")
+            # solo dígitos (y pocos): un cuadro, sin rango ni lista; es lo que daría `expandir_x`
+            xs = [float(xt)] if (len(xt) < 16 and xt.isdigit() and xt.isascii()) else expandir_x(xt, self)
+            ys = get("yLocal")                                                 # P33: yLocal manda sobre y
+            if ys is None:
+                ys = get("y")
+            sa, sb, sc, sd = get("lhx"), get("lhy"), get("rhx"), get("rhy")
+            try:    # camino rápido: todo numérico y finito (la suma es finita solo si cada sumando lo es); sin avisos
+                y = float(ys) if ys is not None else 0.0
+                l0 = float(sa) if sa is not None else 0.0
+                l1 = float(sb) if sb is not None else 0.0
+                r0 = float(sc) if sc is not None else 0.0
+                r1 = float(sd) if sd is not None else 0.0
+                ok = isfinite(y + l0 + l1 + r0 + r1)
+            except ValueError:
+                ok = False
+            if not ok:                                                         # camino lento, con los avisos de siempre y en su orden
+                y = num(a, "yLocal") if "yLocal" in a else num(a, "y")
+                l0, l1, r0, r1 = num(a, "lhx"), num(a, "lhy"), num(a, "rhx"), num(a, "rhy")
+            cs = get("constSeg") == "true"
+            lraw = (l0, l1)
+            rraw = (r0, r1)
+            fr = FR[2 * (sa is not None or sb is not None) + (sc is not None or sd is not None)]
+            cont = get("continuity", "corner")
             for x in xs:
                 pts.append(Punto(x, y, cs, cont, lraw, rraw, x, y, x, y))
                 frac.append(fr)
-        orden = sorted(range(len(pts)), key=lambda i: pts[i].x)                # P35: ordenar por x (estable)
-        pts = [pts[i] for i in orden]
-        frac = [frac[i] for i in orden]
+        xs = [p.x for p in pts]
+        orden = sorted(range(len(pts)), key=xs.__getitem__)                    # P35: ordenar por x (estable)
+        if orden != list(range(len(pts))):
+            pts = [pts[i] for i in orden]
+            frac = [frac[i] for i in orden]
         return pts, frac, vel
 
     def _construir(self, el):
@@ -134,13 +185,16 @@ class ColFuncion(Columna):
         n = len(pts)
         if vel:
             cl = lambda v: min(max(v, 0.0), 1.0)                                # noqa: E731
+            fuera = lambda h: any(v < 0.0 or v > 1.0 for v in h)                # noqa: E731
             for i, p in enumerate(pts):
                 tiene_l, tiene_r = frac[i]
-                for v in (p.lraw[0], p.lraw[1], p.rraw[0], p.rraw[1]):
-                    if v < 0.0 or v > 1.0:
-                        self.exacto = False
-                        self.aviso("manijas de velocity con fracción fuera de [0,1]: se recortan; sin verificar contra Harmony (P34)")
-                        break
+                # CENSO-R2: solo cuenta una manija fuera de [0,1] que entra en un tramo evaluado (no constSeg y de largo > 0, como abajo).
+                # Una manija de un tramo sostenido no cambia ningún valor: el 99 % de las del censo (159 026 de 160 309).
+                usa_r = i + 1 < n and not p.cs and pts[i + 1].x - p.x > 0
+                usa_l = i > 0 and not pts[i - 1].cs and p.x - pts[i - 1].x > 0
+                if (usa_r and fuera(p.rraw)) or (usa_l and fuera(p.lraw)):
+                    self.exacto = False
+                    self.aviso("manijas de velocity con fracción fuera de [0,1]: se recortan; sin verificar contra Harmony (P34)")
                 if i + 1 < n and tiene_r:
                     sg = pts[i + 1]
                     p.rx = p.x + cl(p.rraw[0]) * (sg.x - p.x)

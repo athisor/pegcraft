@@ -1,0 +1,49 @@
+{
+ "nombre": "c28_bezier_manijas",
+ "descripcion": "A8-03/04/05: 13 columnas de funcion con manijas ausentes, parciales, relativas y absolutas, y 4 velocity de trayectoria 3D con manijas.",
+ "fotogramas": 25,
+ "evaluar": [1, 11, 21, 25],
+ "columnas": [
+  {"nombre": "Col_z0_sin_manijas", "tipo": 3, "puntos": [{"x": "1", "y": 0, "constSeg": false}, {"x": "21", "y": 10, "constSeg": false}]},
+  {"nombre": "Col_z1_manijas_cero_explicitas", "tipo": 3, "puntos": [{"x": "1", "y": 0, "constSeg": false, "extra": {"rhx": 0, "rhy": 0}}, {"x": "21", "y": 10, "constSeg": false, "extra": {"lhx": 0, "lhy": 0}}]},
+  {"nombre": "Col_z2_solo_derecha_k1_completa", "tipo": 3, "puntos": [{"x": "1", "y": 0, "constSeg": false, "extra": {"rhx": 7, "rhy": 10}}, {"x": "21", "y": 10, "constSeg": false}]},
+  {"nombre": "Col_z3_solo_rhx_k1", "tipo": 3, "puntos": [{"x": "1", "y": 0, "constSeg": false, "extra": {"rhx": 7}}, {"x": "21", "y": 10, "constSeg": false}]},
+  {"nombre": "Col_z4_solo_rhy_k1", "tipo": 3, "puntos": [{"x": "1", "y": 0, "constSeg": false, "extra": {"rhy": 10}}, {"x": "21", "y": 10, "constSeg": false}]},
+  {"nombre": "Col_z5_solo_izquierda_k2_completa", "tipo": 3, "puntos": [{"x": "1", "y": 0, "constSeg": false}, {"x": "21", "y": 10, "constSeg": false, "extra": {"lhx": -7, "lhy": -10}}]},
+  {"nombre": "Col_z6_solo_lhx_k2", "tipo": 3, "puntos": [{"x": "1", "y": 0, "constSeg": false}, {"x": "21", "y": 10, "constSeg": false, "extra": {"lhx": -7}}]},
+  {"nombre": "Col_z7_absolutas_solas", "tipo": 3, "puntos": [{"x": "1", "y": 0, "constSeg": false, "extra": {"rx": 8, "ry": 10}}, {"x": "21", "y": 10, "constSeg": false, "extra": {"lx": 14, "ly": 0}}]},
+  {"nombre": "Col_z8_relativas_y_absolutas_coherentes", "tipo": 3, "puntos": [{"x": "1", "y": 0, "constSeg": false, "extra": {"rhx": 7, "rhy": 10, "rx": 8, "ry": 10}}, {"x": "21", "y": 10, "constSeg": false, "extra": {"lhx": -7, "lhy": -10, "lx": 14, "ly": 0}}]},
+  {"nombre": "Col_z9_relativas_y_absolutas_incoherentes", "tipo": 3, "puntos": [{"x": "1", "y": 0, "constSeg": false, "extra": {"rhx": 7, "rhy": 10, "rx": 12, "ry": 0}}, {"x": "21", "y": 10, "constSeg": false, "extra": {"lhx": -7, "lhy": -10, "lx": 19, "ly": 5}}]},
+  {"nombre": "Col_z10_dos_manijas_relativas", "tipo": 3, "puntos": [{"x": "1", "y": 0, "constSeg": false, "extra": {"rhx": 4, "rhy": 6}}, {"x": "21", "y": 10, "constSeg": false, "extra": {"lhx": -5, "lhy": -8}}]},
+  {"nombre": "Col_z11_tres_llaves", "tipo": 3, "puntos": [{"x": "1", "y": 0, "constSeg": false, "extra": {"rhx": 4, "rhy": 6}}, {"x": "12", "y": 4, "constSeg": false, "extra": {"lhx": -4, "lhy": 5, "rhx": 4, "rhy": -7}}, {"x": "25", "y": 10, "constSeg": false, "extra": {"lhx": -5, "lhy": -8}}]},
+  {"nombre": "Col_z12_tres_llaves_una_sin_manijas", "tipo": 3, "puntos": [{"x": "1", "y": 0, "constSeg": false}, {"x": "12", "y": 4, "constSeg": false, "extra": {"lhx": -4, "lhy": 5, "rhx": 4, "rhy": -7}}, {"x": "25", "y": 10, "constSeg": false}]},
+  {"nombre": "Tray_v0_sin_manijas", "tipo": 2, "puntos": [{"v": [0, 0, 0], "t": 1}, {"v": [4, 2, 0.5], "t": 13}, {"v": [8, 0, 1], "t": 25}], "velocidad": {"puntos": [{"x": "1", "y": 0.0, "constSeg": false}, {"x": "25", "y": 1.0, "constSeg": false}]}},
+  {"nombre": "Tray_v1_manijas_extremos", "tipo": 2, "puntos": [{"v": [0, 0, 0], "t": 1}, {"v": [4, 2, 0.5], "t": 13}, {"v": [8, 0, 1], "t": 25}], "velocidad": {"puntos": [{"x": "1", "y": 0.0, "constSeg": false, "extra": {"rhx": 0.4, "rhy": 0.1}}, {"x": "25", "y": 1.0, "constSeg": false, "extra": {"lhx": -0.3, "lhy": -0.5}}]}},
+  {"nombre": "Tray_v2_tres_puntos_con_manijas", "tipo": 2, "puntos": [{"v": [0, 0, 0], "t": 1}, {"v": [4, 2, 0.5], "t": 13}, {"v": [8, 0, 1], "t": 25}], "velocidad": {"puntos": [{"x": "1", "y": 0.0, "constSeg": false, "extra": {"rhx": 0.3, "rhy": 0.0}}, {"x": "13", "y": 0.5, "constSeg": false, "extra": {"lhx": -0.3, "lhy": -0.2, "rhx": 0.4, "rhy": 0.3}}, {"x": "25", "y": 1.0, "constSeg": false, "extra": {"lhx": -0.5, "lhy": 0.0}}]}},
+  {"nombre": "Tray_v3_solo_k1_con_manijas", "tipo": 2, "puntos": [{"v": [0, 0, 0], "t": 1}, {"v": [4, 2, 0.5], "t": 13}, {"v": [8, 0, 1], "t": 25}], "velocidad": {"puntos": [{"x": "1", "y": 0.0, "constSeg": false, "extra": {"rhx": 0.5, "rhy": 0.2}}, {"x": "25", "y": 1.0, "constSeg": false}]}}
+ ],
+ "nodos": [
+  {"tipo": "PEG", "nombre": "Peg_z0_sin_manijas", "attrs": {"position/separate": true, "position/x": {"val": 0, "col": "Col_z0_sin_manijas"}}},
+  {"tipo": "PEG", "nombre": "Peg_z1_manijas_cero_explicitas", "attrs": {"position/separate": true, "position/x": {"val": 0, "col": "Col_z1_manijas_cero_explicitas"}}},
+  {"tipo": "PEG", "nombre": "Peg_z2_solo_derecha_k1_completa", "attrs": {"position/separate": true, "position/x": {"val": 0, "col": "Col_z2_solo_derecha_k1_completa"}}},
+  {"tipo": "PEG", "nombre": "Peg_z3_solo_rhx_k1", "attrs": {"position/separate": true, "position/x": {"val": 0, "col": "Col_z3_solo_rhx_k1"}}},
+  {"tipo": "PEG", "nombre": "Peg_z4_solo_rhy_k1", "attrs": {"position/separate": true, "position/x": {"val": 0, "col": "Col_z4_solo_rhy_k1"}}},
+  {"tipo": "PEG", "nombre": "Peg_z5_solo_izquierda_k2_completa", "attrs": {"position/separate": true, "position/x": {"val": 0, "col": "Col_z5_solo_izquierda_k2_completa"}}},
+  {"tipo": "PEG", "nombre": "Peg_z6_solo_lhx_k2", "attrs": {"position/separate": true, "position/x": {"val": 0, "col": "Col_z6_solo_lhx_k2"}}},
+  {"tipo": "PEG", "nombre": "Peg_z7_absolutas_solas", "attrs": {"position/separate": true, "position/x": {"val": 0, "col": "Col_z7_absolutas_solas"}}},
+  {"tipo": "PEG", "nombre": "Peg_z8_relativas_y_absolutas_coherentes", "attrs": {"position/separate": true, "position/x": {"val": 0, "col": "Col_z8_relativas_y_absolutas_coherentes"}}},
+  {"tipo": "PEG", "nombre": "Peg_z9_relativas_y_absolutas_incoherentes", "attrs": {"position/separate": true, "position/x": {"val": 0, "col": "Col_z9_relativas_y_absolutas_incoherentes"}}},
+  {"tipo": "PEG", "nombre": "Peg_z10_dos_manijas_relativas", "attrs": {"position/separate": true, "position/x": {"val": 0, "col": "Col_z10_dos_manijas_relativas"}}},
+  {"tipo": "PEG", "nombre": "Peg_z11_tres_llaves", "attrs": {"position/separate": true, "position/x": {"val": 0, "col": "Col_z11_tres_llaves"}}},
+  {"tipo": "PEG", "nombre": "Peg_z12_tres_llaves_una_sin_manijas", "attrs": {"position/separate": true, "position/x": {"val": 0, "col": "Col_z12_tres_llaves_una_sin_manijas"}}},
+  {"tipo": "PEG", "nombre": "Peg_v0_sin_manijas", "attrs": {"position/attr3dpath": {"col": "Tray_v0_sin_manijas"}}},
+  {"tipo": "PEG", "nombre": "Peg_v1_manijas_extremos", "attrs": {"position/attr3dpath": {"col": "Tray_v1_manijas_extremos"}}},
+  {"tipo": "PEG", "nombre": "Peg_v2_tres_puntos_con_manijas", "attrs": {"position/attr3dpath": {"col": "Tray_v2_tres_puntos_con_manijas"}}},
+  {"tipo": "PEG", "nombre": "Peg_v3_solo_k1_con_manijas", "attrs": {"position/attr3dpath": {"col": "Tray_v3_solo_k1_con_manijas"}}},
+  {"tipo": "COMPOSITE", "nombre": "Composite"},
+  {"tipo": "DISPLAY", "nombre": "Pantalla"}
+ ],
+ "enlaces": [
+  {"origen": "Composite", "destino": "Pantalla"}
+ ]
+}

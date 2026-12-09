@@ -1,0 +1,8 @@
+# Workspace de crates de pegcraft. Sin `[patch.crates-io]`: todo viene de crates.io (egui/eframe/egui_dock con licencias permisivas, ver ATTRIBUTION.md).
+# El `Cargo.lock` se genero desde cero (`cargo generate-lockfile`) el 30-11-2026; no se siembra de ningun otro proyecto.
+[workspace]
+resolver = "3"
+members = ["pegcraft-render", "pegcraft-scene-ir", "pegcraft-gpu", "pegcraft-ui-contract", "pegcraft-ui-mock", "pegcraft-ui-shell", "pegcraft-ui-ir", "pegcraft-ui-app"]
+
+[profile.release]
+opt-level = 3

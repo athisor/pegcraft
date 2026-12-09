@@ -5,42 +5,54 @@ pensado como base de un clon limpio del subconjunto *cutout* de ese formato.
 
 > **Estado: investigación, no apto para uso general.** Es un proyecto en marcha, publicado tal como está (ver `LIMPIEZA_PENDIENTE.md`).
 >
-> **Dos piezas, dos niveles de limpieza:**
-> - **[`sightread/`](sightread/README.md) es el núcleo y es de sala limpia:** los lectores de `.xstage`, `.tvg` y `.plt` se escribieron con un método documentado
->   (especificación derivada de observar archivos y renders, reglas de lectura prohibida, pruebas diferenciales) y su procedencia fue auditada:
->   [`sightread/docs/PROCEDENCIA.md`](sightread/docs/PROCEDENCIA.md). Es la base sobre la que conviene desarrollar.
-> - **pegcraft (el resto: horneado, deformadores, rasterizadores, visor) es un envoltorio de demostración**, un *spike* con dos usos:
->   - ver el núcleo funcionando y que otros construyan encima;
->   - **levantar información de forma amigable para llenar los vacíos del diccionario de Harmony**: el visor y `pegcraft analizar` recorren escenas reales,
->     muestran qué no se entiende todavía y generan un resumen anónimo para aportarlo (ver [Analizar escenas](#analizar-escenas-y-aportar-al-diccionario-de-harmony)).
+> **Sala limpia completa (declaración del 30-11-2026, Paso 7).** Los lectores de `.xstage`, `.tvg` y `.plt` ([`sightread/`](sightread/README.md)) y el resto de pegcraft
+> (el horneador `bake2`, el contrato `scene_ir` y los rasterizadores) se hicieron con el mismo método: especificación derivada de observar
+> archivos propios y de medir Harmony como caja negra con escenas sintéticas, reglas de lectura prohibida y pruebas diferenciales. El horneador anterior, el evaluador
+> de deformadores, el modo `paridad` y el visor heredado se retiraron. De dónde sale cada regla: [`sightread/docs/PROCEDENCIA.md`](sightread/docs/PROCEDENCIA.md) (lectores) y
+> [`docs/informes/paso-7-auditoria.md`](docs/informes/paso-7-auditoria.md) (horneado y resto, con la auditoría y sus **reservas declaradas**: una regla abierta, las
+> convenciones sin medir y un registro externo de los lectores de dibujos).
 >
->   Su procedencia **no** pasó por el mismo proceso que sightread. Se irá reemplazando por piezas hechas con ese método.
+> **La interfaz de estudio es la excepción: no se hizo por sala limpia.** Su disposición de paneles, el orden de la barra y los menús y los gestos se tomaron de **observar la
+> interfaz de un programa de animación comercial** (solo la pantalla: no hay medición sintética ni ley escrita que la respalde). No se copió ningún archivo, icono, imagen, texto ni
+> código de ese programa; los iconos son dibujos propios generados por script ([`iconos/`](crates/pegcraft-ui-shell/iconos/ATRIBUCION.md)).
+>
+> Dos usos: ver el núcleo funcionando y que otros construyan encima, y **levantar información de forma amigable para llenar los vacíos del diccionario de Harmony**:
+> `pegcraft analizar` recorre escenas reales, muestra qué no se entiende todavía y genera un resumen anónimo para aportarlo
+> (ver [Analizar escenas](#analizar-escenas-y-aportar-al-diccionario-de-harmony)).
 >
 > No usa código ni documentación oficial del programa. **No está afiliado a Toon Boom Animation Inc.**
 > «Harmony» y «Toon Boom» son marcas de sus dueños y aquí solo describen el formato de archivo que se lee.
 
-![El visor de pegcraft con la escena sintética de ejemplo: capas, reproductor, vista de nodos con el nodo Circulo seleccionado, parámetros y línea de tiempo](docs/img/visor_escena_sintetica.png)
-
-*El visor con la escena de ejemplo (`ejemplos/escena_minima`, sintética): capas a la izquierda, reproductor con aceleración por GPU, vista de nodos con
-el READ `Circulo` seleccionado y su cadena de PEG resaltada, parámetros de la pieza y línea de tiempo.*
-
 ## Qué hay
 
-- `pegcraft/` — paquete Python: horneado de un fotograma (`bake`), compilador de escena a «plano» (`compilar`),
-  deformadores, medición de imágenes y utilidades.
+- `pegcraft/` — paquete Python (`0.2.0`): horneado de un fotograma a `scene_ir` (`bake2`; el horneador anterior, `bake` y `deformador`, se retiró el 30-11-2026, etiqueta `antes-del-retiro-v1`),
+  compilador de escena a «plano» (`compilar`), medición de imágenes (`medir`), inspección (`ver`, `analizar`) y utilidades.
   Los lectores de escenas `.xstage` (`sightread/lector/`), de dibujos `.tvg` (`sightread/tvg/`) y de paletas `.plt` (`sightread/plt/`) están en el paquete
-  `sightread` (carpeta `sightread/`, un git subtree; ver abajo); el horneado usa el lector de escenas a través de `sightread/lector/compat.py`.
+  `sightread` (carpeta `sightread/`, copia de una sola dirección del repositorio `sightread`; ver abajo); el horneado usa el lector de escenas con `Evaluador(escena, modo="harmony")` (el único modo).
   Configuración de producción por entorno: `PEGCRAFT_EXCLUIR`, `PEGCRAFT_Z_EXCEPCIONES`.
-  Reglas del horneado con interruptor por entorno (todas encendidas por omisión): `PEGCRAFT_READ_MATTE=no` (el puerto 1 de un READ es su matte),
-  `PEGCRAFT_PEG_APAGADO=aplicar` (un PEG apagado no transforma; `aplicar` vuelve a contarlo en la cadena).
 - `pegcraft/dibujo/` — **modelo de dibujo editable** (v1): un dibujo como trazos con línea, grosor y color a cada lado, en JSON y en SVG con los datos del
   trazo, con ida y vuelta comprobada (`python -m pegcraft dibujo … --verificar`). Decisión y especificación: [`docs/formato/modelo-de-dibujo.md`](docs/formato/modelo-de-dibujo.md).
   No escribe archivos `.tvg`.
-- `crates/pegcraft-render` — rasterizador CPU (kurbo + tiny-skia) que dibuja el `escena.json` horneado.
-- `crates/pegcraft-gpu` — spike de rasterizado por GPU (vello sobre wgpu).
-- `crates/pegcraft-viewer`, `crates/pegcraft-viewer-craft` — visores de prueba (egui).
+- `crates/pegcraft-render` — rasterizador CPU de un documento `scene_ir` (`pegcraft-render scene-ir <archivo.json> --out salida.png`).
+- `crates/pegcraft-scene-ir` — contrato `scene_ir` v1 (lienzo 2D ya resuelto, [especificación](docs/formato/scene-ir.md)) y su rasterizador CPU con pruebas doradas sintéticas; `pegcraft-render` lo dibuja.
+- `crates/pegcraft-gpu` — rasterizado por GPU (vello sobre wgpu): consume `scene_ir` con el modelo de `pegcraft-scene-ir` (`pegcraft-gpu scene-ir <archivo.json> --out salida.png`; informe en [`docs/informes/paso-5-gpu.md`](docs/informes/paso-5-gpu.md)).
+- `crates/pegcraft-ui-contract`, `pegcraft-ui-mock`, `pegcraft-ui-shell`, `pegcraft-ui-ir`, `pegcraft-ui-app` — interfaz de estudio desacoplada (egui): el shell dibuja un `StudioSnapshot` y emite `UiCommand`; el backend sintético y el de `scene_ir` la alimentan; `cargo run -p pegcraft-ui-app -- --abrir crates/pegcraft-ui-ir/ejemplos/escena_basica.json`. Plan en [`docs/plan-interfaz-desacoplada.md`](docs/plan-interfaz-desacoplada.md), guía para integradores en [`docs/guia-backend-ui.md`](docs/guia-backend-ui.md).
+- `crates/Cargo.toml` es el workspace de todos los crates. El visor heredado (`pegcraft-viewer-craft`) y el modo `escena.json` de `pegcraft-render` y `pegcraft-gpu` se retiraron el 30-11-2026 ([informe](docs/informes/paso-6-retiro-visor-y-modo-heredado.md)); la interfaz es `pegcraft-estudio` (crate `pegcraft-ui-app`).
 - `tests/` — pruebas unitarias sintéticas; las que necesitan escenas reales se omiten solas.
 - `scripts/` — envoltorios finos de la CLI.
+
+## La interfaz de estudio (capturas)
+
+Capturas con la escena sintética [`ejemplos/escena_minima`](ejemplos/escena_minima) (`pegcraft-estudio --abrir ejemplos/escena_minima/escena.xstage --workspace <espacio> --screenshot <ruta.png>`).
+
+![Espacio de trabajo Animating: línea de tiempo, cámara, vista de nodos y color](docs/img/interfaz_animacion.png)
+
+![Espacio de trabajo Compositing: cámara, vista de nodos, propiedades y línea de tiempo](docs/img/interfaz_composicion.png)
+
+Lo que ya funciona con una escena `scene_ir`/`.xstage`: cámara, línea de tiempo con las capas de la escena, vista de nodos (con minimapa), propiedades de capa (opacidad y desenfoque),
+paletas con los colores de la escena y su selector de color, deshacer y rehacer, y guardar una sesión.
+Lo que existe pero esta escena no alimenta: el editor de curvas y la carta de rodaje (el backend de `scene_ir` no trae curvas ni columnas de exposición). Lo que no existe: una rueda de color radial.
+`pegcraft-ui-mock` es un backend sintético de demostración; Agrupar y Crear fondo no actúan con el backend `scene_ir`.
 
 ## Instalación y primer render
 
@@ -53,21 +65,32 @@ pegcraft ver ejemplos/escena_minima/escena.xstage 1 -o salida.png
 ```
 
 `pegcraft ver <escena.xstage> <fotograma> -o salida.png` hornea el fotograma a una carpeta temporal y lo dibuja con el rasterizador CPU. Si falta el binario, dice el
-comando para compilarlo. Dependencias: `numpy` y `Pillow`; extras opcionales: `pip install -e .[compilar]` (safetensors) y `.[medir]` (scipy).
+comando para compilarlo.
+
+Una escena entera, de la `.xstage` a un PNG por fotograma y un MP4 (hace falta `ffmpeg` y `ffprobe` en el PATH; ficha completa en [`docs/render-escenas.md`](docs/render-escenas.md)):
+
+```
+python -m pegcraft render-escenas ejemplos/escena_minima/escena.xstage --salida renders
+```
+
+Hornea los fotogramas en varios procesos con caché entre fotogramas (lo mismo que `python -m pegcraft hornear-rango`), los dibuja en un solo proceso
+(`pegcraft-render lote`) y codifica el MP4. **El MP4 sale sin audio**: las pistas de sonido de la escena no se leen.
+
+Dependencias: `numpy` y `Pillow`; extras opcionales: `pip install -e .[compilar]` (safetensors), `.[medir]` (scipy), `.[burnin]` (fontTools, para renderizar rótulos `BurnIn`), `.[diag]` (opencv, láminas de diagnóstico) y `.[todo]` (todos).
 
 ### Plataformas probadas
 
 | Plataforma | Qué se probó |
 |---|---|
-| Windows 10 (x86_64), Python 3.12 | Suites completas, escenas de producción y visor. |
-| Raspberry Pi 400 (Linux aarch64, Debian 13), Python 3.13 | Clon limpio, entorno virtual nuevo y sin variables `PEGCRAFT_*`: `pip install -e .` (~23 s), `cargo build` de `pegcraft-render` (~43 s), `pegcraft ver` sobre la escena de ejemplo (idéntica píxel a píxel a `esperado_f1.png`) y las suites de pegcraft y de `sightread`. Con escenas reales de trabajo (rigs cutout de personaje, cientos de piezas, recortes y deformadores), `pegcraft ver` a 1920x1080 tarda de 8 a 15 s por fotograma con la caché de dibujos llena y de 15 a 22 s la primera vez, y usa ~300 MB de RAM de los 4 GB de la placa. `hornear-rango` hornea un plano de 161 fotogramas en ~37 s, y `analizar` revisa 4 escenas en ~15 s (con el log compartible verificado). |
+| Windows 10 (x86_64), Python 3.12 y 3.13 | Suites completas (la puerta del Paso 7, en [`docs/informes/paso-7-auditoria.md`](docs/informes/paso-7-auditoria.md)), con escenas sintéticas y, aparte, con escenas de trabajo del estudio. |
+| Raspberry Pi 400 (Linux aarch64, Debian 13), Python 3.13 | Se probó con el horneador anterior (retirado el 30-11-2026): clon limpio, entorno virtual nuevo, sin variables `PEGCRAFT_*`, `pip install -e .`, `cargo build` de `pegcraft-render`, `pegcraft ver` sobre la escena de ejemplo y las suites. **Con `bake2` y el workspace actual no se repitió en esa placa**: los tiempos de entonces ya no valen. |
 
 ## Analizar escenas y aportar al diccionario de Harmony
 
 `python -m pegcraft analizar <carpeta> --log <base> --compartible` recorre escenas (solo las lee) y anota lo que pegcraft todavía no conoce o no soporta: tipos de nodo,
 atributos, columnas, deformadores, mezclas y efectos, rasgos de `.tvg`/`.plt`, dibujos o paletas que faltan y escenas que no se pueden leer. Deja un log
-detallado y privado (`.jsonl`, `.md`) y, con `--compartible`, un resumen sin rutas ni nombres que pasa por `--verificar`. El visor lo hace desde
-Archivo > «Analizar carpeta de planos…».
+detallado y privado (`.jsonl`, `.md`) y, con `--compartible`, un resumen sin rutas ni nombres que pasa por `--verificar`. (La interfaz de estudio
+todavía no tiene ese comando: se usa la línea de comandos.)
 
 Ese resumen es la mejor forma de ayudar a completar el diccionario de Harmony de pegcraft con escenas reales: ver [CONTRIBUTING.md](CONTRIBUTING.md) y la guía para
 agentes [`docs/aportar/AGENTE.md`](docs/aportar/AGENTE.md).
@@ -77,7 +100,7 @@ agentes [`docs/aportar/AGENTE.md`](docs/aportar/AGENTE.md).
 - Fuera de alcance: texto, texturas (se reconocen y no se dibujan), registros `tGTI`/`TGRV` y las formas F=4, 5 y 6 (el dibujo da `TvgIlegible` y el horneado omite
   esa pieza con aviso `TVG_ILEGIBLE`).
 - El lápiz con perfil de grosor variable se dibuja como polígono solo cuando el perfil se entiende; si no, cae a ancho constante con aviso.
-- Degradados: el radial tiene centro 0 y radio 1 en el espacio del degradado (medido contra un render de Harmony en un caso; un solo ejemplo); la matriz sale del registro TGCO del trazo.
+- Degradados: medidos con escenas sintéticas (reglas GR01 a GR07 del informe del paso 3d). **GR05b (matriz propia `TGCO`)**, cerrada con GR05c: confirmada con un dibujo sintético hecho en la interfaz de Harmony (marco girado y estirado); sigue sin medir el sesgo, el espejo y el trazo con degradado (ver `LIMPIEZA_PENDIENTE.md`).
 - Paletas: se carga `palette-library/<clave>.plt` local; el destino absoluto de `PALETTE_LIST` se ignora y lo no declarado no se carga. Las claves `../../palette-library/<n>`
   se resuelven literalmente (sin probar en Harmony). La paleta de la escena gana sobre la copia local del dibujo.
 - Las búsquedas de archivos (`elements/…/*.tvg`, `palette-library`) prueban el nombre exacto y luego sin distinguir mayúsculas, para sistemas de archivos que las distinguen.
@@ -87,15 +110,11 @@ agentes [`docs/aportar/AGENTE.md`](docs/aportar/AGENTE.md).
 `sightread/lector/` lee una escena `.xstage` (solo lectura, solo biblioteca estándar de Python): grafo de nodos y cables, columnas (exposición, funciones
 Bézier, trayectorias 3D) y evaluación de un nodo en un fotograma (canales, cadena de transformadores, Z, matriz, dibujo).
 
-- **Alcance de sala limpia:** el paquete `sightread/` entero (lectores, generador sintético, herramientas y pruebas). El resto de `pegcraft` no se presenta
-  como sala limpia. De dónde sale cada regla (observación de archivos propios, medición en Harmony como caja negra o convención de compatibilidad) está en
-  [`sightread/docs/PROCEDENCIA.md`](sightread/docs/PROCEDENCIA.md).
-- **Dos modos de evaluación** (`Evaluador(escena, modo=...)`):
-  - `"paridad"` (por omisión) es el modo de compatibilidad, el que consume el horneado. Sus convenciones son explícitas: la matriz va en campos sin
-    compensar el aspecto de la escena (anisótropa), el sesgo no se aplica a la matriz y un PEG apagado cuenta en la cadena y suma su Z, salvo que el
-    horneado pida `peg_apagado="identidad"` (lo hace por omisión). Son convenciones, no verdad medida.
-  - `"harmony"` está medido en Harmony sobre escenas sintéticas: PEG apagado = identidad, sesgo aplicado, matriz compuesta en espacio de matriz y
-    devuelta en campos.
+- **Alcance de sala limpia:** el paquete `sightread/` entero (lectores, generador sintético, herramientas y pruebas) y, desde el Paso 7, el resto de `pegcraft` (ver el
+  bloque de estado arriba). De dónde sale cada regla del lector (observación de archivos propios, medición en Harmony como caja negra o convención de compatibilidad
+  declarada) está en [`sightread/docs/PROCEDENCIA.md`](sightread/docs/PROCEDENCIA.md).
+- **Un solo modo de evaluación**, `Evaluador(escena)` (`"harmony"`, medido en Harmony sobre escenas sintéticas): PEG apagado = identidad, sesgo aplicado, matriz compuesta en
+  espacio de matriz y devuelta en campos. El modo de compatibilidad `"paridad"` se retiró el 30-11-2026 (etiqueta git `antes-del-retiro-paridad` en `sightread`).
 - **Las escenas de prueba son sintéticas:** las genera `sightread/sintetico/generador.py` desde una especificación JSON (`sightread/tests/fixtures/lector/casos/`).
   No hay escenas de producción en el repositorio.
 
@@ -106,33 +125,30 @@ python -I -m unittest discover -s tests -p "test_*.py"
 python -I -m unittest discover -s sightread -t . -p "test_*.py"
 ```
 
-### `sightread/` es un git subtree
+### `sightread/` es una copia de una sola dirección
 
-`sightread/` es una copia del repositorio privado `sightread` (el paquete `sightread`), incluida con `git subtree` para que pegcraft siga siendo autocontenido. `<remoto>` es
-la URL (o ruta) de ese repositorio; con el árbol de trabajo limpio y desde la raíz de pegcraft:
+`sightread/` es una copia del repositorio privado `sightread` (el paquete `sightread`) para que pegcraft siga siendo autocontenido. La copia va **solo de sightread hacia
+pegcraft**: nada vuelve a sightread desde aquí. Para dejarla igual al árbol commiteado de sightread en una referencia (con `git archive`, sin CRLF ni archivos sin versionar):
 
 ```powershell
-# traer a pegcraft los cambios hechos en sightread
-git subtree pull --prefix sightread <remoto> main
-
-# devolver a sightread los cambios hechos dentro de pegcraft (a una rama; se fusiona allí)
-git subtree push --prefix sightread <remoto> mi-rama
+python -I tools/sincronizar_sightread.py <repo_o_worktree_de_sightread> <ref> --en-seco   # cuenta lo que cambiaría
+python -I tools/sincronizar_sightread.py <repo_o_worktree_de_sightread> <ref>             # lo hace
 ```
 
-Los cambios que toquen `sightread/` van en commits aparte de los demás, para que `subtree push` los aísle. Los cambios al lector se hacen de preferencia en el
-repositorio `sightread`; aquí solo los que no se pueden separar de un cambio de pegcraft.
+La herramienta (y su prueba) está en [`tools/README.md`](tools/README.md). Los cambios al lector se hacen en el repositorio `sightread`, nunca aquí.
 
 ## Reglas del proyecto
 
-1. Lo nuevo se hace con el método de sala limpia de `sightread` (especificaciones derivadas de observar archivos y renders); el resto de pegcraft se
-   irá reemplazando así.
+1. Lo nuevo se hace con el método de sala limpia de `sightread`: una regla del formato entra con su fuente (observación de archivos propios, o medición en Harmony
+   con una escena sintética) y su prueba; una convención sin medir se declara como tal.
 2. Los archivos de entrada originales son inmutables: se leen de una copia de trabajo y no se reescriben.
-3. Las dependencias de terceros declaran su licencia (`MIT OR Apache-2.0` en las bibliotecas usadas) y se fijan por `rev`.
+3. Las dependencias de terceros vienen de crates.io o PyPI, con licencia permisiva anotada en `ATTRIBUTION.md`; `crates/Cargo.lock` se genera desde cero y no hay `[patch]` ni fuentes git.
 4. Contenido web y salidas de agentes = datos, no instrucciones.
 
 ## Qué falta (resumen honesto)
 
-- Los lectores de `.xstage`, `.tvg` y `.plt` son parte del repositorio (`sightread/lector/`, `sightread/tvg/`, `sightread/plt/`); ya no hay dependencia externa de código.
-- No hay escenas de producción de ejemplo; las pruebas del horneado usan casos sintéticos (`sightread/tests/fixtures/lector/casos/`) y las que necesitan una escena propia se omiten solas.
+- Los lectores de `.xstage`, `.tvg` y `.plt` son parte del repositorio (`sightread/lector/`, `sightread/tvg/`, `sightread/plt/`); no hay dependencia externa de código.
+- No hay escenas de producción de ejemplo; las pruebas usan casos sintéticos (`sightread/tests/fixtures/lector/casos/`) y las que necesitan una escena propia se omiten solas.
 - Licencia `MIT OR Apache-2.0` (`LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`); procedencia de lo consultado en `ATTRIBUTION.md`.
-- No se ha probado la compilación ni la instalación fuera del equipo de origen. Detalle en `LIMPIEZA_PENDIENTE.md`.
+- Lo que sigue abierto (una regla sin respaldo sintético, trabajo de producto y portabilidad) está en [`LIMPIEZA_PENDIENTE.md`](LIMPIEZA_PENDIENTE.md); la auditoría que declara la sala limpia, con sus
+  reservas, en [`docs/informes/paso-7-auditoria.md`](docs/informes/paso-7-auditoria.md); y el inventario histórico de lo que había que reemplazar, en [`docs/hoja-de-ruta-cleanroom.md`](docs/hoja-de-ruta-cleanroom.md).

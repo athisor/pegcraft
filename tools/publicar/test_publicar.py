@@ -156,7 +156,8 @@ class TestFixtures(unittest.TestCase):
         """El ejemplo de prohibidos y los permitidos del repo se pueden leer; el ejemplo no contiene nombres reales."""
         aqui = Path(__file__).parent
         self.assertIn("docs/", P.leer_lista(aqui / "publicar.permitidos"))
-        self.assertEqual(P.leer_lista(aqui / "fixtures.permitidos"), [FIXT, "ejemplos/escena_minima/"])
+        self.assertEqual(P.leer_lista(aqui / "fixtures.permitidos"), [FIXT, "ejemplos/escena_minima/", "docs/img/visor_escena_sintetica.png",
+                                                                          "crates/pegcraft-scene-ir/tests/fixtures/degradados/"])
         for r in P.leer_regex(aqui / "prohibidos.local.txt.ejemplo"):
             self.assertRegex(r, r"(Ejemplo|EP99)")
 

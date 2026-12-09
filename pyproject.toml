@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pegcraft"
-version = "0.1.0"
+version = "0.2.0"
 description = "Renderer abierto de escenas Harmony (subconjunto cutout): lectura de .xstage/.tvg/.plt, horneado y rasterizado"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -20,7 +20,11 @@ dependencies = [
 compilar = ["safetensors"]
 # scipy: metricas de bordes (pegcraft/medir/bordes.py)
 medir = ["scipy"]
-todo = ["safetensors", "scipy"]
+# fontTools: rotulos BurnIn (pegcraft/bake2/texto.py; la tipografia se busca en el sistema, no se empaqueta)
+burnin = ["fontTools>=4.40"]
+# opencv: laminas y solos de diagnostico (pegcraft/diag/)
+diag = ["opencv-python-headless"]
+todo = ["safetensors", "scipy", "fontTools>=4.40", "opencv-python-headless"]
 
 [project.scripts]
 pegcraft = "pegcraft.__main__:main"

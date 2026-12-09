@@ -1,0 +1,117 @@
+{
+ "id": "GRF15",
+ "titulo": "radial con escala 0,7 y giro 160",
+ "tipo": "radial",
+ "paradas_harmony": [
+  [
+   0.0,
+   0,
+   0,
+   0,
+   255
+  ],
+  [
+   1.0,
+   255,
+   255,
+   255,
+   255
+  ]
+ ],
+ "peg": {
+  "escala_x": 0.7,
+  "escala_y": 0.7,
+  "giro_grados": 160
+ },
+ "marco_y_compensacion": {
+  "marco": {
+   "ox": 0.0,
+   "oy": 0.0,
+   "xx": 500.0,
+   "yy": 300.0
+  },
+  "media_celda_px_imagen": [
+   0.6409,
+   -0.2988
+  ],
+  "delta_local": [
+   0.003306,
+   -0.0055
+  ]
+ },
+ "recorte_en_lienzo_1920x1080": [
+  780,
+  396,
+  1140,
+  684
+ ],
+ "comparar": {
+  "solo_interior": true,
+  "margen_px_del_borde": 3,
+  "tolerancia_8bit_color": 2,
+  "tolerancia_8bit_alfa": 2,
+  "nota": "el color de un pixel con alfa <= 8 no se compara (no esta definido en alfa straight)"
+ },
+ "error_medido_evaluacion_propia_vs_harmony": {
+  "color_max": 1.37,
+  "alfa_max": 0.0,
+  "media": 0.246,
+  "pixeles": 52381
+ },
+ "error_si_se_omite_la_media_celda": {
+  "color_max": 2.5,
+  "alfa_max": 0.0
+ },
+ "muestras_rgba": [
+  {
+   "x": 72,
+   "y": 144,
+   "rgba": [
+    198,
+    198,
+    198,
+    255
+   ]
+  },
+  {
+   "x": 144,
+   "y": 144,
+   "rgba": [
+    65,
+    65,
+    65,
+    255
+   ]
+  },
+  {
+   "x": 180,
+   "y": 144,
+   "rgba": [
+    2,
+    2,
+    2,
+    255
+   ]
+  },
+  {
+   "x": 216,
+   "y": 144,
+   "rgba": [
+    69,
+    69,
+    69,
+    255
+   ]
+  },
+  {
+   "x": 288,
+   "y": 144,
+   "rgba": [
+    202,
+    202,
+    202,
+    255
+   ]
+  }
+ ]
+}

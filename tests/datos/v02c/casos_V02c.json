@@ -1,0 +1,145 @@
+{
+  "convencion": "Casos abstractos medidos en Harmony 24.0.2 -batch, 1920x1080, fotograma 1. 'apagado' = grupo con <disabled val=true/>. 'emite' = lo que sale de la salida del grupo apagado. cajas_px = caja (x0,y0,x1,y1) del alfa > 40 sobre el lienzo (y hacia abajo). Una salida vacia se anota 'vacio'. Dos escalas: R = escena real de un grupo copiado (imagen a pantalla completa) y S = sintetica (imagen A escalada .5, caja de A = [814,431,1046,605], control a la derecha [1269,323,1732,670]).",
+  "regla": "grupo apagado transparente solo si interior = cadena pura (V02b) Y Multi-Port-In declara exactamente 1 puerto y Multi-Port-Out exactamente 1, ambos IMAGE cuando la senal es imagen",
+  "casos": [
+    {
+      "id": "R_base",
+      "escala": "R",
+      "descripcion": "grupo B copiado de un grupo A: Multi-Port-In con 2 puertos (idx0 PEG, idx1 IMAGE), interior MPI -> READ(con entrada) -> COMPOSITE -> MPO(1 puerto IMAGE); la salida de A (imagen) va al puerto 0 de B y tambien a un composite de la raiz; la salida de B va a un PEG_APPLY apagado. B apagado y el READ de dentro apagado.",
+      "interfaz": {"in": [["0", "PEG"], ["1", "IMAGE"]], "out": [["0", "IMAGE"]]},
+      "apagado": ["B", "READ de B"],
+      "emite_B": "vacio",
+      "emite_A": [1, 0, 1919, 1080],
+      "px_B": 0
+    },
+    {
+      "id": "R_B_encendido_READ_encendido",
+      "escala": "R",
+      "descripcion": "igual, B y su READ encendidos (control).",
+      "interfaz": {"in": [["0", "PEG"], ["1", "IMAGE"]], "out": [["0", "IMAGE"]]},
+      "apagado": [],
+      "emite_B": [1, 0, 1919, 1080],
+      "px_B": 2071440
+    },
+    {
+      "id": "R_B_apagado_READ_encendido",
+      "escala": "R",
+      "descripcion": "B apagado, READ de dentro encendido: el READ encendido no rescata al grupo.",
+      "interfaz": {"in": [["0", "PEG"], ["1", "IMAGE"]], "out": [["0", "IMAGE"]]},
+      "apagado": ["B"],
+      "emite_B": "vacio",
+      "px_B": 0
+    },
+    {
+      "id": "R_B_encendido_READ_apagado",
+      "escala": "R",
+      "descripcion": "B encendido, READ de dentro apagado.",
+      "interfaz": {"in": [["0", "PEG"], ["1", "IMAGE"]], "out": [["0", "IMAGE"]]},
+      "apagado": ["READ de B"],
+      "emite_B": "vacio",
+      "px_B": 0
+    },
+    {
+      "id": "R_e1_puerto0_IMAGE_con_puerto1",
+      "escala": "R",
+      "descripcion": "R_base con el puerto idx0 del MPI cambiado a IMAGE (2 puertos IMAGE).",
+      "interfaz": {"in": [["0", "IMAGE"], ["1", "IMAGE"]], "out": [["0", "IMAGE"]]},
+      "apagado": ["B", "READ de B"],
+      "emite_B": "vacio",
+      "px_B": 0
+    },
+    {
+      "id": "R_e2_un_puerto_PEG",
+      "escala": "R",
+      "descripcion": "R_base sin el puerto idx1; el puerto idx0 sigue PEG con un cable de imagen.",
+      "interfaz": {"in": [["0", "PEG"]], "out": [["0", "IMAGE"]]},
+      "apagado": ["B", "READ de B"],
+      "emite_B": "vacio",
+      "px_B": 0
+    },
+    {
+      "id": "R_e3_un_puerto_IMAGE_TRANSPARENTE",
+      "escala": "R",
+      "descripcion": "R_base con el puerto idx0 en IMAGE y sin puerto idx1 (interfaz de un puerto de imagen): el caso que separa la regla. B apagado deja pasar la imagen de A.",
+      "interfaz": {"in": [["0", "IMAGE"]], "out": [["0", "IMAGE"]]},
+      "apagado": ["B", "READ de B"],
+      "emite_B": [1, 0, 1919, 1080],
+      "px_B": 2071440,
+      "separa": true
+    },
+    {
+      "id": "S_t0_transparente",
+      "escala": "S",
+      "descripcion": "READ(con PEG de escala .5) -> grupo A{READ, COMPOSITE} -> grupo B{READ con entrada, COMPOSITE} -> raiz; B apagado; B declara 1 puerto IMAGE de entrada y 1 de salida (control de V02b).",
+      "interfaz": {"in": [["0", "IMAGE"]], "out": [["0", "IMAGE"]]},
+      "apagado": ["B"],
+      "cajas_px": [[814, 431, 1046, 605], [1269, 323, 1732, 670]],
+      "emite_B": [[814, 431, 1046, 605]]
+    },
+    {
+      "id": "S_t1_puerto_de_entrada_extra_IMAGE",
+      "escala": "S",
+      "descripcion": "S_t0 + un segundo puerto de entrada idx1 IMAGE declarado en el MPI de B, sin cable.",
+      "interfaz": {"in": [["0", "IMAGE"], ["1", "IMAGE"]], "out": [["0", "IMAGE"]]},
+      "apagado": ["B"],
+      "cajas_px": [[1269, 323, 1732, 670]],
+      "emite_B": [],
+      "separa": true
+    },
+    {
+      "id": "S_t2_puerto_de_entrada_PEG_con_cable_de_imagen",
+      "escala": "S",
+      "descripcion": "S_t0 con el puerto de entrada idx0 declarado PEG; el cable que lo alimenta sigue siendo de imagen.",
+      "interfaz": {"in": [["0", "PEG"]], "out": [["0", "IMAGE"]]},
+      "apagado": ["B"],
+      "cajas_px": [[1269, 323, 1732, 670]],
+      "emite_B": [],
+      "separa": true
+    },
+    {
+      "id": "S_t3_puerto_de_entrada_extra_PEG",
+      "escala": "S",
+      "descripcion": "S_t0 + un segundo puerto de entrada idx1 PEG declarado, sin cable.",
+      "interfaz": {"in": [["0", "IMAGE"], ["1", "PEG"]], "out": [["0", "IMAGE"]]},
+      "apagado": ["B"],
+      "cajas_px": [[1269, 323, 1732, 670]],
+      "emite_B": []
+    },
+    {
+      "id": "S_t5_puerto_de_salida_extra",
+      "escala": "S",
+      "descripcion": "S_t0 + un segundo puerto de salida idx1 IMAGE declarado en el MPO de B, sin cable.",
+      "interfaz": {"in": [["0", "IMAGE"]], "out": [["0", "IMAGE"], ["1", "IMAGE"]]},
+      "apagado": ["B"],
+      "cajas_px": [[1269, 323, 1732, 670]],
+      "emite_B": []
+    },
+    {
+      "id": "S_t6_puerto_de_salida_PEG",
+      "escala": "S",
+      "descripcion": "S_t0 con el puerto de salida idx0 del MPO declarado PEG.",
+      "interfaz": {"in": [["0", "IMAGE"]], "out": [["0", "PEG"]]},
+      "apagado": ["B"],
+      "cajas_px": [[1269, 323, 1732, 670]],
+      "emite_B": []
+    },
+    {
+      "id": "S_fan_rama_muerta_NO_separa",
+      "escala": "S",
+      "descripcion": "S_t0 + la salida de A tiene un segundo consumidor (composite sin salida): sigue transparente. No es la causa.",
+      "interfaz": {"in": [["0", "IMAGE"]], "out": [["0", "IMAGE"]]},
+      "apagado": ["B"],
+      "cajas_px": [[814, 431, 1046, 605], [1269, 323, 1732, 670]],
+      "emite_B": [[814, 431, 1046, 605]]
+    },
+    {
+      "id": "S_fan_sin_composite_interno_NO_separa",
+      "escala": "S",
+      "descripcion": "como S_fan pero B contiene solo un READ con entrada (sin composite dentro): sigue transparente.",
+      "interfaz": {"in": [["0", "IMAGE"]], "out": [["0", "IMAGE"]]},
+      "apagado": ["B"],
+      "cajas_px": [[814, 431, 1046, 605], [1269, 323, 1732, 670]],
+      "emite_B": [[814, 431, 1046, 605]]
+    }
+  ]
+}

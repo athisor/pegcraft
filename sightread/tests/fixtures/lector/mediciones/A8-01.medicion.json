@@ -1,0 +1,54 @@
+{
+ "estado": "medido",
+ "origen": "harmony",
+ "version_harmony": "24.0.2 build 23443",
+ "fecha": "2026-11-30",
+ "metodo": "Escena sintetica obtenida editando una copia de una escena vacia creada por el usuario (contenido por edicion de texto del XML o por la API de scripting de Harmony, que escribe la escena); Harmony la abre, la guarda, y se cuentan los READ de la escena guardada y las manchas del render de 1920x1080 del cuadro 1",
+ "descripcion": "N READ en cuadricula (un dibujo y una columna de exposicion por READ, offset y escala 0,04 propios), todos al mismo Composite. La escena se arma en la prueba con sintetico/generador.py (la de 2105 READ pesa unos 6 MB: no se versiona).",
+ "casos": {
+  "n778": {
+   "N_pedidos": 778,
+   "cuadricula_columnas_filas": [
+    39,
+    20
+   ],
+   "reads_en_escena_guardada_por_harmony": 778,
+   "reads_con_dibujo_expuesto": 778,
+   "celdas_usadas_con_pixeles": 778,
+   "celdas_no_usadas_con_pixeles": 0,
+   "render": {
+    "sha256": "e5a41204f00f57fd3da180392bd241a399ecce3999edce1f6bcc57f452e9f3e1",
+    "px_opacos": 29583
+   },
+   "metricas": [
+    4,
+    3,
+    24,
+    24,
+    12
+   ]
+  },
+  "n2105": {
+   "N_pedidos": 2105,
+   "cuadricula_columnas_filas": [
+    55,
+    39
+   ],
+   "reads_en_escena_guardada_por_harmony": 2105,
+   "reads_con_dibujo_expuesto": 2105,
+   "celdas_usadas_con_pixeles": 2105,
+   "celdas_no_usadas_con_pixeles": 0,
+   "render": {
+    "sha256": "b76d9c94aee90f839dde9e662841f0ca56be9bfe337f7ef041aa542febd1449f",
+    "px_opacos": 65765
+   },
+   "metricas": [
+    4,
+    3,
+    24,
+    24,
+    12
+   ]
+  }
+ }
+}

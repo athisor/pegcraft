@@ -1,0 +1,135 @@
+{
+ "nota": "Medido en Harmony 24.0.2 -batch (CO01, COLOR_OVERRIDE_TVG) con un dibujo sintetico de tres cuadrados rellenos disjuntos (A rojo, B verde, C azul) con colores de la paleta de la plantilla; cuenta de pixeles opacos por color (alfa > 200, RGB exacto +-2). Los conteos son de Harmony a 1920x1080; las pruebas usan solo cuales colores sobreviven y que los que sobreviven conservan su area entera.",
+ "casos_planos": {
+  "e00_base": {
+   "opacos": 161448,
+   "alfa_parcial": 5730,
+   "A_rojo": 52893,
+   "B_verde": 52900,
+   "C_azul": 52900,
+   "otros": 2755
+  },
+  "e01_A": {
+   "opacos": 52900,
+   "alfa_parcial": 924,
+   "A_rojo": 52900,
+   "B_verde": 0,
+   "C_azul": 0,
+   "otros": 0
+  },
+  "e02_B": {
+   "opacos": 52900,
+   "alfa_parcial": 924,
+   "A_rojo": 0,
+   "B_verde": 52900,
+   "C_azul": 0,
+   "otros": 0
+  },
+  "e03_C": {
+   "opacos": 52900,
+   "alfa_parcial": 924,
+   "A_rojo": 0,
+   "B_verde": 0,
+   "C_azul": 52900,
+   "otros": 0
+  },
+  "e04_AB": {
+   "opacos": 105800,
+   "alfa_parcial": 1848,
+   "A_rojo": 52900,
+   "B_verde": 52900,
+   "C_azul": 0,
+   "otros": 0
+  },
+  "e05_serie_A_B": {
+   "opacos": 0,
+   "alfa_parcial": 0,
+   "A_rojo": 0,
+   "B_verde": 0,
+   "C_azul": 0,
+   "otros": 0
+  },
+  "e06_par_A_B": {
+   "opacos": 105800,
+   "alfa_parcial": 1848,
+   "A_rojo": 52900,
+   "B_verde": 52900,
+   "C_azul": 0,
+   "otros": 0
+  },
+  "e07_A_otra_paleta": {
+   "opacos": 52900,
+   "alfa_parcial": 924,
+   "A_rojo": 52900,
+   "B_verde": 0,
+   "C_azul": 0,
+   "otros": 0
+  },
+  "e08_id_inexistente": {
+   "opacos": 0,
+   "alfa_parcial": 0,
+   "A_rojo": 0,
+   "B_verde": 0,
+   "C_azul": 0,
+   "otros": 0
+  },
+  "e09_A_solo_false": {
+   "opacos": 52900,
+   "alfa_parcial": 924,
+   "A_rojo": 52900,
+   "B_verde": 0,
+   "C_azul": 0,
+   "otros": 0
+  },
+  "e10_A_todos_menos": {
+   "opacos": 161448,
+   "alfa_parcial": 5730,
+   "A_rojo": 52893,
+   "B_verde": 52900,
+   "C_azul": 52900,
+   "otros": 2755
+  },
+  "e11_sin_colores": {
+   "opacos": 0,
+   "alfa_parcial": 0,
+   "A_rojo": 0,
+   "B_verde": 0,
+   "C_azul": 0,
+   "otros": 0
+  },
+  "e12_A_matte": {
+   "opacos": 52900,
+   "alfa_parcial": 924,
+   "A_rojo": 52900,
+   "B_verde": 0,
+   "C_azul": 0,
+   "otros": 0
+  },
+  "e13_A_y_id_inexistente": {
+   "opacos": 52900,
+   "alfa_parcial": 924,
+   "A_rojo": 52900,
+   "B_verde": 0,
+   "C_azul": 0,
+   "otros": 0
+  }
+ },
+ "solapa_dos_capas": {
+  "e00_base": {
+   "opacos": 98224,
+   "alfa_parcial": 3874,
+   "A_rojo": 42564,
+   "B_verde": 52320,
+   "C_azul": 0,
+   "otros": 3340
+  },
+  "e01_A": {
+   "opacos": 82940,
+   "alfa_parcial": 1156,
+   "A_rojo": 82940,
+   "B_verde": 0,
+   "C_azul": 0,
+   "otros": 0
+  }
+ }
+}

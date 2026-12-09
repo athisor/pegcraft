@@ -32,7 +32,7 @@ class MedicionHarmony(unittest.TestCase):
             if medicion.get("estado") != "medido":
                 continue
             ev = Evaluador(abrir(str(CASOS / (caso + ".xstage"))), modo="harmony")
-            for ruta, nodo in medicion["nodos"].items():
+            for ruta, nodo in medicion.get("nodos", {}).items():      # c21, c28 y c29 miden otra cosa: ver test_medido_sintetico.py
                 for f, d in nodo["fotogramas"].items():
                     if "matriz" not in d:
                         continue

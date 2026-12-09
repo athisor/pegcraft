@@ -5,3 +5,5 @@ sightread/tests/fixtures/lector/
 ejemplos/escena_minima/
 # Capturas del README: solo de la escena sintetica de ejemplo (PNG sin metadatos, revisado a mano).
 docs/img/visor_escena_sintetica.png
+# Imagenes esperadas de las 19 fixtures de degradados (paso 3d): PNG RGBA sinteticos sin metadatos, revisados.
+crates/pegcraft-scene-ir/tests/fixtures/degradados/

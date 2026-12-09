@@ -1,0 +1,1420 @@
+{
+ "descripcion": "Casos de la regla LN01 (perfil transversal de una linea de lapiz/trazo en Harmony 24.0.2 -batch, antialiasing alto, exponente 1). Datos medidos en Harmony; sin nombres de serie ni rutas.",
+ "escena": {
+  "resolucion": [
+   1920,
+   1080
+  ],
+  "fov": 41.11209043916693,
+  "geometria": "px = 960 + 0.288*escala*x_u ; py = 540 - 0.288*escala*y_u (escala = escala total acumulada de PEG y camara; sin camara = 1)",
+  "como_se_crea": "trazos de grosor constante t (colourArt, color negro opaco) en un dibujo, un READ colgado de un PEG de escala `escala_total`; render PNG con alfa"
+ },
+ "ley": {
+  "ancho_px": "w = 0.576 * t * escala_total (+0.047 si la linea es vertical)",
+  "nucleo": "gaussiano sigma = 0.36 px (varianza 0.13 px^2); equivalente: caja de 1.2 px",
+  "pixel": "alfa del pixel = integral sobre el pixel de [caja de ancho w (*) nucleo]",
+  "tolerancia_alfa_max": 0.06,
+  "tolerancia_alfa_mediana": 0.02
+ },
+ "casos_perfil": [
+  {
+   "id": "ln1_h_t1_f0.01",
+   "angulo_grados": 0,
+   "escala_total": 1.0,
+   "grosor_t": 1,
+   "trazo": {
+    "puntos_u": [
+     [
+      -1480,
+      -649.5671745152355
+     ],
+     [
+      -1080,
+      -649.5671745152355
+     ]
+    ],
+    "grosor_constante": 1
+   },
+   "ancho_ley_px": 0.576,
+   "centro_medido_px": 727.01,
+   "fraccion_subpixel": 0.01,
+   "alfa_esperado": {
+    "primer_indice_px": 725,
+    "valores": [
+     0.0,
+     0.2941,
+     0.3059,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_h_t1_f0.29",
+   "angulo_grados": 0,
+   "escala_total": 1.0,
+   "grosor_t": 1,
+   "trazo": {
+    "puntos_u": [
+     [
+      -1480,
+      -539.3507617728532
+     ],
+     [
+      -1080,
+      -539.3507617728532
+     ]
+    ],
+    "grosor_constante": 1
+   },
+   "ancho_ley_px": 0.576,
+   "centro_medido_px": 695.287,
+   "fraccion_subpixel": 0.287,
+   "alfa_esperado": {
+    "primer_indice_px": 693,
+    "valores": [
+     0.0,
+     0.1412,
+     0.4549,
+     0.0118,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_h_t1_f0.55",
+   "angulo_grados": 0,
+   "escala_total": 1.0,
+   "grosor_t": 1,
+   "trazo": {
+    "puntos_u": [
+     [
+      -1480,
+      -870.0
+     ],
+     [
+      -1080,
+      -870.0
+     ]
+    ],
+    "grosor_constante": 1
+   },
+   "ancho_ley_px": 0.576,
+   "centro_medido_px": 790.551,
+   "fraccion_subpixel": 0.551,
+   "alfa_esperado": {
+    "primer_indice_px": 788,
+    "valores": [
+     0.0,
+     0.0392,
+     0.4275,
+     0.0667,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_h_t2_f0.05",
+   "angulo_grados": 0,
+   "escala_total": 1.0,
+   "grosor_t": 2,
+   "trazo": {
+    "puntos_u": [
+     [
+      -840,
+      -649.5671745152355
+     ],
+     [
+      -440,
+      -649.5671745152355
+     ]
+    ],
+    "grosor_constante": 2
+   },
+   "ancho_ley_px": 1.152,
+   "centro_medido_px": 727.049,
+   "fraccion_subpixel": 0.049,
+   "alfa_esperado": {
+    "primer_indice_px": 724,
+    "valores": [
+     0.0,
+     0.0078,
+     0.498,
+     0.5961,
+     0.0118,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_h_t2_f0.31",
+   "angulo_grados": 0,
+   "escala_total": 1.0,
+   "grosor_t": 2,
+   "trazo": {
+    "puntos_u": [
+     [
+      -840,
+      -539.3507617728532
+     ],
+     [
+      -440,
+      -539.3507617728532
+     ]
+    ],
+    "grosor_constante": 2
+   },
+   "ancho_ley_px": 1.152,
+   "centro_medido_px": 695.313,
+   "fraccion_subpixel": 0.313,
+   "alfa_esperado": {
+    "primer_indice_px": 693,
+    "valores": [
+     0.0,
+     0.3059,
+     0.7333,
+     0.0941,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_h_t2_f0.54",
+   "angulo_grados": 0,
+   "escala_total": 1.0,
+   "grosor_t": 2,
+   "trazo": {
+    "puntos_u": [
+     [
+      -840,
+      -870.0
+     ],
+     [
+      -440,
+      -870.0
+     ]
+    ],
+    "grosor_constante": 2
+   },
+   "ancho_ley_px": 1.152,
+   "centro_medido_px": 790.536,
+   "fraccion_subpixel": 0.536,
+   "alfa_esperado": {
+    "primer_indice_px": 788,
+    "valores": [
+     0.0,
+     0.1843,
+     0.7882,
+     0.2275,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_h_t3_f0.07",
+   "angulo_grados": 0,
+   "escala_total": 1.0,
+   "grosor_t": 3,
+   "trazo": {
+    "puntos_u": [
+     [
+      -200,
+      -649.5671745152355
+     ],
+     [
+      200,
+      -649.5671745152355
+     ]
+    ],
+    "grosor_constante": 3
+   },
+   "ancho_ley_px": 1.728,
+   "centro_medido_px": 727.068,
+   "fraccion_subpixel": 0.068,
+   "alfa_esperado": {
+    "primer_indice_px": 724,
+    "valores": [
+     0.0,
+     0.0667,
+     0.7333,
+     0.8157,
+     0.1176,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_h_t3_f0.33",
+   "angulo_grados": 0,
+   "escala_total": 1.0,
+   "grosor_t": 3,
+   "trazo": {
+    "puntos_u": [
+     [
+      -200,
+      -539.3507617728532
+     ],
+     [
+      200,
+      -539.3507617728532
+     ]
+    ],
+    "grosor_constante": 3
+   },
+   "ancho_ley_px": 1.728,
+   "centro_medido_px": 695.33,
+   "fraccion_subpixel": 0.33,
+   "alfa_esperado": {
+    "primer_indice_px": 692,
+    "valores": [
+     0.0,
+     0.0078,
+     0.549,
+     0.9294,
+     0.2667,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_h_t3_f0.53",
+   "angulo_grados": 0,
+   "escala_total": 1.0,
+   "grosor_t": 3,
+   "trazo": {
+    "puntos_u": [
+     [
+      -200,
+      -870.0
+     ],
+     [
+      200,
+      -870.0
+     ]
+    ],
+    "grosor_constante": 3
+   },
+   "ancho_ley_px": 1.728,
+   "centro_medido_px": 790.534,
+   "fraccion_subpixel": 0.534,
+   "alfa_esperado": {
+    "primer_indice_px": 788,
+    "valores": [
+     0.0,
+     0.349,
+     0.9725,
+     0.4,
+     0.0039,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_h_t5_f0.06",
+   "angulo_grados": 0,
+   "escala_total": 1.0,
+   "grosor_t": 5,
+   "trazo": {
+    "puntos_u": [
+     [
+      440,
+      -208.70152354570638
+     ],
+     [
+      840,
+      -208.70152354570638
+     ]
+    ],
+    "grosor_constante": 5
+   },
+   "ancho_ley_px": 2.88,
+   "centro_medido_px": 600.057,
+   "fraccion_subpixel": 0.057,
+   "alfa_esperado": {
+    "primer_indice_px": 596,
+    "valores": [
+     0.0,
+     0.0039,
+     0.4,
+     0.9882,
+     0.9922,
+     0.502,
+     0.0078,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_h_t5_f0.29",
+   "angulo_grados": 0,
+   "escala_total": 1.0,
+   "grosor_t": 5,
+   "trazo": {
+    "puntos_u": [
+     [
+      440,
+      -98.4851108033241
+     ],
+     [
+      840,
+      -98.4851108033241
+     ]
+    ],
+    "grosor_constante": 5
+   },
+   "ancho_ley_px": 2.88,
+   "centro_medido_px": 568.295,
+   "fraccion_subpixel": 0.295,
+   "alfa_esperado": {
+    "primer_indice_px": 565,
+    "valores": [
+     0.0,
+     0.2275,
+     0.9059,
+     1.0,
+     0.6941,
+     0.0392,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_h_t5_f0.56",
+   "angulo_grados": 0,
+   "escala_total": 1.0,
+   "grosor_t": 5,
+   "trazo": {
+    "puntos_u": [
+     [
+      440,
+      -429.1343490304709
+     ],
+     [
+      840,
+      -429.1343490304709
+     ]
+    ],
+    "grosor_constante": 5
+   },
+   "ancho_ley_px": 2.88,
+   "centro_medido_px": 663.564,
+   "fraccion_subpixel": 0.564,
+   "alfa_esperado": {
+    "primer_indice_px": 660,
+    "valores": [
+     0.0,
+     0.0941,
+     0.7725,
+     1.0,
+     0.8549,
+     0.1451,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_h_t10_f0.07",
+   "angulo_grados": 0,
+   "escala_total": 1.0,
+   "grosor_t": 10,
+   "trazo": {
+    "puntos_u": [
+     [
+      1080,
+      -208.70152354570638
+     ],
+     [
+      1480,
+      -208.70152354570638
+     ]
+    ],
+    "grosor_constante": 10
+   },
+   "ancho_ley_px": 5.76,
+   "centro_medido_px": 600.067,
+   "fraccion_subpixel": 0.067,
+   "alfa_esperado": {
+    "primer_indice_px": 595,
+    "valores": [
+     0.0,
+     0.0667,
+     0.7333,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.8157,
+     0.1176,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_h_t10_f0.33",
+   "angulo_grados": 0,
+   "escala_total": 1.0,
+   "grosor_t": 10,
+   "trazo": {
+    "puntos_u": [
+     [
+      1080,
+      -539.3507617728532
+     ],
+     [
+      1480,
+      -539.3507617728532
+     ]
+    ],
+    "grosor_constante": 10
+   },
+   "ancho_ley_px": 5.76,
+   "centro_medido_px": 695.325,
+   "fraccion_subpixel": 0.325,
+   "alfa_esperado": {
+    "primer_indice_px": 690,
+    "valores": [
+     0.0,
+     0.0078,
+     0.549,
+     0.9961,
+     1.0,
+     1.0,
+     1.0,
+     0.9333,
+     0.2667,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_h_t10_f0.56",
+   "angulo_grados": 0,
+   "escala_total": 1.0,
+   "grosor_t": 10,
+   "trazo": {
+    "puntos_u": [
+     [
+      1080,
+      -429.1343490304709
+     ],
+     [
+      1480,
+      -429.1343490304709
+     ]
+    ],
+    "grosor_constante": 10
+   },
+   "ancho_ley_px": 5.76,
+   "centro_medido_px": 663.558,
+   "fraccion_subpixel": 0.558,
+   "alfa_esperado": {
+    "primer_indice_px": 659,
+    "valores": [
+     0.0,
+     0.349,
+     0.9843,
+     1.0,
+     1.0,
+     1.0,
+     0.9922,
+     0.451,
+     0.0039,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_v_t1_f0.0",
+   "angulo_grados": 90,
+   "escala_total": 1.0,
+   "grosor_t": 1,
+   "trazo": {
+    "puntos_u": [
+     [
+      -899.3507617728532,
+      -850
+     ],
+     [
+      -899.3507617728532,
+      -590
+     ]
+    ],
+    "grosor_constante": 1
+   },
+   "ancho_ley_px": 0.623,
+   "centro_medido_px": 701.0,
+   "fraccion_subpixel": 0.0,
+   "alfa_esperado": {
+    "primer_indice_px": 699,
+    "valores": [
+     0.0,
+     0.3333,
+     0.3333,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_v_t1_f0.22",
+   "angulo_grados": 90,
+   "escala_total": 1.0,
+   "grosor_t": 1,
+   "trazo": {
+    "puntos_u": [
+     [
+      1303.0297783933518,
+      -850
+     ],
+     [
+      1303.0297783933518,
+      -590
+     ]
+    ],
+    "grosor_constante": 1
+   },
+   "ancho_ley_px": 0.623,
+   "centro_medido_px": 1335.222,
+   "fraccion_subpixel": 0.222,
+   "alfa_esperado": {
+    "primer_indice_px": 1333,
+    "valores": [
+     0.0,
+     0.1804,
+     0.4314,
+     0.0078,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_v_t1_f0.67",
+   "angulo_grados": 90,
+   "escala_total": 1.0,
+   "grosor_t": 1,
+   "trazo": {
+    "puntos_u": [
+     [
+      502.1641274238227,
+      -850
+     ],
+     [
+      502.1641274238227,
+      -590
+     ]
+    ],
+    "grosor_constante": 1
+   },
+   "ancho_ley_px": 0.623,
+   "centro_medido_px": 1104.67,
+   "fraccion_subpixel": 0.67,
+   "alfa_esperado": {
+    "primer_indice_px": 1102,
+    "valores": [
+     0.0,
+     0.0157,
+     0.4667,
+     0.1176,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_v_t2_f0.0",
+   "angulo_grados": 90,
+   "escala_total": 1.0,
+   "grosor_t": 2,
+   "trazo": {
+    "puntos_u": [
+     [
+      -1500.0,
+      -490
+     ],
+     [
+      -1500.0,
+      -230
+     ]
+    ],
+    "grosor_constante": 2
+   },
+   "ancho_ley_px": 1.199,
+   "centro_medido_px": 528.0,
+   "fraccion_subpixel": 0.0,
+   "alfa_esperado": {
+    "primer_indice_px": 525,
+    "valores": [
+     0.0,
+     0.0118,
+     0.6,
+     0.6,
+     0.0118,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_v_t2_f0.29",
+   "angulo_grados": 90,
+   "escala_total": 1.0,
+   "grosor_t": 2,
+   "trazo": {
+    "puntos_u": [
+     [
+      702.380540166205,
+      -490
+     ],
+     [
+      702.380540166205,
+      -230
+     ]
+    ],
+    "grosor_constante": 2
+   },
+   "ancho_ley_px": 1.199,
+   "centro_medido_px": 1162.288,
+   "fraccion_subpixel": 0.288,
+   "alfa_esperado": {
+    "primer_indice_px": 1160,
+    "valores": [
+     0.0,
+     0.349,
+     0.7608,
+     0.0941,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_v_t2_f0.6",
+   "angulo_grados": 90,
+   "escala_total": 1.0,
+   "grosor_t": 2,
+   "trazo": {
+    "puntos_u": [
+     [
+      1102.8133656509694,
+      -490
+     ],
+     [
+      1102.8133656509694,
+      -230
+     ]
+    ],
+    "grosor_constante": 2
+   },
+   "ancho_ley_px": 1.199,
+   "centro_medido_px": 1277.601,
+   "fraccion_subpixel": 0.601,
+   "alfa_esperado": {
+    "primer_indice_px": 1275,
+    "valores": [
+     0.0,
+     0.1451,
+     0.7882,
+     0.2667,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_v_t3_f0.0",
+   "angulo_grados": 90,
+   "escala_total": 1.0,
+   "grosor_t": 3,
+   "trazo": {
+    "puntos_u": [
+     [
+      -1500.0,
+      -130
+     ],
+     [
+      -1500.0,
+      130
+     ]
+    ],
+    "grosor_constante": 3
+   },
+   "ancho_ley_px": 1.775,
+   "centro_medido_px": 528.0,
+   "fraccion_subpixel": 0.0,
+   "alfa_esperado": {
+    "primer_indice_px": 525,
+    "valores": [
+     0.0,
+     0.0941,
+     0.7725,
+     0.7725,
+     0.0941,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_v_t3_f0.3",
+   "angulo_grados": 90,
+   "escala_total": 1.0,
+   "grosor_t": 3,
+   "trazo": {
+    "puntos_u": [
+     [
+      1303.0297783933518,
+      -130
+     ],
+     [
+      1303.0297783933518,
+      130
+     ]
+    ],
+    "grosor_constante": 3
+   },
+   "ancho_ley_px": 1.775,
+   "centro_medido_px": 1335.303,
+   "fraccion_subpixel": 0.303,
+   "alfa_esperado": {
+    "primer_indice_px": 1332,
+    "valores": [
+     0.0,
+     0.0118,
+     0.6,
+     0.9294,
+     0.2667,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_v_t3_f0.62",
+   "angulo_grados": 90,
+   "escala_total": 1.0,
+   "grosor_t": 3,
+   "trazo": {
+    "puntos_u": [
+     [
+      -98.4851108033241,
+      -130
+     ],
+     [
+      -98.4851108033241,
+      130
+     ]
+    ],
+    "grosor_constante": 3
+   },
+   "ancho_ley_px": 1.775,
+   "centro_medido_px": 931.62,
+   "fraccion_subpixel": 0.62,
+   "alfa_esperado": {
+    "primer_indice_px": 929,
+    "valores": [
+     0.0,
+     0.3059,
+     0.9529,
+     0.502,
+     0.0078,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_v_t5_f0.0",
+   "angulo_grados": 90,
+   "escala_total": 1.0,
+   "grosor_t": 5,
+   "trazo": {
+    "puntos_u": [
+     [
+      -1500.0,
+      230
+     ],
+     [
+      -1500.0,
+      490
+     ]
+    ],
+    "grosor_constante": 5
+   },
+   "ancho_ley_px": 2.927,
+   "centro_medido_px": 528.0,
+   "fraccion_subpixel": 0.0,
+   "alfa_esperado": {
+    "primer_indice_px": 524,
+    "valores": [
+     0.0,
+     0.0039,
+     0.451,
+     0.9922,
+     0.9922,
+     0.451,
+     0.0039,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_v_t5_f0.26",
+   "angulo_grados": 90,
+   "escala_total": 1.0,
+   "grosor_t": 5,
+   "trazo": {
+    "puntos_u": [
+     [
+      702.380540166205,
+      230
+     ],
+     [
+      702.380540166205,
+      490
+     ]
+    ],
+    "grosor_constante": 5
+   },
+   "ancho_ley_px": 2.927,
+   "centro_medido_px": 1162.263,
+   "fraccion_subpixel": 0.263,
+   "alfa_esperado": {
+    "primer_indice_px": 1159,
+    "valores": [
+     0.0,
+     0.2667,
+     0.9333,
+     1.0,
+     0.6941,
+     0.0392,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_v_t5_f0.6",
+   "angulo_grados": 90,
+   "escala_total": 1.0,
+   "grosor_t": 5,
+   "trazo": {
+    "puntos_u": [
+     [
+      1102.8133656509694,
+      230
+     ],
+     [
+      1102.8133656509694,
+      490
+     ]
+    ],
+    "grosor_constante": 5
+   },
+   "ancho_ley_px": 2.927,
+   "centro_medido_px": 1277.599,
+   "fraccion_subpixel": 0.599,
+   "alfa_esperado": {
+    "primer_indice_px": 1274,
+    "valores": [
+     0.0,
+     0.0941,
+     0.7725,
+     1.0,
+     0.8824,
+     0.1843,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_v_t10_f0.0",
+   "angulo_grados": 90,
+   "escala_total": 1.0,
+   "grosor_t": 10,
+   "trazo": {
+    "puntos_u": [
+     [
+      -1500.0,
+      590
+     ],
+     [
+      -1500.0,
+      850
+     ]
+    ],
+    "grosor_constante": 10
+   },
+   "ancho_ley_px": 5.807,
+   "centro_medido_px": 528.0,
+   "fraccion_subpixel": 0.0,
+   "alfa_esperado": {
+    "primer_indice_px": 523,
+    "valores": [
+     0.0,
+     0.0941,
+     0.7725,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.7725,
+     0.0941,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_v_t10_f0.3",
+   "angulo_grados": 90,
+   "escala_total": 1.0,
+   "grosor_t": 10,
+   "trazo": {
+    "puntos_u": [
+     [
+      101.73130193905817,
+      590
+     ],
+     [
+      101.73130193905817,
+      850
+     ]
+    ],
+    "grosor_constante": 10
+   },
+   "ancho_ley_px": 5.807,
+   "centro_medido_px": 989.298,
+   "fraccion_subpixel": 0.298,
+   "alfa_esperado": {
+    "primer_indice_px": 984,
+    "valores": [
+     0.0,
+     0.0118,
+     0.6,
+     0.9961,
+     1.0,
+     1.0,
+     1.0,
+     0.9333,
+     0.2667,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln1_v_t10_f0.59",
+   "angulo_grados": 90,
+   "escala_total": 1.0,
+   "grosor_t": 10,
+   "trazo": {
+    "puntos_u": [
+     [
+      1102.8133656509694,
+      590
+     ],
+     [
+      1102.8133656509694,
+      850
+     ]
+    ],
+    "grosor_constante": 10
+   },
+   "ancho_ley_px": 5.807,
+   "centro_medido_px": 1277.587,
+   "fraccion_subpixel": 0.587,
+   "alfa_esperado": {
+    "primer_indice_px": 1273,
+    "valores": [
+     0.0,
+     0.349,
+     0.9843,
+     1.0,
+     1.0,
+     1.0,
+     0.9922,
+     0.502,
+     0.0078,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln_p05_h_t2_f0.26",
+   "angulo_grados": 0,
+   "escala_total": 0.5,
+   "grosor_t": 2,
+   "trazo": {
+    "puntos_u": [
+     [
+      -840,
+      -870.0
+     ],
+     [
+      -440,
+      -870.0
+     ]
+    ],
+    "grosor_constante": 2
+   },
+   "ancho_ley_px": 0.576,
+   "centro_medido_px": 665.259,
+   "fraccion_subpixel": 0.259,
+   "alfa_esperado": {
+    "primer_indice_px": 663,
+    "valores": [
+     0.0,
+     0.1412,
+     0.4039,
+     0.0078,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln_p05_h_t5_f0.28",
+   "angulo_grados": 0,
+   "escala_total": 0.5,
+   "grosor_t": 5,
+   "trazo": {
+    "puntos_u": [
+     [
+      440,
+      11.731301939058172
+     ],
+     [
+      840,
+      11.731301939058172
+     ]
+    ],
+    "grosor_constante": 5
+   },
+   "ancho_ley_px": 1.44,
+   "centro_medido_px": 538.283,
+   "fraccion_subpixel": 0.283,
+   "alfa_esperado": {
+    "primer_indice_px": 535,
+    "valores": [
+     0.0,
+     0.0039,
+     0.451,
+     0.8471,
+     0.1451,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln_p05_v_t2_f0.29",
+   "angulo_grados": 90,
+   "escala_total": 0.5,
+   "grosor_t": 2,
+   "trazo": {
+    "puntos_u": [
+     [
+      -699.134349030471,
+      -490
+     ],
+     [
+      -699.134349030471,
+      -230
+     ]
+    ],
+    "grosor_constante": 2
+   },
+   "ancho_ley_px": 0.623,
+   "centro_medido_px": 859.287,
+   "fraccion_subpixel": 0.287,
+   "alfa_esperado": {
+    "primer_indice_px": 857,
+    "valores": [
+     0.0,
+     0.1412,
+     0.4549,
+     0.0118,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln_p05_v_t5_f0.32",
+   "angulo_grados": 90,
+   "escala_total": 0.5,
+   "grosor_t": 5,
+   "trazo": {
+    "puntos_u": [
+     [
+      -699.134349030471,
+      230
+     ],
+     [
+      -699.134349030471,
+      490
+     ]
+    ],
+    "grosor_constante": 5
+   },
+   "ancho_ley_px": 1.487,
+   "centro_medido_px": 859.318,
+   "fraccion_subpixel": 0.318,
+   "alfa_esperado": {
+    "primer_indice_px": 856,
+    "valores": [
+     0.0,
+     0.0039,
+     0.451,
+     0.8706,
+     0.1843,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln_p2_h_t2_f0.22",
+   "angulo_grados": 0,
+   "escala_total": 2.0,
+   "grosor_t": 2,
+   "trazo": {
+    "puntos_u": [
+     [
+      -840,
+      232.16412742382272
+     ],
+     [
+      -440,
+      232.16412742382272
+     ]
+    ],
+    "grosor_constante": 2
+   },
+   "ancho_ley_px": 2.304,
+   "centro_medido_px": 406.223,
+   "fraccion_subpixel": 0.223,
+   "alfa_esperado": {
+    "primer_indice_px": 403,
+    "valores": [
+     0.0,
+     0.1176,
+     0.8157,
+     0.9882,
+     0.4,
+     0.0039,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln_p2_h_t5_f0.24",
+   "angulo_grados": 0,
+   "escala_total": 2.0,
+   "grosor_t": 5,
+   "trazo": {
+    "puntos_u": [
+     [
+      440,
+      11.731301939058172
+     ],
+     [
+      840,
+      11.731301939058172
+     ]
+    ],
+    "grosor_constante": 5
+   },
+   "ancho_ley_px": 5.76,
+   "centro_medido_px": 533.238,
+   "fraccion_subpixel": 0.238,
+   "alfa_esperado": {
+    "primer_indice_px": 528,
+    "valores": [
+     0.0,
+     0.0157,
+     0.651,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.9059,
+     0.2275,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln_p2_v_t2_f0.25",
+   "angulo_grados": 90,
+   "escala_total": 2.0,
+   "grosor_t": 2,
+   "trazo": {
+    "puntos_u": [
+     [
+      502.1641274238227,
+      -490
+     ],
+     [
+      502.1641274238227,
+      -230
+     ]
+    ],
+    "grosor_constante": 2
+   },
+   "ancho_ley_px": 2.351,
+   "centro_medido_px": 1249.251,
+   "fraccion_subpixel": 0.251,
+   "alfa_esperado": {
+    "primer_indice_px": 1246,
+    "valores": [
+     0.0,
+     0.1176,
+     0.8157,
+     0.9922,
+     0.451,
+     0.0039,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  },
+  {
+   "id": "ln_p2_v_t5_f0.24",
+   "angulo_grados": 90,
+   "escala_total": 2.0,
+   "grosor_t": 5,
+   "trazo": {
+    "puntos_u": [
+     [
+      1102.8133656509694,
+      230
+     ],
+     [
+      1102.8133656509694,
+      490
+     ]
+    ],
+    "grosor_constante": 5
+   },
+   "ancho_ley_px": 5.807,
+   "centro_medido_px": 1595.238,
+   "fraccion_subpixel": 0.238,
+   "alfa_esperado": {
+    "primer_indice_px": 1590,
+    "valores": [
+     0.0,
+     0.0157,
+     0.651,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.9059,
+     0.2275,
+     0.0
+    ]
+   },
+   "nota": "perfil de alfa a traves de la linea (filas para 0 grados, columnas para 90), promediado a lo largo de la mitad central de la linea; indice = fila (o columna) del pixel"
+  }
+ ],
+ "casos_45_grados": {
+  "3": {
+   "n_lineas": 8,
+   "ancho_medio_px": 1.7627,
+   "ancho_ley_px": 1.728,
+   "sigma_ajustada_mediana": 0.35000000000000003,
+   "angulo_grados": 135
+  },
+  "2": {
+   "n_lineas": 8,
+   "ancho_medio_px": 1.2015,
+   "ancho_ley_px": 1.152,
+   "sigma_ajustada_mediana": 0.4,
+   "angulo_grados": 135
+  },
+  "10": {
+   "n_lineas": 8,
+   "ancho_medio_px": 5.8234,
+   "ancho_ley_px": 5.76,
+   "sigma_ajustada_mediana": 0.35000000000000003,
+   "angulo_grados": 135
+  },
+  "5": {
+   "n_lineas": 8,
+   "ancho_medio_px": 2.888,
+   "ancho_ley_px": 2.88,
+   "sigma_ajustada_mediana": 0.4,
+   "angulo_grados": 135
+  }
+ },
+ "puntas": {
+  "regla": "punta redonda: la linea se alarga pi/8*w = 0.393 w por extremo",
+  "medido_extension_en_w": {
+   "1_0": {
+    "extension_der_en_w": 0.505,
+    "extension_izq_en_w": 0.325
+   },
+   "1_media": {
+    "extension_der_en_w": -0.045,
+    "extension_izq_en_w": -0.124
+   },
+   "2_0": {
+    "extension_der_en_w": 0.278,
+    "extension_izq_en_w": 0.142
+   },
+   "2_media": {
+    "extension_der_en_w": 0.701,
+    "extension_izq_en_w": 0.562
+   },
+   "3_0": {
+    "extension_der_en_w": 0.42,
+    "extension_izq_en_w": 0.333
+   },
+   "3_media": {
+    "extension_der_en_w": 0.314,
+    "extension_izq_en_w": 0.23
+   },
+   "5_0": {
+    "extension_der_en_w": 0.396,
+    "extension_izq_en_w": 0.312
+   },
+   "5_media": {
+    "extension_der_en_w": 0.381,
+    "extension_izq_en_w": 0.306
+   },
+   "10_0": {
+    "extension_der_en_w": 0.396,
+    "extension_izq_en_w": 0.323
+   },
+   "10_media": {
+    "extension_der_en_w": 0.412,
+    "extension_izq_en_w": 0.338
+   }
+  }
+ },
+ "validacion_ley_contra_harmony": {
+  "series": 40,
+  "residuo_alfa_max_con_sigma_035": 0.059
+ }
+}

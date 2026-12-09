@@ -1,4 +1,4 @@
-"""px_ok / px_ok_personajes , IoU de alfa y metrica por grupo (ex medir.py y <datos de trabajo omitidos>)."""
+"""px_ok / px_ok_personajes, IoU de alfa y metrica por grupo."""
 import json
 import numpy as np
 from PIL import Image, ImageFilter
@@ -11,15 +11,65 @@ def componer(p, gris=128):
     return (im[..., :3] * a + gris * (1 - a)), im[..., 3]
 
 
-def metricas(ref, mio, sil=None, T=(24, 8, 0)):
-    """px_ok: max|dc| <= T en toda la imagen. Personajes: alfa>8 de `sil` (render solo de los personajes), dilatada ~4 px."""
+def parsear_mascaras(spec):
+    """Rectangulos (x0,y0,x1,y1; x1,y1 excluidos) a excluir de la metrica. Acepta lista de listas, o texto `x0,y0,x1,y1;x0,...` / JSON."""
+    if not spec:
+        return []
+    if isinstance(spec, str):
+        spec = spec.strip()
+        if spec.startswith("["):
+            spec = json.loads(spec)
+        else:
+            spec = [[int(float(v)) for v in r.split(",")] for r in spec.split(";") if r.strip()]
+    out = []
+    for r in spec:
+        if len(r) != 4:
+            raise ValueError(f"mascara invalida {r!r}: se esperan x0,y0,x1,y1")
+        out.append(tuple(int(v) for v in r))
+    return out
+
+
+def mapa_mascara(shape, mascaras):
+    """bool [H,W]: True = pixel que SI cuenta. Sin mascaras devuelve None (ruta rapida, mismos numeros que antes)."""
+    if not mascaras:
+        return None
+    k = np.ones(shape[:2], bool)
+    for x0, y0, x1, y1 in mascaras:
+        k[max(y0, 0):max(y1, 0), max(x0, 0):max(x1, 0)] = False
+    return k
+
+
+def metricas(ref, mio, sil=None, T=(24, 8, 0), mascaras=None):
+    """px_ok: max|dc| <= T en toda la imagen. Personajes: alfa>8 de `sil` (render solo de los personajes), dilatada ~4 px.
+    `mascaras` (opcional): rectangulos x0,y0,x1,y1 excluidos de TODAS las cifras (timecode quemado del video); sin ellas, identico a antes.
+    Tamanos distintos: si la proporcion es la misma, la referencia se reduce al tamano de `mio` con filtro de caja (promedio por area) y el
+    resultado lo dice en `ref_reescalada`; si la proporcion difiere, ValueError con los dos tamanos."""
     A, _ = componer(ref); B, _ = componer(mio)
+    reesc = None
+    if A.shape[:2] != B.shape[:2]:
+        (ha, wa), (hb, wb) = A.shape[:2], B.shape[:2]
+        if abs(wa / ha - wb / hb) > 1e-3:
+            raise ValueError(f"tamanos con distinta proporcion: referencia {wa}x{ha}, render {wb}x{hb}")
+        im = Image.open(ref).convert("RGBA").resize((wb, hb), Image.BOX)
+        a = np.asarray(im).astype(np.float32)
+        A = a[..., :3] * (a[..., 3:4] / 255.0) + 128 * (1 - a[..., 3:4] / 255.0)
+        reesc = [wa, ha]
     d = np.abs(A - B).max(axis=2)
-    r = {f"px_ok_T{t}": float((d <= t).mean()) for t in T}
+    keep = mapa_mascara(d.shape, parsear_mascaras(mascaras))
+    if keep is not None and not keep.any():
+        raise ValueError("la mascara cubre toda la imagen")
+    dk = d if keep is None else d[keep]
+    r = {f"px_ok_T{t}": float((dk <= t).mean()) for t in T}
+    if keep is not None:
+        r["px_excluidos"] = int((~keep).sum())
     r["px_ok"] = r["px_ok_T24"]
+    if reesc:
+        r["ref_reescalada"] = reesc
     if sil is not None:
         s = (np.asarray(Image.open(sil).convert("RGBA"))[..., 3] > 8).astype(np.uint8) * 255
         s = np.asarray(Image.fromarray(s).filter(ImageFilter.MaxFilter(9))) > 0
+        if keep is not None:
+            s = s & keep
         r["n_px_personaje"] = int(s.sum())
         for t in T:
             r[f"px_ok_personajes_T{t}"] = float((d[s] <= t).mean()) if s.any() else None
@@ -44,9 +94,9 @@ def metrica_grupo(ref_solo, mio_solo, caja=None, T=24):
     return {"caja": [int(x0), int(y0), int(x1), int(y1)], "px_ok": float(((d <= T) & (a | b)).sum() / u), "iou_alfa": float((a & b).sum() / u)}
 
 
-def main(ref, mio, sil=None, salida_json=None):
-    r = metricas(ref, mio, sil)
+def main(ref, mio, sil=None, salida_json=None, mascaras=None):
+    r = metricas(ref, mio, sil, mascaras=mascaras)
     print(json.dumps(r))
     if salida_json:
-        json.dump(r, open(salida_json, "w", encoding="utf-8"), indent=1)
+        json.dump(r, open(salida_json, "w"), indent=1)
     return r

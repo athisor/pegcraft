@@ -6,6 +6,7 @@ API:
     leer(datos: bytes) -> Paleta                 # Paleta.colores() -> [{tipo, id, nombre, rgba, extra, paradas}]
     paletas(escena) -> [{archivo, declarada, ambito, clave}]
     paleta_tvg(escena, elemento=None) -> {id_hex: {nombre, rgba, paleta}}
+    textura(archivo_plt, id_hex) -> {ancho, alto, rgba, archivo} | None      # TX04: <paleta>_textures/<id>.tga, leido con `leer_tga`
 
 El `id` es siempre el colorId en 16 hexadecimales minusculas, sin `0x` (la misma forma que usa el lector de `.tvg`).
 """
@@ -14,8 +15,9 @@ import re
 from pathlib import Path
 
 from .. import rutas as _rutas
+from .tga import TgaIlegible, leer_tga
 
-__all__ = ["leer", "paletas", "paleta_tvg", "Paleta", "PaletaIlegible"]
+__all__ = ["leer", "paletas", "paleta_tvg", "Paleta", "PaletaIlegible", "textura", "archivo_textura", "leer_tga", "TgaIlegible"]
 
 CABECERA_PLT = "ToonBoomAnimationInc PaletteFile 2"      # PLT-v0 §2
 CABECERA_LISTA = "ToonBoomAnimationInc PaletteList 1"    # PLT-v0 §5
@@ -230,3 +232,38 @@ def paleta_tvg(escena, elemento=None):
             if c["tipo"] == "Solid" and c["id"] not in out:
                 out[c["id"]] = {"nombre": c["nombre"], "rgba": c["rgba"], "paleta": p["clave"]}
     return out
+
+
+# ---------------------------------------------------------------- imagen de una textura (TX04)
+
+def archivo_textura(archivo_plt, cid):
+    """Ruta del `.tga` de la textura `cid` de la paleta `archivo_plt`: `<carpeta de la paleta>/<nombre de la paleta>_textures/<id>.tga` (TX04: es lo que Harmony
+    lee en `-batch`), o `None` si no existe. El nombre del `.tga` se compara por el VALOR del id (hexadecimal, con o sin `0x` y ceros a la izquierda, sin distinguir
+    mayusculas): la entrega no dice como lo escribe Harmony."""
+    plt = Path(os.fspath(archivo_plt))
+    carpeta = _buscar(plt.parent, plt.stem + "_textures")
+    if carpeta is None or not carpeta.is_dir():
+        return None
+    try:
+        quiero = int(str(cid), 16)
+        candidatos = sorted(f for f in carpeta.iterdir() if f.is_file() and f.suffix.lower() == ".tga")
+    except (OSError, ValueError):
+        return None
+    for f in candidatos:
+        nombre = f.stem[2:] if f.stem.lower().startswith("0x") else f.stem
+        try:
+            if int(nombre, 16) == quiero:
+                return f
+        except ValueError:
+            continue
+    return None
+
+
+def textura(archivo_plt, cid):
+    """Imagen `{ancho, alto, rgba, archivo}` (RGBA recto, fila 0 arriba) del `.tga` de la textura `cid` (ver `archivo_textura`), o `None` si no hay archivo.
+    Un archivo que existe y no se puede leer lanza `TgaIlegible` (o `OSError`): quien llama decide el aviso."""
+    f = archivo_textura(archivo_plt, cid)
+    if f is None:
+        return None
+    img = leer_tga(f.read_bytes())
+    return {**img, "archivo": f}

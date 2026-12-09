@@ -2,7 +2,7 @@
 
 modelo = decodificar(bytes) ->
     {"disp": "D1"|"D2",
-     "paleta": {id_hex16: {nombre, rgba: (r,g,b,a), paleta}},
+     "paleta": {id_hex16: {nombre, rgba: (r,g,b,a), paleta}},          # textura: rgba None y, si el TCTC es legible, "textura": {ancho, alto, rgba: bytes RGBA recto}
      "artes": {"underlay"|"colour"|"line"|"overlay": {"capas": [{"trazos": [trazo]}]}},
      "tgco": {id_hex16: [(a,b,c,d,e,f), ...]},
      "avisos": [str]}

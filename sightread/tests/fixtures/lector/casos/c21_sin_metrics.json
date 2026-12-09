@@ -1,0 +1,28 @@
+{
+ "nombre": "c21_sin_metrics",
+ "descripcion": "P02: dos PEG con READ y SIN options/metrics; Harmony y el lector usan 4:3, 24, 24, 12. Las variantes con otras metricas se arman en la prueba.",
+ "sin_metrics": true,
+ "fotogramas": 2,
+ "evaluar": [1],
+ "elementos": [
+  {"id": 2, "nombre": "Dibujo_A", "carpeta": "Dibujo_A", "dibujos": ["1"]}
+ ],
+ "columnas": [
+  {"nombre": "Col_Dibujo", "tipo": 0, "elemento": 2, "secuencias": [{"cuadros": "1-2", "dibujo": "1"}]}
+ ],
+ "nodos": [
+  {"tipo": "PEG", "nombre": "Peg_A", "attrs": {"position/x": 3, "position/y": 2}},
+  {"tipo": "READ", "nombre": "Dibujo_A", "attrs": {"drawing/element": {"col": "Col_Dibujo"}}},
+  {"tipo": "PEG", "nombre": "Peg_B", "attrs": {"position/x": -4, "position/y": -2, "position/z": 3}},
+  {"tipo": "READ", "nombre": "Dibujo_B", "attrs": {"drawing/element": {"col": "Col_Dibujo"}}},
+  {"tipo": "COMPOSITE", "nombre": "Composite"},
+  {"tipo": "DISPLAY", "nombre": "Pantalla"}
+ ],
+ "enlaces": [
+  {"origen": "Peg_A", "destino": "Dibujo_A"},
+  {"origen": "Peg_B", "destino": "Dibujo_B"},
+  {"origen": "Dibujo_A", "destino": "Composite"},
+  {"origen": "Dibujo_B", "destino": "Composite", "puerto_destino": 1},
+  {"origen": "Composite", "destino": "Pantalla"}
+ ]
+}

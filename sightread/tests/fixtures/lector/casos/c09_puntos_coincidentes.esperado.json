@@ -2,11 +2,11 @@
  "caso": "c09_puntos_coincidentes",
  "version_formato": 1,
  "descripcion": "Trayectoria 3D con tres puntos consecutivos iguales (cuerdas de longitud nula); provoca ZeroDivisionError en lectores ingenuos.",
- "origen": "paridad",
+ "origen": "convencion",
  "origen_por_bloque": {
   "grafo": "regla",
   "atributos": "regla",
-  "evaluacion": "paridad",
+  "evaluacion": "convencion",
   "medicion": "harmony"
  },
  "medicion": {
@@ -821,11 +821,11 @@
     ],
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
-     "canales": "paridad",
-     "z": "paridad",
-     "matriz": "paridad"
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "convencion",
+     "z": "convencion",
+     "matriz": "regla"
     }
    },
    "Top/Dibujo_A": {
@@ -870,12 +870,12 @@
     ],
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
      "dibujo": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "convencion",
+     "matriz": "regla"
     }
    }
   },
@@ -904,11 +904,11 @@
     "matriz": null,
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
-     "canales": "paridad",
-     "z": "paridad",
-     "matriz": "paridad"
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "convencion",
+     "z": "convencion",
+     "matriz": "regla"
     }
    },
    "Top/Dibujo_A": {
@@ -942,12 +942,12 @@
     "matriz": null,
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
      "dibujo": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "convencion",
+     "matriz": "regla"
     }
    }
   },
@@ -976,11 +976,11 @@
     "matriz": null,
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
-     "canales": "paridad",
-     "z": "paridad",
-     "matriz": "paridad"
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "convencion",
+     "z": "convencion",
+     "matriz": "regla"
     }
    },
    "Top/Dibujo_A": {
@@ -1014,12 +1014,12 @@
     "matriz": null,
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
      "dibujo": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "convencion",
+     "matriz": "regla"
     }
    }
   }

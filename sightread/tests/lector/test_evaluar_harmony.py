@@ -30,7 +30,7 @@ def cadena(*pegs, r=None, **kw):
     return xstage(nodos, cables, **kw)
 
 
-def fila(texto, modo, f=1):
+def fila(texto, modo="harmony", f=1):
     return Evaluador(ESC.abrir_xml(texto), modo=modo).nodos(f)[0]
 
 
@@ -39,8 +39,17 @@ class Modo(unittest.TestCase):
         with self.assertRaises(ValueError):
             Evaluador(ESC.abrir_xml(cadena(peg("P1"))), modo="otro")
 
-    def test_por_omision_es_paridad(self):
-        self.assertEqual(Evaluador(ESC.abrir_xml(cadena(peg("P1")))).modo, "paridad")
+    def test_por_omision_es_harmony(self):
+        self.assertEqual(Evaluador(ESC.abrir_xml(cadena(peg("P1")))).modo, "harmony")
+
+    def test_el_modo_paridad_esta_retirado(self):
+        with self.assertRaises(ValueError) as cm:
+            Evaluador(ESC.abrir_xml(cadena(peg("P1"))), modo="paridad")
+        self.assertIn("retiró", str(cm.exception))
+
+    def test_peg_apagado_ya_no_es_un_parametro(self):
+        with self.assertRaises(TypeError):
+            Evaluador(ESC.abrir_xml(cadena(peg("P1"))), peg_apagado="cuenta")
 
 
 class Q1PegApagado(unittest.TestCase):
@@ -56,18 +65,12 @@ class Q1PegApagado(unittest.TestCase):
 
     def test_harmony_equivale_a_la_cadena_sin_p2(self):
         con, sin = self.textos()
-        a, b = fila(con, "harmony"), fila(sin.replace("P3", "P3"), "paridad")
-        # la cadena de referencia (sin P2) en paridad usa la misma geometría que en harmony cuando no hay sesgo y KX=KY: se compara en harmony
-        b = fila(sin, "harmony")
+        a, b = fila(con), fila(sin)
         self.assertAlmostEqual(a["z"], 7.0, delta=1e-9)
         self.assertAlmostEqual(a["z"], b["z"], delta=1e-9)
         for i in range(2):
             for j in range(3):
                 self.assertAlmostEqual(a["matriz"][i][j], b["matriz"][i][j], delta=1e-9)
-
-    def test_paridad_cuenta_el_apagado(self):
-        con, _ = self.textos()
-        self.assertAlmostEqual(fila(con, "paridad")["z"], 10.0, delta=1e-9)       # R7 (convención de compatibilidad: el PEG apagado suma su Z)
 
     def test_los_tres_apagados_dan_identidad(self):
         t = cadena(peg("P1", pos=(1, 0.5, 2), apagado=True), peg("P2", pos=(2, 1, 3), apagado=True), peg("P3", pos=(5, 5, 5), apagado=True))
@@ -85,8 +88,7 @@ class Q1PegApagado(unittest.TestCase):
         self.assertAlmostEqual(f["z"], 5.0, delta=1e-9)                # el PEG de un grupo apagado sigue transformando
         self.assertTrue(f["dibujable"])                                # el READ está fuera del grupo
         dentro = xstage([grupo("G", [read("Hoja")], "", apagado=True), modulo("COMPOSITE", "Comp")], "")
-        for modo in ("paridad", "harmony"):
-            self.assertFalse(fila(dentro, modo)["dibujable"])
+        self.assertFalse(fila(dentro)["dibujable"])
 
 
 class Q3ReadPropio(unittest.TestCase):
@@ -111,14 +113,21 @@ class Q3ReadPropio(unittest.TestCase):
         f = fila(t, "harmony")
         self.assertAlmostEqual(f["matriz"][1][2], 4 / 3, delta=1e-9)
         self.assertAlmostEqual(f["matriz"][0][2], 0.0, delta=1e-9)
-        self.assertAlmostEqual(fila(t, "paridad")["matriz"][1][2], 1.0, delta=1e-9)
 
-    def test_metrica_isotropa_coincide_con_paridad(self):
+    def test_metrica_isotropa_es_la_composicion_directa(self):
+        """Con métrica isótropa (K = identidad) la matriz es el producto directo T·R·S de la cadena, sin compensar el aspecto."""
+        def local(pos, rot, esc):
+            c, s = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+            return [[c * esc[0], -s * esc[1], pos[0]], [s * esc[0], c * esc[1], pos[1]]]
+
+        def mul(a, b):
+            return [[a[i][0] * b[0][j] + a[i][1] * b[1][j] + (a[i][2] if j == 2 else 0.0) for j in range(3)] for i in range(2)]
         t = cadena(peg("P1", pos=(1, 2, 0), rot=33, esc=(2, 1.5)), peg("P2", pos=(0.5, -1, 0), rot=-12), metricas=(1, 1, 24, 24, 12))
-        a, b = fila(t, "harmony"), fila(t, "paridad")
+        e = mul(local((1, 2), 33, (2, 1.5)), local((0.5, -1), -12, (1, 1)))
+        a = fila(t)
         for i in range(2):
             for j in range(3):
-                self.assertAlmostEqual(a["matriz"][i][j], b["matriz"][i][j], delta=1e-9)
+                self.assertAlmostEqual(a["matriz"][i][j], e[i][j], delta=1e-9)
 
 
 class Q5aSesgo(unittest.TestCase):
@@ -152,24 +161,14 @@ class Q5aSesgo(unittest.TestCase):
             for j in range(2):
                 self.assertAlmostEqual(f["matriz"][i][j], e[i][j], delta=1e-9)
 
-    def test_paridad_ignora_el_sesgo(self):
-        t = cadena(peg("P1", rot=20, sesgo=15, esc=(2, 1.5)), metricas=(1, 1, 24, 24, 12))
-        f = fila(t, "paridad")
-        e = self.esperado(20, 0, (2, 1.5))
-        for i in range(2):
-            for j in range(2):
-                self.assertAlmostEqual(f["matriz"][i][j], e[i][j], delta=1e-9)
-        self.assertTrue(any("sesgo" in a for a in f["avisos"]))
-
 
 class Dibujable(unittest.TestCase):
-    def test_campo_en_ambos_modos(self):
+    def test_campo(self):
         t = xstage([read("A"), read("B", apagado=True), modulo("COMPOSITE", "Comp")], "")
-        for modo in ("paridad", "harmony"):
-            filas = {n["ruta"]: n for n in Evaluador(ESC.abrir_xml(t), modo=modo).nodos(1)}
-            self.assertTrue(filas["Top/A"]["dibujable"])
-            self.assertFalse(filas["Top/B"]["dibujable"])
-            self.assertTrue(filas["Top/B"]["apagado"])
+        filas = {n["ruta"]: n for n in Evaluador(ESC.abrir_xml(t)).nodos(1)}
+        self.assertTrue(filas["Top/A"]["dibujable"])
+        self.assertFalse(filas["Top/B"]["dibujable"])
+        self.assertTrue(filas["Top/B"]["apagado"])
 
 
 if __name__ == "__main__":

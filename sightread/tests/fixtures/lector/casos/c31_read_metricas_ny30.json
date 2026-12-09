@@ -1,0 +1,156 @@
+{
+ "nombre": "c31_read_metricas_ny30",
+ "descripcion": "C02: READ y PEG con escala, giro, pivote y offset en metricas no estandar; solo matrices. Control: el PEG no lleva el pivote implicito.",
+ "metrics": {
+  "numberOfUnitsY": 30
+ },
+ "fotogramas": 2,
+ "evaluar": [
+  1
+ ],
+ "elementos": [
+  {
+   "id": 2,
+   "nombre": "Dibujo_A",
+   "carpeta": "Dibujo_A",
+   "dibujos": [
+    "1"
+   ]
+  }
+ ],
+ "columnas": [
+  {
+   "nombre": "Col_Dibujo",
+   "tipo": 0,
+   "elemento": 2,
+   "secuencias": [
+    {
+     "cuadros": "1-999",
+     "dibujo": "1"
+    }
+   ]
+  }
+ ],
+ "nodos": [
+  {
+   "tipo": "READ",
+   "nombre": "R_esc",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col_Dibujo"
+    },
+    "scale/x": 0.5,
+    "scale/y": 0.5
+   }
+  },
+  {
+   "tipo": "READ",
+   "nombre": "R_rot",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col_Dibujo"
+    },
+    "rotation/anglez": 30
+   }
+  },
+  {
+   "tipo": "READ",
+   "nombre": "R_esc_piv",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col_Dibujo"
+    },
+    "scale/x": 0.5,
+    "scale/y": 0.5,
+    "pivot/x": 1,
+    "pivot/y": 1
+   }
+  },
+  {
+   "tipo": "READ",
+   "nombre": "R_esc_off",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col_Dibujo"
+    },
+    "scale/x": 0.5,
+    "scale/y": 0.5,
+    "offset/x": 2,
+    "offset/y": 1
+   }
+  },
+  {
+   "tipo": "READ",
+   "nombre": "R_sin",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col_Dibujo"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "P_esc",
+   "attrs": {
+    "scale/x": 0.5,
+    "scale/y": 0.5
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "P_rot",
+   "attrs": {
+    "rotation/anglez": 30
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "P_esc_piv",
+   "attrs": {
+    "scale/x": 0.5,
+    "scale/y": 0.5,
+    "pivot/x": 1,
+    "pivot/y": 1
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "Composite"
+  },
+  {
+   "tipo": "DISPLAY",
+   "nombre": "Pantalla"
+  }
+ ],
+ "enlaces": [
+  {
+   "origen": "Composite",
+   "destino": "Pantalla"
+  },
+  {
+   "origen": "R_esc",
+   "destino": "Composite",
+   "puerto_destino": 0
+  },
+  {
+   "origen": "R_rot",
+   "destino": "Composite",
+   "puerto_destino": 1
+  },
+  {
+   "origen": "R_esc_piv",
+   "destino": "Composite",
+   "puerto_destino": 2
+  },
+  {
+   "origen": "R_esc_off",
+   "destino": "Composite",
+   "puerto_destino": 3
+  },
+  {
+   "origen": "R_sin",
+   "destino": "Composite",
+   "puerto_destino": 4
+  }
+ ]
+}

@@ -1,0 +1,228 @@
+{
+ "nombre": "bmpz_cam",
+ "descripcion": "bitmap/vector bajo cadena de PEG y Apply-Peg",
+ "fotogramas": 1,
+ "evaluar": [
+  1
+ ],
+ "elementos": [
+  {
+   "id": 2,
+   "nombre": "Dibujo_A",
+   "carpeta": "Dibujo_A",
+   "dibujos": [
+    "1"
+   ]
+  },
+  {
+   "id": 3,
+   "nombre": "Img0",
+   "carpeta": "Img0",
+   "dibujos": [
+    "1"
+   ]
+  },
+  {
+   "id": 4,
+   "nombre": "Img1",
+   "carpeta": "Img1",
+   "dibujos": [
+    "1"
+   ]
+  }
+ ],
+ "columnas": [
+  {
+   "nombre": "Col_Dibujo",
+   "tipo": 0,
+   "elemento": 2,
+   "secuencias": [
+    {
+     "cuadros": "1-999",
+     "dibujo": "1"
+    }
+   ]
+  },
+  {
+   "nombre": "Col0",
+   "tipo": 0,
+   "elemento": 3,
+   "secuencias": [
+    {
+     "cuadros": "1-1",
+     "dibujo": "1"
+    }
+   ]
+  },
+  {
+   "nombre": "Col1",
+   "tipo": 0,
+   "elemento": 4,
+   "secuencias": [
+    {
+     "cuadros": "1-1",
+     "dibujo": "1"
+    }
+   ]
+  }
+ ],
+ "nodos": [
+  {
+   "tipo": "READ",
+   "nombre": "k01_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col0"
+    },
+    "scale/x": 0.5,
+    "scale/y": 0.5,
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "k01_P0",
+   "attrs": {
+    "position/x": 0.0,
+    "position/y": 0.0,
+    "position/z": 3.0,
+    "position/separate": true,
+    "scale/x": 0.8,
+    "scale/y": 0.8
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "k01_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "k01"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "k02_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col1"
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "k02_P0",
+   "attrs": {
+    "position/x": 1.0,
+    "position/y": 0.0,
+    "position/z": 5.696,
+    "position/separate": true,
+    "scale/x": 0.525,
+    "scale/y": 0.525,
+    "rotation/anglez": 15.0
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "k02_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "k02"
+  },
+  {
+   "tipo": "CAMERA",
+   "nombre": "Camara_A",
+   "attrs": {
+    "offset/x": {
+     "val": 2,
+     "defaultValue": 2
+    },
+    "offset/y": {
+     "val": 1,
+     "defaultValue": 1
+    },
+    "offset/z": {
+     "val": 9,
+     "defaultValue": 9
+    },
+    "pivot/x": {
+     "val": 0,
+     "defaultValue": 0
+    },
+    "pivot/y": {
+     "val": 0,
+     "defaultValue": 0
+    },
+    "angle": {
+     "val": 10,
+     "defaultValue": 10
+    },
+    "overrideSceneFov": false,
+    "fov": {
+     "val": 41.112,
+     "defaultValue": 41.112
+    },
+    "nearPlane": {
+     "val": 1,
+     "defaultValue": 1
+    },
+    "farPlane": {
+     "val": 1000,
+     "defaultValue": 1000
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "Camara_Peg",
+   "attrs": {
+    "position/x": 1.0,
+    "position/y": -1.0,
+    "position/z": 0.0,
+    "position/separate": true,
+    "scale/x": 1.2,
+    "scale/y": 1.2,
+    "rotation/anglez": 8.0
+   }
+  },
+  {
+   "tipo": "DISPLAY",
+   "nombre": "Pantalla"
+  }
+ ],
+ "enlaces": [
+  {
+   "origen": "k01_P0",
+   "destino": "k01_R"
+  },
+  {
+   "origen": "k01_R",
+   "destino": "k01_K"
+  },
+  {
+   "origen": "k01_K",
+   "destino": "k01"
+  },
+  {
+   "origen": "k02_P0",
+   "destino": "k02_R"
+  },
+  {
+   "origen": "k02_R",
+   "destino": "k02_K"
+  },
+  {
+   "origen": "k02_K",
+   "destino": "k02"
+  },
+  {
+   "origen": "Camara_Peg",
+   "destino": "Camara_A"
+  }
+ ]
+}

@@ -25,8 +25,10 @@ __all__ = ["leer_xml", "parsear_bytes", "proteger_saltos"]
 # Valor de atributo entre comillas que contiene \n o \r. Sin "<" dentro (no es
 # legal en un valor de atributo), de modo que un `="` suelto en texto no puede
 # tragarse etiquetas vecinas.
-_RE_DOBLE = re.compile(rb'="([^"<]*[\r\n][^"<]*)"')
-_RE_SIMPLE = re.compile(rb"='([^'<]*[\r\n][^'<]*)'")
+# El primer tramo excluye el salto de línea y es posesivo (Python 3.11+): encuentra las mismas coincidencias, con el mismo grupo, que
+# `[^"<]*[\r\n][^"<]*`, pero un valor sin saltos (el caso de casi todos) no se recorre dos veces por retroceso.
+_RE_DOBLE = re.compile(rb'="([^"<\r\n]*+[\r\n][^"<]*)"')
+_RE_SIMPLE = re.compile(rb"='([^'<\r\n]*+[\r\n][^'<]*)'")
 _RE_DOCTYPE = re.compile(rb"<!DOCTYPE", re.IGNORECASE)
 
 

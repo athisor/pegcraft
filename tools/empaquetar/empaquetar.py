@@ -1,18 +1,18 @@
 #!/usr/bin/env python
-"""Paquete portable de Windows del visor pegcraft: `dist/pegcraft-visor-<version>-win64.zip`.
+"""Paquete portable de Windows del estudio pegcraft: `dist/pegcraft-estudio-<version>-win64.zip`.
 
-El zip se descomprime en cualquier carpeta y el visor abre con doble clic, sin Python ni Rust instalados.
-Contenido (carpeta raiz `pegcraft-visor-<version>-win64/`):
+El zip se descomprime en cualquier carpeta y el estudio abre con doble clic, sin Python ni Rust instalados.
+Contenido (carpeta raiz `pegcraft-estudio-<version>-win64/`):
 
-    pegcraft-visor.exe        el visor (egui + vello; GPU opcional, cae a CPU)
+    pegcraft-estudio.exe      el estudio (crate `pegcraft-ui-app`: egui + egui_dock; abre un documento `scene_ir`)
     pegcraft.cmd              CLI (`pegcraft ver|hornear-rango|analizar ...`) con el Python embebido
     python/                   Python embebible oficial (python.org) + numpy y Pillow
-    app/                      pegcraft/, sightread/, scripts/grafo_visor.py y bin/pegcraft-render.exe
+    app/                      pegcraft/, sightread/ y bin/pegcraft-render.exe
     ejemplos/                 la escena minima de ejemplo
     LICENCIAS/                licencias de pegcraft, Python, numpy, Pillow y de los crates de Rust
     LEEME.txt
 
-Pasos: compila el visor y `pegcraft-render` (cargo, release), descarga el Python embebible (SHA-256 fijo en este
+Pasos: compila el estudio y `pegcraft-render` (cargo, release), descarga el Python embebible (SHA-256 fijo en este
 script) y las wheels de numpy/Pillow (SHA-256 que publica PyPI), arma la carpeta, precompila los .pyc, reune
 licencias, crea el zip y escribe su SHA-256 al lado. Las descargas se guardan en una cache y se verifican siempre.
 
@@ -51,6 +51,10 @@ PY_TAG = "312"  # python312.zip / python312._pth
 # --- Wheels binarias (cp312 / win_amd64). El SHA-256 lo da el JSON de PyPI y se comprueba al bajarlas. ---
 WHEELS = {"numpy": "2.2.6", "pillow": "12.3.0"}
 HOSTS_PERMITIDOS = ("www.python.org", "pypi.org", "files.pythonhosted.org")
+
+# Crates que se compilan y se empaquetan: (carpeta del crate, nombre del ejecutable). El visor heredado se retiro (decision D10, 30-11-2026).
+CRATES = (("pegcraft-ui-app", "pegcraft-estudio.exe"), ("pegcraft-render", "pegcraft-render.exe"))
+NOMBRE_PAQUETE = "pegcraft-estudio"
 
 DIR = Path(__file__).resolve().parent
 REPO = DIR.parent.parent
@@ -129,10 +133,10 @@ def entorno_rust(repo):
 
 
 def compilar(repo, target_dir):
-    """Devuelve (exe_visor, exe_render)."""
+    """Devuelve (exe_estudio, exe_render), en el orden de `CRATES`."""
     env = entorno_rust(repo)
     exes = []
-    for crate, nombre in (("pegcraft-viewer-craft", "pegcraft-viewer-craft.exe"), ("pegcraft-render", "pegcraft-render.exe")):
+    for crate, nombre in CRATES:
         td = target_dir / crate
         correr(["cargo", "build", "--release", "--manifest-path", repo / "crates" / crate / "Cargo.toml", "--target-dir", td], env=env)
         exes.append(td / "release" / nombre)
@@ -140,7 +144,7 @@ def compilar(repo, target_dir):
 
 
 def exes_existentes(target_dir):
-    exes = [target_dir / c / "release" / n for c, n in (("pegcraft-viewer-craft", "pegcraft-viewer-craft.exe"), ("pegcraft-render", "pegcraft-render.exe"))]
+    exes = [target_dir / c / "release" / n for c, n in CRATES]
     faltan = [e for e in exes if not e.is_file()]
     if faltan:
         raise SystemExit("con --sin-compilar faltan: " + ", ".join(str(e) for e in faltan))
@@ -148,9 +152,9 @@ def exes_existentes(target_dir):
 
 
 def licencias_crates(repo, destino):
-    """Lista nombre/version/licencia/repositorio de los crates de Rust (visor + render, para Windows x64) y copia el texto de licencia de cada uno."""
+    """Lista nombre/version/licencia/repositorio de los crates de Rust (estudio + render, para Windows x64) y copia el texto de licencia de cada uno."""
     filas = {}
-    for crate in ("pegcraft-viewer-craft", "pegcraft-render"):
+    for crate, _ in CRATES:
         r = subprocess.run(["cargo", "metadata", "--format-version", "1", "--locked", "--filter-platform", "x86_64-pc-windows-msvc",
                             "--manifest-path", str(repo / "crates" / crate / "Cargo.toml")], capture_output=True, text=True)
         if r.returncode != 0:
@@ -162,7 +166,7 @@ def licencias_crates(repo, destino):
                 continue
             filas[(p["name"], p["version"])] = p
     destino.mkdir(parents=True, exist_ok=True)
-    lineas = ["Crates de Rust enlazados en pegcraft-visor.exe y pegcraft-render.exe (nombre version | licencia | repositorio).",
+    lineas = ["Crates de Rust enlazados en pegcraft-estudio.exe y pegcraft-render.exe (nombre version | licencia | repositorio).",
               "El texto de licencia de cada crate esta en crates/<nombre>-<version>/ cuando el crate lo incluye.", ""]
     n_textos = 0
     for (nombre, ver), p in sorted(filas.items()):
@@ -228,15 +232,13 @@ def preparar_app(repo, stage, exe_render):
     app.mkdir()
     copiar_arbol(repo / "pegcraft", app / "pegcraft")
     copiar_arbol(repo / "sightread", app / "sightread", excluir_dirs=("tests",))
-    (app / "scripts").mkdir()
-    shutil.copyfile(repo / "scripts" / "grafo_visor.py", app / "scripts" / "grafo_visor.py")
     (app / "bin").mkdir()
     shutil.copyfile(exe_render, app / "bin" / "pegcraft-render.exe")
     return app
 
 
 def precompilar(stage):
-    """.pyc con hash 'unchecked' (no dependen de la fecha de los archivos) y rutas relativas, para que el visor no escriba nada en la carpeta del paquete."""
+    """.pyc con hash 'unchecked' (no dependen de la fecha de los archivos) y rutas relativas, para que el estudio no escriba nada en la carpeta del paquete."""
     py = stage / "python" / "python.exe"
     app = stage / "app"
     correr([py, "-X", "utf8", "-B", "-m", "compileall", "-q", "-j", "0", "--invalidation-mode", "unchecked-hash",
@@ -246,19 +248,20 @@ def precompilar(stage):
 # --------------------------------------------------------------------------------------------- textos
 CMD = '@echo off\r\n"%~dp0python\\python.exe" -X utf8 -B -m pegcraft %*\r\n'
 
-LEEME = """pegcraft - visor de escenas de Toon Boom Harmony (version {version})
+LEEME = """pegcraft - estudio de escenas de Toon Boom Harmony (version {version})
 =====================================================================
 
 Que es
-  Un lector y renderer abierto de escenas .xstage (subconjunto cutout). Este paquete trae el visor y todo lo que
-  necesita (Python incluido): no hay que instalar nada.
+  Un lector y renderer abierto de escenas .xstage (subconjunto cutout). Este paquete trae el estudio (la interfaz),
+  la linea de comandos y todo lo que necesitan (Python incluido): no hay que instalar nada.
 
-Como abrirlo
+Como usarlo
   1. Descomprime el zip en cualquier carpeta.
-  2. Doble clic en pegcraft-visor.exe. En el primer arranque aparece el dialogo "Abrir escena": elige un .xstage
-     (para probar: ejemplos\\escena_minima\\escena.xstage). El visor lo hornea y lo muestra.
-  3. Menu Archivo > Analizar carpeta de planos: revisa carpetas de escenas y escribe un log de lo que pegcraft no conoce.
-  4. Casilla "Acelerar por GPU": usa la GPU; si no hay una compatible, el visor sigue en CPU.
+  2. Hornea una escena a un documento scene_ir (para probar: ejemplos\\escena_minima\\escena.xstage):
+       pegcraft.cmd hornear ejemplos\\escena_minima\\escena.xstage 1 salida
+  3. Abre el documento en el estudio:
+       pegcraft-estudio.exe --abrir salida\\scene_ir.json
+     Sin --abrir el estudio abre una escena sintetica. Doble clic en pegcraft-estudio.exe tambien la abre.
 
 Linea de comandos (sin instalar nada)
   pegcraft.cmd ver ejemplos\\escena_minima\\escena.xstage 1 -o salida.png
@@ -267,7 +270,6 @@ Linea de comandos (sin instalar nada)
   pegcraft.cmd --help
 
 Donde escribe
-  Los resultados que el visor genera por omision (horneados, logs) van a %LOCALAPPDATA%\\pegcraft\\trabajo.
   La carpeta del paquete no se modifica (puede ser de solo lectura). Las escenas que abres solo se leen.
 
 Requisitos
@@ -275,7 +277,7 @@ Requisitos
 
 Licencias
   pegcraft se distribuye bajo MIT o Apache-2.0, a tu eleccion. Las licencias de pegcraft, de Python (PSF), numpy,
-  Pillow y de las bibliotecas de Rust del visor estan en la carpeta LICENCIAS.
+  Pillow y de las bibliotecas de Rust del estudio estan en la carpeta LICENCIAS.
   pegcraft es un proyecto independiente: no esta afiliado a Toon Boom Animation Inc.; Harmony es marca de su titular.
 """
 
@@ -326,7 +328,7 @@ def zip_determinista(carpeta, destino):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Arma dist/pegcraft-visor-<version>-win64.zip (visor + Python embebido + CLI + licencias).",
+    ap = argparse.ArgumentParser(description="Arma dist/pegcraft-estudio-<version>-win64.zip (estudio + Python embebido + CLI + licencias).",
                                  epilog="La cabecera del script describe el contenido del paquete.")
     ap.add_argument("--repo", type=Path, default=REPO, help="raiz del repo (por omision, la de este script)")
     ap.add_argument("--dist", type=Path, default=None, help="carpeta de salida (por omision <repo>/dist)")
@@ -343,10 +345,10 @@ def main():
     base = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local")
     cache = (a.cache or base / "pegcraft" / "cache_empaquetar").resolve()
     version = version_del_repo(repo)
-    nombre = f"pegcraft-visor-{version}-win64"
+    nombre = f"{NOMBRE_PAQUETE}-{version}-win64"
     info(f"version {version}; salida {dist / (nombre + '.zip')}")
 
-    exe_visor, exe_render = exes_existentes(target) if a.sin_compilar else compilar(repo, target)
+    exe_estudio, exe_render = exes_existentes(target) if a.sin_compilar else compilar(repo, target)
 
     dist.mkdir(parents=True, exist_ok=True)
     stage = dist / nombre
@@ -354,7 +356,7 @@ def main():
         shutil.rmtree(stage)
     stage.mkdir()
 
-    shutil.copyfile(exe_visor, stage / "pegcraft-visor.exe")
+    shutil.copyfile(exe_estudio, stage / "pegcraft-estudio.exe")
     py, licencia_py = preparar_python(cache, stage)
     lic = stage / "LICENCIAS"
     lic.mkdir()

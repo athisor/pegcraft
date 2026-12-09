@@ -41,7 +41,7 @@ python -m pegcraft analizar <carpeta_de_escenas> --log <carpeta_tuya>/analisis -
   - `<base>.jsonl`, `<base>.md` y `<base>.resumen.json`: el detalle. **Son privados, no los mandes.**
   - `<base>_compartible.json`: lo único que se manda.
 
-Con el visor de Windows se hace lo mismo desde Archivo > «Analizar carpeta de planos…», marcando «Log para compartir».
+El visor heredado de Windows, que hacía esto desde Archivo > «Analizar carpeta de planos…», se retiró el 30-11-2026; la interfaz de estudio todavía no tiene ese comando: usa la línea de comandos.
 
 ### 3. Auditar la privacidad (obligatorio)
 
