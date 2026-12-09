@@ -1,0 +1,11 @@
+{
+  "scene_ir": 1,
+  "canvas": { "width": 64, "height": 64, "background": "#808080" },
+  "layers": [
+    {
+      "type": "shape",
+      "geometry": { "rect": { "x": 16, "y": 16, "width": 32, "height": 32 } },
+      "fill": { "paint": { "type": "solid", "color": "#ff0000" } }
+    }
+  ]
+}

@@ -6,6 +6,11 @@ tests/
 docs/
 tools/publicar/
 tools/empaquetar/
+tools/README.md
+tools/mutar.py
+tools/test_mutar.py
+tools/sincronizar_sightread.py
+tools/test_sincronizar_sightread.py
 sightread/
 README.md
 CONTRIBUTING.md

@@ -41,9 +41,9 @@ class TestLeer(unittest.TestCase):
         filas = [solid("", "0d00000000000002", (1, 2, 3, 4), ficha='"Piel clara"'),
                  solid("", "0d00000000000003", (0, 0, 0, 0), ficha='""'),
                  solid("", "0d00000000000004", (9, 9, 9, 9), ficha='"Pañuelo"'),
-                 solid("", "0d00000000000005", (9, 9, 9, 9), ficha="Figura_Pañuelo")]
+                 solid("", "0d00000000000005", (9, 9, 9, 9), ficha="Traje_Pañuelo")]
         c = P.leer(plt(*filas)).colores()
-        self.assertEqual([x["nombre"] for x in c], ["Piel clara", "", "Pañuelo", "Figura_Pañuelo"])
+        self.assertEqual([x["nombre"] for x in c], ["Piel clara", "", "Pañuelo", "Traje_Pañuelo"])
         self.assertEqual(c[1]["rgba"], (0, 0, 0, 0))
 
     def test_variante_otra_maquetacion(self):

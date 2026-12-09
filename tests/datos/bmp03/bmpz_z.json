@@ -1,0 +1,1116 @@
+{
+ "nombre": "bmpz_z",
+ "descripcion": "bitmap/vector bajo cadena de PEG y Apply-Peg",
+ "fotogramas": 1,
+ "evaluar": [
+  1
+ ],
+ "elementos": [
+  {
+   "id": 2,
+   "nombre": "Dibujo_A",
+   "carpeta": "Dibujo_A",
+   "dibujos": [
+    "1"
+   ]
+  },
+  {
+   "id": 3,
+   "nombre": "Img0",
+   "carpeta": "Img0",
+   "dibujos": [
+    "1"
+   ]
+  },
+  {
+   "id": 4,
+   "nombre": "Img1",
+   "carpeta": "Img1",
+   "dibujos": [
+    "1"
+   ]
+  },
+  {
+   "id": 5,
+   "nombre": "Img2",
+   "carpeta": "Img2",
+   "dibujos": [
+    "1"
+   ]
+  },
+  {
+   "id": 6,
+   "nombre": "Img3",
+   "carpeta": "Img3",
+   "dibujos": [
+    "1"
+   ]
+  },
+  {
+   "id": 7,
+   "nombre": "Img4",
+   "carpeta": "Img4",
+   "dibujos": [
+    "1"
+   ]
+  },
+  {
+   "id": 8,
+   "nombre": "Img5",
+   "carpeta": "Img5",
+   "dibujos": [
+    "1"
+   ]
+  },
+  {
+   "id": 9,
+   "nombre": "Img6",
+   "carpeta": "Img6",
+   "dibujos": [
+    "1"
+   ]
+  },
+  {
+   "id": 10,
+   "nombre": "Img7",
+   "carpeta": "Img7",
+   "dibujos": [
+    "1"
+   ]
+  },
+  {
+   "id": 11,
+   "nombre": "Img8",
+   "carpeta": "Img8",
+   "dibujos": [
+    "1"
+   ]
+  },
+  {
+   "id": 12,
+   "nombre": "Img9",
+   "carpeta": "Img9",
+   "dibujos": [
+    "1"
+   ]
+  },
+  {
+   "id": 13,
+   "nombre": "Img10",
+   "carpeta": "Img10",
+   "dibujos": [
+    "1"
+   ]
+  },
+  {
+   "id": 14,
+   "nombre": "Img11",
+   "carpeta": "Img11",
+   "dibujos": [
+    "1"
+   ]
+  },
+  {
+   "id": 15,
+   "nombre": "Img12",
+   "carpeta": "Img12",
+   "dibujos": [
+    "1"
+   ]
+  },
+  {
+   "id": 16,
+   "nombre": "Img13",
+   "carpeta": "Img13",
+   "dibujos": [
+    "1"
+   ]
+  },
+  {
+   "id": 17,
+   "nombre": "Img14",
+   "carpeta": "Img14",
+   "dibujos": [
+    "1"
+   ]
+  },
+  {
+   "id": 18,
+   "nombre": "Img15",
+   "carpeta": "Img15",
+   "dibujos": [
+    "1"
+   ]
+  }
+ ],
+ "columnas": [
+  {
+   "nombre": "Col_Dibujo",
+   "tipo": 0,
+   "elemento": 2,
+   "secuencias": [
+    {
+     "cuadros": "1-999",
+     "dibujo": "1"
+    }
+   ]
+  },
+  {
+   "nombre": "Col0",
+   "tipo": 0,
+   "elemento": 3,
+   "secuencias": [
+    {
+     "cuadros": "1-1",
+     "dibujo": "1"
+    }
+   ]
+  },
+  {
+   "nombre": "Col1",
+   "tipo": 0,
+   "elemento": 4,
+   "secuencias": [
+    {
+     "cuadros": "1-1",
+     "dibujo": "1"
+    }
+   ]
+  },
+  {
+   "nombre": "Col2",
+   "tipo": 0,
+   "elemento": 5,
+   "secuencias": [
+    {
+     "cuadros": "1-1",
+     "dibujo": "1"
+    }
+   ]
+  },
+  {
+   "nombre": "Col3",
+   "tipo": 0,
+   "elemento": 6,
+   "secuencias": [
+    {
+     "cuadros": "1-1",
+     "dibujo": "1"
+    }
+   ]
+  },
+  {
+   "nombre": "Col4",
+   "tipo": 0,
+   "elemento": 7,
+   "secuencias": [
+    {
+     "cuadros": "1-1",
+     "dibujo": "1"
+    }
+   ]
+  },
+  {
+   "nombre": "Col5",
+   "tipo": 0,
+   "elemento": 8,
+   "secuencias": [
+    {
+     "cuadros": "1-1",
+     "dibujo": "1"
+    }
+   ]
+  },
+  {
+   "nombre": "Col6",
+   "tipo": 0,
+   "elemento": 9,
+   "secuencias": [
+    {
+     "cuadros": "1-1",
+     "dibujo": "1"
+    }
+   ]
+  },
+  {
+   "nombre": "Col7",
+   "tipo": 0,
+   "elemento": 10,
+   "secuencias": [
+    {
+     "cuadros": "1-1",
+     "dibujo": "1"
+    }
+   ]
+  },
+  {
+   "nombre": "Col8",
+   "tipo": 0,
+   "elemento": 11,
+   "secuencias": [
+    {
+     "cuadros": "1-1",
+     "dibujo": "1"
+    }
+   ]
+  },
+  {
+   "nombre": "Col9",
+   "tipo": 0,
+   "elemento": 12,
+   "secuencias": [
+    {
+     "cuadros": "1-1",
+     "dibujo": "1"
+    }
+   ]
+  },
+  {
+   "nombre": "Col10",
+   "tipo": 0,
+   "elemento": 13,
+   "secuencias": [
+    {
+     "cuadros": "1-1",
+     "dibujo": "1"
+    }
+   ]
+  },
+  {
+   "nombre": "Col11",
+   "tipo": 0,
+   "elemento": 14,
+   "secuencias": [
+    {
+     "cuadros": "1-1",
+     "dibujo": "1"
+    }
+   ]
+  },
+  {
+   "nombre": "Col12",
+   "tipo": 0,
+   "elemento": 15,
+   "secuencias": [
+    {
+     "cuadros": "1-1",
+     "dibujo": "1"
+    }
+   ]
+  },
+  {
+   "nombre": "Col13",
+   "tipo": 0,
+   "elemento": 16,
+   "secuencias": [
+    {
+     "cuadros": "1-1",
+     "dibujo": "1"
+    }
+   ]
+  },
+  {
+   "nombre": "Col14",
+   "tipo": 0,
+   "elemento": 17,
+   "secuencias": [
+    {
+     "cuadros": "1-1",
+     "dibujo": "1"
+    }
+   ]
+  },
+  {
+   "nombre": "Col15",
+   "tipo": 0,
+   "elemento": 18,
+   "secuencias": [
+    {
+     "cuadros": "1-1",
+     "dibujo": "1"
+    }
+   ]
+  }
+ ],
+ "nodos": [
+  {
+   "tipo": "READ",
+   "nombre": "z00_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col0"
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "z00_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "z00"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "z01_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col1"
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "z01_P0",
+   "attrs": {
+    "scale/x": 0.5,
+    "scale/y": 0.5
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "z01_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "z01"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "z02_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col2"
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "z02_P0",
+   "attrs": {
+    "position/x": 0.0,
+    "position/y": 0.0,
+    "position/z": 5.696,
+    "position/separate": true
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "z02_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "z02"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "z03_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col3"
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "z03_P0",
+   "attrs": {
+    "position/x": 0.0,
+    "position/y": 0.0,
+    "position/z": 5.696,
+    "position/separate": true,
+    "scale/x": 0.525,
+    "scale/y": 0.525
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "z03_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "z03"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "z04_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col4"
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "z04_P0",
+   "attrs": {
+    "position/x": 0.0,
+    "position/y": 0.0,
+    "position/z": -6.0,
+    "position/separate": true
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "z04_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "z04"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "z05_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col5"
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "z05_P0",
+   "attrs": {
+    "position/x": 3.0,
+    "position/y": 2.0,
+    "position/z": 3.0,
+    "position/separate": true,
+    "scale/x": 0.5,
+    "scale/y": 0.8,
+    "rotation/anglez": 30.0
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "z05_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "z05"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "z06_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col6"
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "z06_P0",
+   "attrs": {
+    "rotation/anglez": 30.0,
+    "pivot/x": 2.0,
+    "pivot/y": 1.0
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "z06_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "z06"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "z07_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col7"
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "z07_P0",
+   "attrs": {
+    "position/x": 0.0,
+    "position/y": 0.0,
+    "position/z": 2.0,
+    "position/separate": true,
+    "scale/x": 0.8,
+    "scale/y": 1.2,
+    "skew": 20.0
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "z07_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "z07"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "z08_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col8"
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "z08_P0",
+   "attrs": {
+    "position/x": 1.0,
+    "position/y": 1.0,
+    "position/z": 2.0,
+    "position/separate": true,
+    "scale/x": 0.7,
+    "scale/y": 0.7,
+    "rotation/anglez": 15.0
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "z08_P1",
+   "attrs": {
+    "position/x": -2.0,
+    "position/y": 0.0,
+    "position/z": 1.0,
+    "position/separate": true,
+    "scale/x": 0.6,
+    "scale/y": 0.9,
+    "rotation/anglez": -20.0,
+    "pivot/x": 1.0,
+    "pivot/y": 0.5
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "z08_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "z08"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "z09_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col9"
+    },
+    "offset/x": 2.0,
+    "offset/y": 1.0,
+    "scale/x": 0.5,
+    "scale/y": 0.5,
+    "rotation/anglez": 25.0,
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "z09_P0",
+   "attrs": {
+    "position/x": 0.0,
+    "position/y": 0.0,
+    "position/z": 3.0,
+    "position/separate": true,
+    "scale/x": 0.8,
+    "scale/y": 0.8
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "z09_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "z09"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "z10_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col10"
+    },
+    "opacity": {
+     "val": 40,
+     "defaultValue": 100
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "z10_P0",
+   "attrs": {
+    "position/x": 0.0,
+    "position/y": 0.0,
+    "position/z": 5.696,
+    "position/separate": true,
+    "scale/x": 0.525,
+    "scale/y": 0.525
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "z10_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "z10"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "z11_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col11"
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "z11_P0",
+   "attrs": {
+    "position/x": 1.0,
+    "position/y": -1.0,
+    "position/z": 1.0,
+    "position/separate": true,
+    "scale/x": 0.9,
+    "scale/y": 0.9
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "z11_P1",
+   "attrs": {
+    "position/x": 0.0,
+    "position/y": 0.0,
+    "position/z": 1.5,
+    "position/separate": true,
+    "scale/x": 0.8,
+    "scale/y": 0.8
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "z11_P2",
+   "attrs": {
+    "position/x": 2.0,
+    "position/y": 1.0,
+    "position/z": 1.0,
+    "position/separate": true,
+    "scale/x": 0.7,
+    "scale/y": 0.7,
+    "rotation/anglez": 10.0
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "z11_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "z11"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "z12_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col12"
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "z12_P0",
+   "attrs": {
+    "position/x": 5.42,
+    "position/y": 4.03,
+    "position/z": 0.0,
+    "position/separate": true,
+    "scale/x": 0.346,
+    "scale/y": 0.346
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "z12_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "z12"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "z13_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col13"
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "z13_P0",
+   "attrs": {
+    "position/x": 0.0,
+    "position/y": 0.0,
+    "position/z": 5.696,
+    "position/separate": true,
+    "scale/x": 0.525,
+    "scale/y": 0.525
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "z13_P1",
+   "attrs": {
+    "position/x": 5.42,
+    "position/y": 4.03,
+    "position/z": 0.0,
+    "position/separate": true,
+    "scale/x": 0.346,
+    "scale/y": 0.346
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "z13_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "z13"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "z14_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col14"
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "z14_P0",
+   "attrs": {
+    "position/x": 5.42,
+    "position/y": 4.03,
+    "position/z": 0.0,
+    "position/separate": true,
+    "scale/x": 0.346,
+    "scale/y": 0.346
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "z14_P1",
+   "attrs": {
+    "position/x": 0.0,
+    "position/y": 0.0,
+    "position/z": 5.696,
+    "position/separate": true,
+    "scale/x": 0.525,
+    "scale/y": 0.525
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "z14_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "z14"
+  },
+  {
+   "tipo": "READ",
+   "nombre": "z15_R",
+   "attrs": {
+    "drawing/element": {
+     "col": "Col15"
+    },
+    "alignmentRule": {
+     "val": "CENTER_FILL"
+    }
+   }
+  },
+  {
+   "tipo": "PEG",
+   "nombre": "z15_P0",
+   "attrs": {
+    "position/x": 0.0,
+    "position/y": 0.0,
+    "position/z": 8.0,
+    "position/separate": true,
+    "scale/x": 0.2,
+    "scale/y": 0.2
+   }
+  },
+  {
+   "tipo": "COMPOSITE",
+   "nombre": "z15_K"
+  },
+  {
+   "tipo": "WRITE",
+   "nombre": "z15"
+  },
+  {
+   "tipo": "DISPLAY",
+   "nombre": "Pantalla"
+  }
+ ],
+ "enlaces": [
+  {
+   "origen": "z00_R",
+   "destino": "z00_K"
+  },
+  {
+   "origen": "z00_K",
+   "destino": "z00"
+  },
+  {
+   "origen": "z01_P0",
+   "destino": "z01_R"
+  },
+  {
+   "origen": "z01_R",
+   "destino": "z01_K"
+  },
+  {
+   "origen": "z01_K",
+   "destino": "z01"
+  },
+  {
+   "origen": "z02_P0",
+   "destino": "z02_R"
+  },
+  {
+   "origen": "z02_R",
+   "destino": "z02_K"
+  },
+  {
+   "origen": "z02_K",
+   "destino": "z02"
+  },
+  {
+   "origen": "z03_P0",
+   "destino": "z03_R"
+  },
+  {
+   "origen": "z03_R",
+   "destino": "z03_K"
+  },
+  {
+   "origen": "z03_K",
+   "destino": "z03"
+  },
+  {
+   "origen": "z04_P0",
+   "destino": "z04_R"
+  },
+  {
+   "origen": "z04_R",
+   "destino": "z04_K"
+  },
+  {
+   "origen": "z04_K",
+   "destino": "z04"
+  },
+  {
+   "origen": "z05_P0",
+   "destino": "z05_R"
+  },
+  {
+   "origen": "z05_R",
+   "destino": "z05_K"
+  },
+  {
+   "origen": "z05_K",
+   "destino": "z05"
+  },
+  {
+   "origen": "z06_P0",
+   "destino": "z06_R"
+  },
+  {
+   "origen": "z06_R",
+   "destino": "z06_K"
+  },
+  {
+   "origen": "z06_K",
+   "destino": "z06"
+  },
+  {
+   "origen": "z07_P0",
+   "destino": "z07_R"
+  },
+  {
+   "origen": "z07_R",
+   "destino": "z07_K"
+  },
+  {
+   "origen": "z07_K",
+   "destino": "z07"
+  },
+  {
+   "origen": "z08_P0",
+   "destino": "z08_P1"
+  },
+  {
+   "origen": "z08_P1",
+   "destino": "z08_R"
+  },
+  {
+   "origen": "z08_R",
+   "destino": "z08_K"
+  },
+  {
+   "origen": "z08_K",
+   "destino": "z08"
+  },
+  {
+   "origen": "z09_P0",
+   "destino": "z09_R"
+  },
+  {
+   "origen": "z09_R",
+   "destino": "z09_K"
+  },
+  {
+   "origen": "z09_K",
+   "destino": "z09"
+  },
+  {
+   "origen": "z10_P0",
+   "destino": "z10_R"
+  },
+  {
+   "origen": "z10_R",
+   "destino": "z10_K"
+  },
+  {
+   "origen": "z10_K",
+   "destino": "z10"
+  },
+  {
+   "origen": "z11_P0",
+   "destino": "z11_P1"
+  },
+  {
+   "origen": "z11_P1",
+   "destino": "z11_P2"
+  },
+  {
+   "origen": "z11_P2",
+   "destino": "z11_R"
+  },
+  {
+   "origen": "z11_R",
+   "destino": "z11_K"
+  },
+  {
+   "origen": "z11_K",
+   "destino": "z11"
+  },
+  {
+   "origen": "z12_P0",
+   "destino": "z12_R"
+  },
+  {
+   "origen": "z12_R",
+   "destino": "z12_K"
+  },
+  {
+   "origen": "z12_K",
+   "destino": "z12"
+  },
+  {
+   "origen": "z13_P0",
+   "destino": "z13_P1"
+  },
+  {
+   "origen": "z13_P1",
+   "destino": "z13_R"
+  },
+  {
+   "origen": "z13_R",
+   "destino": "z13_K"
+  },
+  {
+   "origen": "z13_K",
+   "destino": "z13"
+  },
+  {
+   "origen": "z14_P0",
+   "destino": "z14_P1"
+  },
+  {
+   "origen": "z14_P1",
+   "destino": "z14_R"
+  },
+  {
+   "origen": "z14_R",
+   "destino": "z14_K"
+  },
+  {
+   "origen": "z14_K",
+   "destino": "z14"
+  },
+  {
+   "origen": "z15_P0",
+   "destino": "z15_R"
+  },
+  {
+   "origen": "z15_R",
+   "destino": "z15_K"
+  },
+  {
+   "origen": "z15_K",
+   "destino": "z15"
+  }
+ ]
+}

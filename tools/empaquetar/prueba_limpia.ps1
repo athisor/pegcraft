@@ -1,6 +1,6 @@
-# Prueba de humo del paquete portable: lo descomprime en <Base>\limpio y corre la CLI y el visor sin el Python del sistema ni PEGCRAFT_*.
-# Uso (PowerShell 5.1):  powershell -File tools\empaquetar\prueba_limpia.ps1 -Zip dist\pegcraft-visor-<version>-win64.zip -Base <carpeta temporal>
-# Deja en <Base>\cwd: x.png (pegcraft ver), horneado\, analisis*, visor.png. Al final dice si la carpeta del paquete cambió (no debe cambiar).
+# Prueba de humo del paquete portable: lo descomprime en <Base>\limpio y corre la CLI y el estudio sin el Python del sistema ni PEGCRAFT_*.
+# Uso (PowerShell 5.1):  powershell -File tools\empaquetar\prueba_limpia.ps1 -Zip dist\pegcraft-estudio-<version>-win64.zip -Base <carpeta temporal>
+# Deja en <Base>\cwd: x.png (pegcraft ver), horneado\, analisis*, scene_ir.json, estudio.png. Al final dice si la carpeta del paquete cambió (no debe cambiar).
 param([Parameter(Mandatory = $true)][string]$Zip, [Parameter(Mandatory = $true)][string]$Base)
 $ErrorActionPreference = 'Continue'
 $Zip = (Resolve-Path $Zip).Path
@@ -32,8 +32,9 @@ Write-Output '--- 2. pegcraft.cmd hornear-rango'
 Write-Output '--- 3. pegcraft.cmd analizar --compartible'
 & $cli analizar (Join-Path $pk 'ejemplos') --log (Join-Path $cwd 'analisis') --compartible; if ($LASTEXITCODE) { $fallos++ }; Write-Output "exit=$LASTEXITCODE"
 
-Write-Output '--- 4. visor --abrir ... --gpu --screenshot'
-$p = Start-Process -FilePath (Join-Path $pk 'pegcraft-visor.exe') -ArgumentList @('--abrir', $esc, '--frames', '1:1', '--gpu', '--screenshot', (Join-Path $cwd 'visor.png')) -PassThru -Wait -WindowStyle Hidden
+Write-Output '--- 4. hornear + pegcraft-estudio --abrir ... --screenshot'
+& $cli hornear $esc 1 $cwd; if ($LASTEXITCODE) { $fallos++ }; Write-Output "exit=$LASTEXITCODE"
+$p = Start-Process -FilePath (Join-Path $pk 'pegcraft-estudio.exe') -ArgumentList @('--abrir', (Join-Path $cwd 'scene_ir.json'), '--screenshot', (Join-Path $cwd 'estudio.png')) -PassThru -Wait -WindowStyle Hidden
 if ($p.ExitCode) { $fallos++ }; Write-Output "exit=$($p.ExitCode)"
 
 Snapshot $pk | Set-Content (Join-Path $Base 'despues.txt')

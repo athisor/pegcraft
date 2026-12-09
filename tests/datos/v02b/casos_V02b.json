@@ -1,0 +1,6150 @@
+{
+ "convencion": "Lienzo 1920x1080, y hacia abajo. El dibujo es un marco hueco de 463x347 px que, sin transformar, ocupa [669,323,1132,670]. En cada caso un READ de control (el nombrado en 'control') va por un PEG PX desplazado 10 campos a la derecha directo al composite de la raiz: su caja [1269,323,1732,670] aparece SIEMPRE (comprueba que el render funciona). 'cajas_px' son las cajas de los componentes conexos opacos (alfa > 40) de la imagen final, ordenadas; 'contenido_emitido' = cajas menos el control. PEG: escala .5 = caja [814,431,1046,605]; position.y = -8 campos baja 360 px.",
+ "casos": [
+  {
+   "id": "base",
+   "descripcion": "grupo con un READ -> composite fuera; sin apagar",
+   "topologia": {
+    "control": "RX",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "PX": "PEG",
+     "C1": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RX",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "R1"
+     ]
+    }
+   },
+   "apagado": [],
+   "cajas_px": [
+    [
+     669,
+     323,
+     1132,
+     670
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 12140,
+   "contenido_emitido": [
+    [
+     669,
+     323,
+     1132,
+     670
+    ]
+   ]
+  },
+  {
+   "id": "b_post",
+   "descripcion": "(b) grupo apagado con setEnable en -batch, sin guardar",
+   "topologia": {
+    "control": "RX",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "PX": "PEG",
+     "C1": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RX",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "R1"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "c_save",
+   "descripcion": "(c) setEnable + guardar + reabrir",
+   "topologia": {
+    "control": "RX",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "PX": "PEG",
+     "C1": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RX",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "R1"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G",
+     "como": "setEnable(false) + guardar la escena + abrir en OTRO proceso y renderizar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "a_texto",
+   "descripcion": "(a) apagado escrito en el .xstage antes de abrir (parte de la escena guardada sin apagar)",
+   "topologia": {
+    "control": "RX",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "PX": "PEG",
+     "C1": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RX",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "R1"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G",
+     "como": "atributo <disabled val=\"true\"/> escrito en el .xstage, dentro de <group><options>, antes de abrir"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "b0_pre",
+   "descripcion": "setEnable ANTES de crear el grupo: no hace nada (causa del 'siguio dibujando' de PA02c)",
+   "topologia": {
+    "control": "RX",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "PX": "PEG",
+     "C1": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RX",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "R1"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G",
+     "como": "setEnable(false) sobre el nombre ANTES de crear el grupo (el nodo todavia no existe)"
+    }
+   ],
+   "cajas_px": [
+    [
+     669,
+     323,
+     1132,
+     670
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 12140,
+   "contenido_emitido": [
+    [
+     669,
+     323,
+     1132,
+     670
+    ]
+   ]
+  },
+  {
+   "id": "d_inner",
+   "descripcion": "(d) apagado un nodo de DENTRO; el grupo encendido",
+   "topologia": {
+    "control": "RX",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "PX": "PEG",
+     "C1": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RX",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "R1"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G/R1",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "d_inner_save",
+   "descripcion": "(d) nodo de dentro apagado + guardar + reabrir",
+   "topologia": {
+    "control": "RX",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "PX": "PEG",
+     "C1": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RX",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "R1"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G/R1",
+     "como": "setEnable(false) + guardar la escena + abrir en OTRO proceso y renderizar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "d_inner_pre",
+   "descripcion": "(d) READ apagado antes de agrupar",
+   "topologia": {
+    "control": "RX",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "PX": "PEG",
+     "C1": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RX",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "R1"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "R1",
+     "como": "setEnable(false) sobre el nombre ANTES de crear el grupo (el nodo todavia no existe)"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "e_base",
+   "descripcion": "(e) READ en grupo conectado directo al composite de la raiz; sin apagar",
+   "topologia": {
+    "control": "RX",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "PX": "PEG",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RX",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "R1"
+     ]
+    }
+   },
+   "apagado": [],
+   "cajas_px": [
+    [
+     669,
+     323,
+     1132,
+     670
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 12140,
+   "contenido_emitido": [
+    [
+     669,
+     323,
+     1132,
+     670
+    ]
+   ]
+  },
+  {
+   "id": "e_direct",
+   "descripcion": "(e) idem con el grupo apagado",
+   "topologia": {
+    "control": "RX",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "PX": "PEG",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RX",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "R1"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "i_base",
+   "descripcion": "grupo con READ y composite adentro; sin apagar",
+   "topologia": {
+    "control": "RX",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "PX": "PEG",
+     "Ci": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RX",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "Ci",
+      0
+     ],
+     [
+      "Ci",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "R1",
+      "Ci"
+     ]
+    }
+   },
+   "apagado": [],
+   "cajas_px": [
+    [
+     669,
+     323,
+     1132,
+     670
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 12140,
+   "contenido_emitido": [
+    [
+     669,
+     323,
+     1132,
+     670
+    ]
+   ]
+  },
+  {
+   "id": "i_in",
+   "descripcion": "grupo apagado (READ y composite adentro)",
+   "topologia": {
+    "control": "RX",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "PX": "PEG",
+     "Ci": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RX",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "Ci",
+      0
+     ],
+     [
+      "Ci",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "R1",
+      "Ci"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "i_in_save",
+   "descripcion": "idem, guardado y reabierto",
+   "topologia": {
+    "control": "RX",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "PX": "PEG",
+     "Ci": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RX",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "Ci",
+      0
+     ],
+     [
+      "Ci",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "R1",
+      "Ci"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G",
+     "como": "setEnable(false) + guardar la escena + abrir en OTRO proceso y renderizar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "i_inner_comp",
+   "descripcion": "solo el composite de dentro apagado; grupo encendido",
+   "topologia": {
+    "control": "RX",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "PX": "PEG",
+     "Ci": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RX",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "Ci",
+      0
+     ],
+     [
+      "Ci",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "R1",
+      "Ci"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G/Ci",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "i_comp_save",
+   "descripcion": "idem, guardado y reabierto",
+   "topologia": {
+    "control": "RX",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "PX": "PEG",
+     "Ci": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RX",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "Ci",
+      0
+     ],
+     [
+      "Ci",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "R1",
+      "Ci"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G/Ci",
+     "como": "setEnable(false) + guardar la escena + abrir en OTRO proceso y renderizar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "pa_base",
+   "descripcion": "grupo con ENTRADA (READ de la raiz -> composite de dentro) y un READ propio adentro; sin apagar",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PY": "PEG",
+     "Ci": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "Ci",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "Ci",
+      1
+     ],
+     [
+      "Ci",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "PY",
+      "R1",
+      "Ci"
+     ]
+    }
+   },
+   "apagado": [],
+   "cajas_px": [
+    [
+     669,
+     323,
+     1132,
+     670
+    ],
+    [
+     669,
+     683,
+     1132,
+     1030
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 18210,
+   "contenido_emitido": [
+    [
+     669,
+     323,
+     1132,
+     670
+    ],
+    [
+     669,
+     683,
+     1132,
+     1030
+    ]
+   ]
+  },
+  {
+   "id": "pa_off",
+   "descripcion": "idem, grupo apagado: la entrada NO pasa",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PY": "PEG",
+     "Ci": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "Ci",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "Ci",
+      1
+     ],
+     [
+      "Ci",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "PY",
+      "R1",
+      "Ci"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "pa_off_save",
+   "descripcion": "idem, guardado y reabierto",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PY": "PEG",
+     "Ci": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "Ci",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "Ci",
+      1
+     ],
+     [
+      "Ci",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "PY",
+      "R1",
+      "Ci"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G",
+     "como": "setEnable(false) + guardar la escena + abrir en OTRO proceso y renderizar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "pa_ci_off",
+   "descripcion": "solo el composite de dentro apagado",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PY": "PEG",
+     "Ci": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "Ci",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "Ci",
+      1
+     ],
+     [
+      "Ci",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "PY",
+      "R1",
+      "Ci"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G/Ci",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "pa_r1_off",
+   "descripcion": "solo el READ propio de dentro apagado (la entrada sigue llegando al composite)",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PY": "PEG",
+     "Ci": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "Ci",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "Ci",
+      1
+     ],
+     [
+      "Ci",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "PY",
+      "R1",
+      "Ci"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G/R1",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     669,
+     323,
+     1132,
+     670
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 12140,
+   "contenido_emitido": [
+    [
+     669,
+     323,
+     1132,
+     670
+    ]
+   ]
+  },
+  {
+   "id": "q1_base",
+   "descripcion": "como pa pero la entrada sale de OTRO grupo",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PY": "PEG",
+     "Ci": "COMPOSITE",
+     "C0": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "C0",
+      0
+     ],
+     [
+      "C0",
+      0,
+      "Ci",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "Ci",
+      1
+     ],
+     [
+      "Ci",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G0": [
+      "RX",
+      "C0"
+     ],
+     "G": [
+      "PY",
+      "R1",
+      "Ci"
+     ]
+    }
+   },
+   "apagado": [],
+   "cajas_px": [
+    [
+     669,
+     323,
+     1132,
+     670
+    ],
+    [
+     669,
+     683,
+     1132,
+     1030
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 18210,
+   "contenido_emitido": [
+    [
+     669,
+     323,
+     1132,
+     670
+    ],
+    [
+     669,
+     683,
+     1132,
+     1030
+    ]
+   ]
+  },
+  {
+   "id": "q1_off",
+   "descripcion": "idem, grupo apagado: la entrada no pasa",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PY": "PEG",
+     "Ci": "COMPOSITE",
+     "C0": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "C0",
+      0
+     ],
+     [
+      "C0",
+      0,
+      "Ci",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "Ci",
+      1
+     ],
+     [
+      "Ci",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G0": [
+      "RX",
+      "C0"
+     ],
+     "G": [
+      "PY",
+      "R1",
+      "Ci"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "q2_off",
+   "descripcion": "como pa pero la entrada sale de un composite de la raiz; grupo apagado",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PY": "PEG",
+     "Ci": "COMPOSITE",
+     "Cx": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "Cx",
+      0
+     ],
+     [
+      "Cx",
+      0,
+      "Ci",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "Ci",
+      1
+     ],
+     [
+      "Ci",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "PY",
+      "R1",
+      "Ci"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "s6_base",
+   "descripcion": "entrada con escala .5 desde otro grupo; sin apagar",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "PY": "PEG",
+     "Ci": "COMPOSITE",
+     "C0": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "RX",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "C0",
+      0
+     ],
+     [
+      "C0",
+      0,
+      "Ci",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "Ci",
+      1
+     ],
+     [
+      "Ci",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G0": [
+      "RX",
+      "C0"
+     ],
+     "G": [
+      "PY",
+      "R1",
+      "Ci"
+     ]
+    }
+   },
+   "apagado": [],
+   "cajas_px": [
+    [
+     669,
+     683,
+     1132,
+     1030
+    ],
+    [
+     814,
+     431,
+     1046,
+     605
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 14141,
+   "contenido_emitido": [
+    [
+     669,
+     683,
+     1132,
+     1030
+    ],
+    [
+     814,
+     431,
+     1046,
+     605
+    ]
+   ]
+  },
+  {
+   "id": "s6_goff",
+   "descripcion": "idem apagado: la entrada (escalada) no pasa",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "PY": "PEG",
+     "Ci": "COMPOSITE",
+     "C0": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "RX",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "C0",
+      0
+     ],
+     [
+      "C0",
+      0,
+      "Ci",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "Ci",
+      1
+     ],
+     [
+      "Ci",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G0": [
+      "RX",
+      "C0"
+     ],
+     "G": [
+      "PY",
+      "R1",
+      "Ci"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "s3d_base",
+   "descripcion": "CADENA PURA: READ(escala .5) de la raiz -> grupo{composite} -> raiz; sin apagar",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "C2": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G2": [
+      "C2"
+     ]
+    }
+   },
+   "apagado": [],
+   "cajas_px": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 8071,
+   "contenido_emitido": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ]
+   ]
+  },
+  {
+   "id": "s3d_g2off",
+   "descripcion": "idem con el grupo apagado: la entrada PASA",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "C2": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G2": [
+      "C2"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G2",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 8071,
+   "contenido_emitido": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ]
+   ]
+  },
+  {
+   "id": "s_base",
+   "descripcion": "grupo A{READ,composite} -> grupo B{READ con entrada,composite} -> raiz; sin apagar",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "R2": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "C1": "COMPOSITE",
+     "C2": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "R2",
+      0
+     ],
+     [
+      "R2",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G1": [
+      "R1",
+      "C1"
+     ],
+     "G2": [
+      "R2",
+      "C2"
+     ]
+    }
+   },
+   "apagado": [],
+   "cajas_px": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 8071,
+   "contenido_emitido": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ]
+   ]
+  },
+  {
+   "id": "s_g2off",
+   "descripcion": "grupo B apagado: la imagen de A pasa por B",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "R2": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "C1": "COMPOSITE",
+     "C2": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "R2",
+      0
+     ],
+     [
+      "R2",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G1": [
+      "R1",
+      "C1"
+     ],
+     "G2": [
+      "R2",
+      "C2"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G2",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 8071,
+   "contenido_emitido": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ]
+   ]
+  },
+  {
+   "id": "s_g1off",
+   "descripcion": "grupo A apagado: sigue saliendo (la entrada de A, un PEG, pasa y el READ de B hereda)",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "R2": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "C1": "COMPOSITE",
+     "C2": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "R2",
+      0
+     ],
+     [
+      "R2",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G1": [
+      "R1",
+      "C1"
+     ],
+     "G2": [
+      "R2",
+      "C2"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G1",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 8071,
+   "contenido_emitido": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ]
+   ]
+  },
+  {
+   "id": "s_both",
+   "descripcion": "A y B apagados: nada",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "R2": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "C1": "COMPOSITE",
+     "C2": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "R2",
+      0
+     ],
+     [
+      "R2",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G1": [
+      "R1",
+      "C1"
+     ],
+     "G2": [
+      "R2",
+      "C2"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G1",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    },
+    {
+     "nodo": "G2",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "s_g2_r1off",
+   "descripcion": "B apagado y el READ de A apagado: nada (la imagen que pasaba era la de A)",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "R2": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "C1": "COMPOSITE",
+     "C2": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "R2",
+      0
+     ],
+     [
+      "R2",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G1": [
+      "R1",
+      "C1"
+     ],
+     "G2": [
+      "R2",
+      "C2"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G2",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    },
+    {
+     "nodo": "G1/R1",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "s3_g2off",
+   "descripcion": "A{READ,composite} -> B{composite}; B apagado: pasa",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "C1": "COMPOSITE",
+     "C2": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G1": [
+      "R1",
+      "C1"
+     ],
+     "G2": [
+      "C2"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G2",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 8071,
+   "contenido_emitido": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ]
+   ]
+  },
+  {
+   "id": "s4_g2off",
+   "descripcion": "A{READ,composite} -> B{READ con entrada}; B apagado: pasa",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "R2": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "C1": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "R2",
+      0
+     ],
+     [
+      "R2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G1": [
+      "R1",
+      "C1"
+     ],
+     "G2": [
+      "R2"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G2",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 8071,
+   "contenido_emitido": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ]
+   ]
+  },
+  {
+   "id": "c1_g2off",
+   "descripcion": "cadena de dos composites en el grupo; apagado: pasa",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "C2a": "COMPOSITE",
+     "C2b": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C2a",
+      0
+     ],
+     [
+      "C2a",
+      0,
+      "C2b",
+      0
+     ],
+     [
+      "C2b",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G2": [
+      "C2a",
+      "C2b"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G2",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 8071,
+   "contenido_emitido": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ]
+   ]
+  },
+  {
+   "id": "c9a_base",
+   "descripcion": "cadena de PEG sin grupo: PEG_A(escala .5) -> PEG_B(baja 8 campos) -> READ",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "P2": "PEG",
+     "C1": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     },
+     "P2": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "P2",
+      0
+     ],
+     [
+      "P2",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {}
+   },
+   "apagado": [],
+   "cajas_px": [
+    [
+     814,
+     611,
+     1046,
+     785
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 8071,
+   "contenido_emitido": [
+    [
+     814,
+     611,
+     1046,
+     785
+    ]
+   ]
+  },
+  {
+   "id": "c9a_p2off",
+   "descripcion": "idem con PEG_B apagado: su movimiento desaparece (el PEG apagado deja pasar)",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "P2": "PEG",
+     "C1": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     },
+     "P2": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "P2",
+      0
+     ],
+     [
+      "P2",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {}
+   },
+   "apagado": [
+    {
+     "nodo": "P2",
+     "como": "setEnable(false) sobre el nodo en -batch (no hay grupos), sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 8071,
+   "contenido_emitido": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ]
+   ]
+  },
+  {
+   "id": "c9b_base",
+   "descripcion": "idem con PEG_B dentro de un grupo",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "P2": "PEG",
+     "C1": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     },
+     "P2": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "P2",
+      0
+     ],
+     [
+      "P2",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G2": [
+      "P2"
+     ]
+    }
+   },
+   "apagado": [],
+   "cajas_px": [
+    [
+     814,
+     611,
+     1046,
+     785
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 8071,
+   "contenido_emitido": [
+    [
+     814,
+     611,
+     1046,
+     785
+    ]
+   ]
+  },
+  {
+   "id": "c9b_g2off",
+   "descripcion": "idem con el GRUPO de PEG_B apagado: el PEG sigue moviendo (cadena pura: el grupo apagado no corta)",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "P2": "PEG",
+     "C1": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     },
+     "P2": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "P2",
+      0
+     ],
+     [
+      "P2",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G2": [
+      "P2"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G2",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     814,
+     611,
+     1046,
+     785
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 8071,
+   "contenido_emitido": [
+    [
+     814,
+     611,
+     1046,
+     785
+    ]
+   ]
+  },
+  {
+   "id": "q2_base",
+   "descripcion": "como pa pero la entrada sale de un composite de la raiz; sin apagar",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RX": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PY": "PEG",
+     "Ci": "COMPOSITE",
+     "Cx": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "RX",
+      0,
+      "Cx",
+      0
+     ],
+     [
+      "Cx",
+      0,
+      "Ci",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "Ci",
+      1
+     ],
+     [
+      "Ci",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G": [
+      "PY",
+      "R1",
+      "Ci"
+     ]
+    }
+   },
+   "apagado": [],
+   "cajas_px": [
+    [
+     669,
+     323,
+     1132,
+     670
+    ],
+    [
+     669,
+     683,
+     1132,
+     1030
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 18210,
+   "contenido_emitido": [
+    [
+     669,
+     323,
+     1132,
+     670
+    ],
+    [
+     669,
+     683,
+     1132,
+     1030
+    ]
+   ]
+  },
+  {
+   "id": "s3b_base",
+   "descripcion": "grupo{PEG, READ propio, composite} con una entrada; sin apagar",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "R4": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "PY": "PEG",
+     "C1": "COMPOSITE",
+     "C2": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "R4",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "R4",
+      0,
+      "C2",
+      1
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G1": [
+      "R1",
+      "C1"
+     ],
+     "G2": [
+      "PY",
+      "R4",
+      "C2"
+     ]
+    }
+   },
+   "apagado": [],
+   "cajas_px": [
+    [
+     669,
+     683,
+     1132,
+     1030
+    ],
+    [
+     814,
+     431,
+     1046,
+     605
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 14141,
+   "contenido_emitido": [
+    [
+     669,
+     683,
+     1132,
+     1030
+    ],
+    [
+     814,
+     431,
+     1046,
+     605
+    ]
+   ]
+  },
+  {
+   "id": "m1_base",
+   "descripcion": "grupo{READ propio, composite} con una entrada; sin apagar",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "R4": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "C2": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "R4",
+      0,
+      "C2",
+      1
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G2": [
+      "R4",
+      "C2"
+     ]
+    }
+   },
+   "apagado": [],
+   "cajas_px": [
+    [
+     669,
+     323,
+     1132,
+     670
+    ],
+    [
+     814,
+     431,
+     1046,
+     605
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 14141,
+   "contenido_emitido": [
+    [
+     669,
+     323,
+     1132,
+     670
+    ],
+    [
+     814,
+     431,
+     1046,
+     605
+    ]
+   ]
+  },
+  {
+   "id": "m4_base",
+   "descripcion": "grupo{composite} con dos entradas de afuera; sin apagar",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "R3": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "PY": "PEG",
+     "C2": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "R3",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "R3",
+      0,
+      "C2",
+      1
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G2": [
+      "C2"
+     ]
+    }
+   },
+   "apagado": [],
+   "cajas_px": [
+    [
+     669,
+     683,
+     1132,
+     1030
+    ],
+    [
+     814,
+     431,
+     1046,
+     605
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 14141,
+   "contenido_emitido": [
+    [
+     669,
+     683,
+     1132,
+     1030
+    ],
+    [
+     814,
+     431,
+     1046,
+     605
+    ]
+   ]
+  },
+  {
+   "id": "k4_base",
+   "descripcion": "grupo con 2 cadenas independientes (2 entradas, 2 salidas); sin apagar",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "R3": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "PY": "PEG",
+     "C2": "COMPOSITE",
+     "C3": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "R3",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "R3",
+      0,
+      "C3",
+      0
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "C3",
+      0,
+      "RAIZ",
+      1
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      2
+     ]
+    ],
+    "grupos": {
+     "G2": [
+      "C2",
+      "C3"
+     ]
+    }
+   },
+   "apagado": [],
+   "cajas_px": [
+    [
+     669,
+     683,
+     1132,
+     1030
+    ],
+    [
+     814,
+     431,
+     1046,
+     605
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 14141,
+   "contenido_emitido": [
+    [
+     669,
+     683,
+     1132,
+     1030
+    ],
+    [
+     814,
+     431,
+     1046,
+     605
+    ]
+   ]
+  },
+  {
+   "id": "s3b_g2off",
+   "descripcion": "como s3 pero el grupo tiene ademas un READ propio (fuente interna) que va al puerto 1 del composite: nada pasa",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "R4": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "PY": "PEG",
+     "C1": "COMPOSITE",
+     "C2": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "R4",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "R4",
+      0,
+      "C2",
+      1
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G1": [
+      "R1",
+      "C1"
+     ],
+     "G2": [
+      "PY",
+      "R4",
+      "C2"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G2",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "m1_g2off",
+   "descripcion": "grupo{READ propio, composite} con la entrada en el puerto 0: nada pasa",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "R4": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "C2": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "R4",
+      0,
+      "C2",
+      1
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G2": [
+      "R4",
+      "C2"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G2",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "m4_g2off",
+   "descripcion": "grupo{composite} con DOS entradas de afuera: nada pasa",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "R3": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "PY": "PEG",
+     "C2": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "R3",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "R3",
+      0,
+      "C2",
+      1
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G2": [
+      "C2"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G2",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "m5_g2off",
+   "descripcion": "grupo{PEG suelto, composite} con una entrada: nada pasa",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "PY": "PEG",
+     "C2": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G2": [
+      "PY",
+      "C2"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G2",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "k1_g2off",
+   "descripcion": "grupo{composite, composite suelto} con una entrada: nada pasa",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "C2": "COMPOSITE",
+     "Cu": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G2": [
+      "C2",
+      "Cu"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G2",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "k2_g2off",
+   "descripcion": "grupo{composite, composite en rama sin salida} con una entrada: nada pasa",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "C2": "COMPOSITE",
+     "Cd": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "C2",
+      0,
+      "Cd",
+      0
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G2": [
+      "C2",
+      "Cd"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G2",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "k4_g2off",
+   "descripcion": "grupo con 2 cadenas independientes (2 entradas, 2 salidas): nada pasa",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "R3": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "PY": "PEG",
+     "C2": "COMPOSITE",
+     "C3": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "R3",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "R3",
+      0,
+      "C3",
+      0
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "C3",
+      0,
+      "RAIZ",
+      1
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      2
+     ]
+    ],
+    "grupos": {
+     "G2": [
+      "C2",
+      "C3"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G2",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "h_base",
+   "descripcion": "herencia: PEG_A(.5) -> READ_1 -> grupo{PEG_Y, READ_propio, composite RIGHTMOST} -> READ_2 (raiz, la entrada en su puerto 0); R2 hereda la cadena de READ_1",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "Rs": "READ",
+     "R2": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "PY": "PEG",
+     "C1": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     },
+     "C1": {
+      "OUTPUT_Z": "RIGHTMOST"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "Rs",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "Rs",
+      0,
+      "C1",
+      1
+     ],
+     [
+      "C1",
+      0,
+      "R2",
+      0
+     ],
+     [
+      "R2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G2": [
+      "PY",
+      "Rs",
+      "C1"
+     ]
+    }
+   },
+   "apagado": [],
+   "cajas_px": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 8071,
+   "contenido_emitido": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ]
+   ]
+  },
+  {
+   "id": "h_g2off",
+   "descripcion": "idem con el grupo apagado: READ_2 sigue dibujando pero con la cadena del READ propio (el RIGHTMOST de dentro no se respeta)",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "Rs": "READ",
+     "R2": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "PY": "PEG",
+     "C1": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     },
+     "C1": {
+      "OUTPUT_Z": "RIGHTMOST"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "Rs",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "Rs",
+      0,
+      "C1",
+      1
+     ],
+     [
+      "C1",
+      0,
+      "R2",
+      0
+     ],
+     [
+      "R2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G2": [
+      "PY",
+      "Rs",
+      "C1"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G2",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     669,
+     683,
+     1132,
+     1030
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 12140,
+   "contenido_emitido": [
+    [
+     669,
+     683,
+     1132,
+     1030
+    ]
+   ]
+  },
+  {
+   "id": "h_c1off",
+   "descripcion": "idem con solo el composite de dentro apagado y el grupo encendido: READ_2 hereda A como encendido",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "Rs": "READ",
+     "R2": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "PY": "PEG",
+     "C1": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     },
+     "C1": {
+      "OUTPUT_Z": "RIGHTMOST"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "Rs",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "Rs",
+      0,
+      "C1",
+      1
+     ],
+     [
+      "C1",
+      0,
+      "R2",
+      0
+     ],
+     [
+      "R2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G2": [
+      "PY",
+      "Rs",
+      "C1"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G2/C1",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 8071,
+   "contenido_emitido": [
+    [
+     814,
+     431,
+     1046,
+     605
+    ]
+   ]
+  },
+  {
+   "id": "h2_base",
+   "descripcion": "como h_base con el composite LEFTMOST (por omision): READ_2 hereda la cadena del READ propio",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "Rs": "READ",
+     "R2": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "PY": "PEG",
+     "C1": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "Rs",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "Rs",
+      0,
+      "C1",
+      1
+     ],
+     [
+      "C1",
+      0,
+      "R2",
+      0
+     ],
+     [
+      "R2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G2": [
+      "PY",
+      "Rs",
+      "C1"
+     ]
+    }
+   },
+   "apagado": [],
+   "cajas_px": [
+    [
+     669,
+     683,
+     1132,
+     1030
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 12140,
+   "contenido_emitido": [
+    [
+     669,
+     683,
+     1132,
+     1030
+    ]
+   ]
+  },
+  {
+   "id": "h2_g2off",
+   "descripcion": "idem con el grupo apagado: igual que encendido",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "Rs": "READ",
+     "R2": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "PY": "PEG",
+     "C1": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "Rs",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "Rs",
+      0,
+      "C1",
+      1
+     ],
+     [
+      "C1",
+      0,
+      "R2",
+      0
+     ],
+     [
+      "R2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {
+     "G2": [
+      "PY",
+      "Rs",
+      "C1"
+     ]
+    }
+   },
+   "apagado": [
+    {
+     "nodo": "G2",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     669,
+     683,
+     1132,
+     1030
+    ],
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 12140,
+   "contenido_emitido": [
+    [
+     669,
+     683,
+     1132,
+     1030
+    ]
+   ]
+  },
+  {
+   "id": "n1_c2off",
+   "descripcion": "SIN grupos: composite apagado en cadena: nada",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "C1": "COMPOSITE",
+     "C2": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {}
+   },
+   "apagado": [
+    {
+     "nodo": "C2",
+     "como": "setEnable(false) sobre el nodo en -batch (no hay grupos), sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "n2_c2off",
+   "descripcion": "SIN grupos: composite con dos entradas apagado: nada",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "R3": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "PY": "PEG",
+     "C1": "COMPOSITE",
+     "C2": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     },
+     "PY": {
+      "position.separate": "Y",
+      "position.y": "-8"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "PY",
+      0,
+      "R3",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "R3",
+      0,
+      "C2",
+      1
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {}
+   },
+   "apagado": [
+    {
+     "nodo": "C2",
+     "como": "setEnable(false) sobre el nodo en -batch (no hay grupos), sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  },
+  {
+   "id": "n1_r1off",
+   "descripcion": "SIN grupos: READ apagado: nada",
+   "topologia": {
+    "control": "RC",
+    "nodos": {
+     "R1": "READ",
+     "RC": "READ",
+     "PX": "PEG",
+     "PA": "PEG",
+     "C1": "COMPOSITE",
+     "C2": "COMPOSITE",
+     "RAIZ": "COMPOSITE (raiz, va al render)"
+    },
+    "atributos_de_peg_en_campos": {
+     "PX": {
+      "position.separate": "Y",
+      "position.x": "10"
+     },
+     "PA": {
+      "position.separate": "Y",
+      "scale.separate": "Y",
+      "scale.x": "0.5",
+      "scale.y": "0.5"
+     }
+    },
+    "cables_de_salida_puerto_a_entrada_puerto": [
+     [
+      "PX",
+      0,
+      "RC",
+      0
+     ],
+     [
+      "PA",
+      0,
+      "R1",
+      0
+     ],
+     [
+      "R1",
+      0,
+      "C1",
+      0
+     ],
+     [
+      "C1",
+      0,
+      "C2",
+      0
+     ],
+     [
+      "C2",
+      0,
+      "RAIZ",
+      0
+     ],
+     [
+      "RC",
+      0,
+      "RAIZ",
+      1
+     ]
+    ],
+    "grupos": {}
+   },
+   "apagado": [
+    {
+     "nodo": "R1",
+     "como": "setEnable(false) sobre el nodo en -batch (no hay grupos), sin guardar"
+    }
+   ],
+   "cajas_px": [
+    [
+     1269,
+     323,
+     1732,
+     670
+    ]
+   ],
+   "px_opacos": 6070,
+   "contenido_emitido": []
+  }
+ ],
+ "casos_con_apply_peg": [
+  {
+   "id": "ap_g0",
+   "descripcion": "red con Apply-Peg: PEG_A -> READ_1 -> COMP_1 (grupo A) -> READ_2 -> COMP_2 (grupo B) -> Apply (PEG_B en su puerto 2) -> raiz; sin apagar",
+   "apagado": [],
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": [
+      0.5,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_px": [
+      1007,
+      440,
+      1123,
+      528
+     ]
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": [
+      1,
+      3,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_px": [
+      926,
+      335,
+      1235,
+      567
+     ]
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": [
+      0.5,
+      3,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_px": [
+      1023,
+      407,
+      1178,
+      524
+     ]
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": [
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_px": [
+      964,
+      364,
+      1196,
+      538
+     ]
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_px": [
+      934,
+      386,
+      1166,
+      560
+     ]
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      1,
+      0,
+      3
+     ],
+     "caja_px": [
+      573,
+      251,
+      1190,
+      713
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ap_grupoB_off",
+   "descripcion": "idem con el grupo B apagado DESPUES de crearlo: la imagen de A pasa por B y el Apply la transforma",
+   "apagado": [
+    {
+     "nodo": "grupo B",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": [
+      0.5,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_px": [
+      1007,
+      440,
+      1123,
+      528
+     ]
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": [
+      1,
+      3,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_px": [
+      926,
+      335,
+      1235,
+      567
+     ]
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": [
+      0.5,
+      3,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_px": [
+      1023,
+      407,
+      1178,
+      524
+     ]
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": [
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_px": [
+      964,
+      364,
+      1196,
+      538
+     ]
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_px": [
+      934,
+      386,
+      1166,
+      560
+     ]
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      1,
+      0,
+      3
+     ],
+     "caja_px": [
+      573,
+      251,
+      1190,
+      713
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ap_grupos_A_B_off",
+   "descripcion": "idem con A y B apagados: nada",
+   "apagado": [
+    {
+     "nodo": "grupo A",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    },
+    {
+     "nodo": "grupo B",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": [
+      0.5,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_px": null
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": [
+      1,
+      3,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_px": null
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": [
+      0.5,
+      3,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_px": null
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": [
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_px": null
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_px": null
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      1,
+      0,
+      3
+     ],
+     "caja_px": null
+    }
+   ]
+  },
+  {
+   "id": "ap_grupoB_off_y_READ1_off",
+   "descripcion": "idem con B apagado y el READ_1 de A apagado: nada",
+   "apagado": [
+    {
+     "nodo": "grupo B",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    },
+    {
+     "nodo": "READ_1",
+     "como": "setEnable(false) sobre el grupo/nodo en -batch, en el mismo proceso, DESPUES de crear el grupo, sin guardar"
+    }
+   ],
+   "filas": [
+    {
+     "caso": "A=s.5 B=(2,1,.5)",
+     "A": [
+      0.5,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_px": null
+    },
+    {
+     "caso": "A=z3 B=(2,1,.5)",
+     "A": [
+      1,
+      3,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_px": null
+    },
+    {
+     "caso": "A=s.5,z3 B=(2,1,.5)",
+     "A": [
+      0.5,
+      3,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_px": null
+    },
+    {
+     "caso": "A=pos(1,1) B=(2,1,.5)",
+     "A": [
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_px": null
+    },
+    {
+     "caso": "A=id B=(2,1,.5)",
+     "A": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      2,
+      1,
+      0.5,
+      0,
+      0
+     ],
+     "caja_px": null
+    },
+    {
+     "caso": "A=id B=z3",
+     "A": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      1,
+      0,
+      3
+     ],
+     "caja_px": null
+    }
+   ]
+  }
+ ]
+}

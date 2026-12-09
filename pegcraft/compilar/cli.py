@@ -1,13 +1,13 @@
 """Subcomandos `compilar` y `render-plano` (python -m pegcraft ...)."""
-import json, sys, time, shutil
+import json, sys, time
 from pathlib import Path
-from . import almacen, plano
+from . import plano
 
 
 def rango(spec, xs):
     if spec == "todos":
-        from sightread.lector import compat
-        n = compat.n_fotogramas(xs)
+        from sightread.lector import abrir
+        n = abrir(str(xs)).n_fotogramas
         if not n:
             raise SystemExit(f"no pude leer el numero de fotogramas (scene@nbframes) de {xs}")
         return list(range(1, int(n) + 1))
@@ -16,25 +16,28 @@ def rango(spec, xs):
     return [int(x) for x in spec.split(",")]
 
 
-def compilar(xs, frames, salida, conservar_horneado=False, residual=True, depurar_personal=False, **kw):
-    """Hornea el rango compartiendo la escena abierta (cache de sightread.lector) y el almacen de activos, y escribe el plano. Devuelve tiempos y conteos."""
-    from ..bake.hornear import hornear
-    out = Path(salida); work = out / "_horneado"; work.mkdir(parents=True, exist_ok=True)
-    almacen.reset_stats(); almacen.tomar_registro()
-    J, REGS, tf = {}, {}, {}
+def compilar(xs, frames, salida, conservar_horneado=False, residual=True, depurar_personal=False):
+    """Hornea cada fotograma con `bake2` (`scene_ir` 1.3, con `piece`) y escribe el plano v2 (`compilar/plano_v2.py`). Devuelve tiempos y conteos."""
+    from ..bake2 import hornear
+    from . import plano_v2
+    out = Path(salida); out.mkdir(parents=True, exist_ok=True)
+    docs, avs, tf = {}, {}, {}
     t_ini = time.perf_counter()
     for f in frames:
         t0 = time.perf_counter()
-        ruta, _ = hornear(str(xs), f, str(work), nombre=f"escena_f{f}.json", **kw)
+        h = hornear(xs, f, procedencia=True)
         tf[f] = time.perf_counter() - t0
-        J[f] = json.load(open(ruta, encoding="utf-8")); REGS[f] = almacen.tomar_registro()
+        docs[f], avs[f] = h.scene_ir, h.avisos
         print(f"  f{f}: {tf[f]:.2f} s", file=sys.stderr)
     t_hor = time.perf_counter() - t_ini
-    t0 = time.perf_counter(); est = plano.escribir(out, xs, frames, J, REGS, residual=residual, depurar_personal=depurar_personal); t_esc = time.perf_counter() - t0
-    if not conservar_horneado:
-        shutil.rmtree(work, ignore_errors=True)
-    return {"plano": str(out / "plano"), **est, "t_hornear_total": round(t_hor, 2), "t_escribir_plano": round(t_esc, 2),
-            "t_por_cuadro": {str(k): round(v, 2) for k, v in tf.items()}, "almacen": {k: (round(v, 2) if isinstance(v, float) else v) for k, v in almacen.STATS.items()}}
+    if conservar_horneado:
+        work = out / "_horneado"; work.mkdir(parents=True, exist_ok=True)
+        for f in frames:
+            (work / f"scene_ir_f{f}.json").write_text(json.dumps(docs[f], ensure_ascii=False), encoding="utf-8")
+    t0 = time.perf_counter()
+    est = plano_v2.escribir(out, xs, frames, docs, avs, residual=residual, depurar_personal=depurar_personal)
+    return {"plano": str(out / "plano"), **est, "t_hornear_total": round(t_hor, 2), "t_escribir_plano": round(time.perf_counter() - t0, 2),
+            "t_por_cuadro": {str(k): round(v, 2) for k, v in tf.items()}}
 
 
 def main(a):
@@ -54,10 +57,6 @@ def main(a):
         print(json.dumps(res, ensure_ascii=False))
         return 0 if (res["bytes_ok"] or (ed and res["solo_las_editadas"])) and not res["contradicciones"] else 1
     else:
-        t = plano.render_plano(a.plano, a.frame, a.out, a.salida_json, exacto=not a.f32, flags=a.flags or plano_flags())
+        t = plano.render_plano(a.plano, a.frame, a.out, a.salida_json, exacto=not a.f32)
         print(json.dumps({k: round(v, 4) for k, v in t.items()}))
     return 0
-
-
-def plano_flags():
-    return ("--aa-gauss", "0.45", "--ss", "2", "--opacidad-grupo")

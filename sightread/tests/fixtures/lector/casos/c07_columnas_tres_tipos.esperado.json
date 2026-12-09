@@ -2,11 +2,11 @@
  "caso": "c07_columnas_tres_tipos",
  "version_formato": 1,
  "descripcion": "Columnas tipo 3 (lineal y con escalon constSeg), tipo 2 (trayectoria de 3 llaves) y tipo 0 (dos secuencias de exposicion).",
- "origen": "paridad",
+ "origen": "convencion",
  "origen_por_bloque": {
   "grafo": "regla",
   "atributos": "regla",
-  "evaluacion": "paridad",
+  "evaluacion": "convencion",
   "medicion": "harmony"
  },
  "medicion": {
@@ -503,11 +503,11 @@
     ],
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    },
    "Top/Dibujo_A": {
@@ -552,12 +552,12 @@
     ],
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
      "dibujo": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    }
   },
@@ -586,11 +586,11 @@
     "matriz": null,
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    },
    "Top/Dibujo_A": {
@@ -618,12 +618,12 @@
     "matriz": null,
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
      "dibujo": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    }
   },
@@ -652,11 +652,11 @@
     "matriz": null,
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    },
    "Top/Dibujo_A": {
@@ -690,12 +690,12 @@
     "matriz": null,
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
      "dibujo": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    }
   }

@@ -2,11 +2,11 @@
  "caso": "c20_grupo_apagado_anidado",
  "version_formato": 1,
  "descripcion": "Cuatro READ (escala 0,25, cada uno en su casilla): control fuera de grupos; Grupo_Ext_Off (apagado) con Grupo_Int_On dentro; Grupo_Ext_On con Grupo_Int_Off (apagado) dentro; Grupo_Ext_On2 con Grupo_Int_On2 (ambos encendidos).",
- "origen": "paridad",
+ "origen": "convencion",
  "origen_por_bloque": {
   "grafo": "regla",
   "atributos": "regla",
-  "evaluacion": "paridad",
+  "evaluacion": "convencion",
   "medicion": "harmony"
  },
  "medicion": {
@@ -537,12 +537,12 @@
     "matriz": null,
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
      "dibujo": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    },
    "Top/Grupo_Ext_Off/Grupo_Int_On/Dibujo_A": {
@@ -576,12 +576,12 @@
     "matriz": null,
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
      "dibujo": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    },
    "Top/Grupo_Ext_On/Grupo_Int_Off/Dibujo_B": {
@@ -615,12 +615,12 @@
     "matriz": null,
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
      "dibujo": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    },
    "Top/Grupo_Ext_On2/Grupo_Int_On2/Dibujo_C": {
@@ -654,12 +654,12 @@
     "matriz": null,
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
      "dibujo": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    }
   }

@@ -1,15 +1,22 @@
 [package]
 name = "pegcraft-gpu"
-version = "0.0.1"
+version = "0.1.0"
 edition = "2021"
-# SPIKE (11-11-2026): rasterizado por GPU (vello 0.10 sobre wgpu 29, las versiones de otro proyecto).
-# Cargo.lock copiado de otro proyecto (solo lectura) para resolver --offline contra la cache de cargo.
+description = "Rasterizado por GPU (vello sobre wgpu) del contrato scene_ir"
+# Paso 5 (30-11-2026): consume `pegcraft-scene-ir` (modelo, validacion y rasterizador CPU de referencia) en vez de duplicar su lectura.
+# Miembro del workspace de crates/ (un solo Cargo.lock).
+
+[lib]
+name = "pegcraft_gpu"
+
+[[bin]]
+name = "pegcraft-gpu"
+path = "src/main.rs"
 
 [dependencies]
-vello = { version = "0.10", features = ["bump_estimate"] }
+pegcraft-scene-ir = { path = "../pegcraft-scene-ir" }
+# debug_layers: sin el no hay forma de saber si vello agoto su memoria dinamica (la textura queda en blanco sin error)
+vello = { version = "0.10", features = ["bump_estimate", "debug_layers"] }
 pollster = "0.3"
 png = "0.18"
 serde_json = "1"
-roxmltree = "0.21"
-
-[workspace]

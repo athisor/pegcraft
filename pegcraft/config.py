@@ -10,7 +10,7 @@ def _buscar_exe() -> Path:
     """`PEGCRAFT_EXE`; si no, el binario del repo (cargo build --release) y, en el paquete portable, `app\\bin\\pegcraft-render.exe`."""
     if os.environ.get("PEGCRAFT_EXE"):
         return Path(os.environ["PEGCRAFT_EXE"])
-    repo = RAIZ / "crates" / "pegcraft-render" / "target" / "release" / NOMBRE_EXE
+    repo = RAIZ / "crates" / "target" / "release" / NOMBRE_EXE
     paquete = RAIZ / "bin" / NOMBRE_EXE
     return paquete if (not repo.exists() and paquete.exists()) else repo
 EXE = _buscar_exe()

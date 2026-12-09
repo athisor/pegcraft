@@ -29,7 +29,7 @@ def versiones() -> dict:
 
 def depurar(categoria: str, clave: str, sensibles) -> str:
     """Clave segura para compartir."""
-    from ..bake.apilado import TIPOS_MODELADOS
+    from ..bake2.constantes import TIPOS_MODELADOS
     t = str(clave)
     if categoria in _LIBRES:
         t = _RX_COMILLAS.sub("<texto>", t)

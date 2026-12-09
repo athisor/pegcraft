@@ -1,0 +1,692 @@
+{
+ "regla": "BL07",
+ "version_harmony": "24.0.2",
+ "resolucion": "1920x1080",
+ "convencion": "alfa 8 bits; sigma en px del render; error = max y rms de |alfa_modelo - alfa_Harmony| * 255 sobre el recorte x 330..1590, y 150..930; el modelo es el gaussiano discreto r = ceil(3 sigma), sin renormalizar, aplicado al alfa de la MISMA cadena sin desenfoque",
+ "ley": {
+  "k<=40": "sigma = 0.9872 k",
+  "k>=41": "sigma = 0.9873 k - 1.166",
+  "k_de_la_perilla": "floor(2.7 * perilla * S * W/1920)"
+ },
+ "casos_isotropicos": [
+  {
+   "id": "iso_k12",
+   "fuente": "barra: contorno de un rectangulo engrosado (alfa pico 0,698, meseta 79 px) centrada, 1920x1080, sin PEG; GAUSSIANBLUR con Truck_Factor N y Blurriness = (k+0,5)/2,7",
+   "k": 12,
+   "sigma_medido_px": 11.816,
+   "sigma_ley_px": 11.85,
+   "tolerancia_sigma_px": 0.25,
+   "masa_alfa_rel": 1.0006,
+   "tolerancia_masa": 0.003,
+   "error_imagen_max_rms_8bit_con_sigma_medido": [
+    1.63,
+    0.12
+   ],
+   "tolerancia_error": "max <= 3,5; rms <= 0,3 al aplicar sigma_ley con nucleo gaussiano r = ceil(3 sigma)"
+  },
+  {
+   "id": "iso_k21",
+   "fuente": "barra: contorno de un rectangulo engrosado (alfa pico 0,698, meseta 79 px) centrada, 1920x1080, sin PEG; GAUSSIANBLUR con Truck_Factor N y Blurriness = (k+0,5)/2,7",
+   "k": 21,
+   "sigma_medido_px": 20.661,
+   "sigma_ley_px": 20.73,
+   "tolerancia_sigma_px": 0.25,
+   "masa_alfa_rel": 1.0005,
+   "tolerancia_masa": 0.003,
+   "error_imagen_max_rms_8bit_con_sigma_medido": [
+    1.24,
+    0.11
+   ],
+   "tolerancia_error": "max <= 3,5; rms <= 0,3 al aplicar sigma_ley con nucleo gaussiano r = ceil(3 sigma)"
+  },
+  {
+   "id": "iso_k25",
+   "fuente": "barra: contorno de un rectangulo engrosado (alfa pico 0,698, meseta 79 px) centrada, 1920x1080, sin PEG; GAUSSIANBLUR con Truck_Factor N y Blurriness = (k+0,5)/2,7",
+   "k": 25,
+   "sigma_medido_px": 24.622,
+   "sigma_ley_px": 24.68,
+   "tolerancia_sigma_px": 0.25,
+   "masa_alfa_rel": 1.0004,
+   "tolerancia_masa": 0.003,
+   "error_imagen_max_rms_8bit_con_sigma_medido": [
+    1.55,
+    0.14
+   ],
+   "tolerancia_error": "max <= 3,5; rms <= 0,3 al aplicar sigma_ley con nucleo gaussiano r = ceil(3 sigma)"
+  },
+  {
+   "id": "iso_k30",
+   "fuente": "barra: contorno de un rectangulo engrosado (alfa pico 0,698, meseta 79 px) centrada, 1920x1080, sin PEG; GAUSSIANBLUR con Truck_Factor N y Blurriness = (k+0,5)/2,7",
+   "k": 30,
+   "sigma_medido_px": 29.628,
+   "sigma_ley_px": 29.62,
+   "tolerancia_sigma_px": 0.25,
+   "masa_alfa_rel": 1.0004,
+   "tolerancia_masa": 0.003,
+   "error_imagen_max_rms_8bit_con_sigma_medido": [
+    1.45,
+    0.16
+   ],
+   "tolerancia_error": "max <= 3,5; rms <= 0,3 al aplicar sigma_ley con nucleo gaussiano r = ceil(3 sigma)"
+  },
+  {
+   "id": "iso_k40",
+   "fuente": "barra: contorno de un rectangulo engrosado (alfa pico 0,698, meseta 79 px) centrada, 1920x1080, sin PEG; GAUSSIANBLUR con Truck_Factor N y Blurriness = (k+0,5)/2,7",
+   "k": 40,
+   "sigma_medido_px": 39.521,
+   "sigma_ley_px": 39.49,
+   "tolerancia_sigma_px": 0.25,
+   "masa_alfa_rel": 1.0002,
+   "tolerancia_masa": 0.003,
+   "error_imagen_max_rms_8bit_con_sigma_medido": [
+    2.27,
+    0.22
+   ],
+   "tolerancia_error": "max <= 3,5; rms <= 0,3 al aplicar sigma_ley con nucleo gaussiano r = ceil(3 sigma)"
+  },
+  {
+   "id": "iso_k41",
+   "fuente": "barra: contorno de un rectangulo engrosado (alfa pico 0,698, meseta 79 px) centrada, 1920x1080, sin PEG; GAUSSIANBLUR con Truck_Factor N y Blurriness = (k+0,5)/2,7",
+   "k": 41,
+   "sigma_medido_px": 39.521,
+   "sigma_ley_px": 39.31,
+   "tolerancia_sigma_px": 0.25,
+   "masa_alfa_rel": 1.0002,
+   "tolerancia_masa": 0.003,
+   "error_imagen_max_rms_8bit_con_sigma_medido": [
+    2.23,
+    0.26
+   ],
+   "tolerancia_error": "max <= 3,5; rms <= 0,3 al aplicar sigma_ley con nucleo gaussiano r = ceil(3 sigma)"
+  },
+  {
+   "id": "iso_k43",
+   "fuente": "barra: contorno de un rectangulo engrosado (alfa pico 0,698, meseta 79 px) centrada, 1920x1080, sin PEG; GAUSSIANBLUR con Truck_Factor N y Blurriness = (k+0,5)/2,7",
+   "k": 43,
+   "sigma_medido_px": 41.457,
+   "sigma_ley_px": 41.29,
+   "tolerancia_sigma_px": 0.25,
+   "masa_alfa_rel": 1.0001,
+   "tolerancia_masa": 0.003,
+   "error_imagen_max_rms_8bit_con_sigma_medido": [
+    2.31,
+    0.23
+   ],
+   "tolerancia_error": "max <= 3,5; rms <= 0,3 al aplicar sigma_ley con nucleo gaussiano r = ceil(3 sigma)"
+  },
+  {
+   "id": "iso_k50",
+   "fuente": "barra: contorno de un rectangulo engrosado (alfa pico 0,698, meseta 79 px) centrada, 1920x1080, sin PEG; GAUSSIANBLUR con Truck_Factor N y Blurriness = (k+0,5)/2,7",
+   "k": 50,
+   "sigma_medido_px": 48.224,
+   "sigma_ley_px": 48.2,
+   "tolerancia_sigma_px": 0.25,
+   "masa_alfa_rel": 1.0,
+   "tolerancia_masa": 0.003,
+   "error_imagen_max_rms_8bit_con_sigma_medido": [
+    1.59,
+    0.21
+   ],
+   "tolerancia_error": "max <= 3,5; rms <= 0,3 al aplicar sigma_ley con nucleo gaussiano r = ceil(3 sigma)"
+  },
+  {
+   "id": "iso_k60",
+   "fuente": "barra: contorno de un rectangulo engrosado (alfa pico 0,698, meseta 79 px) centrada, 1920x1080, sin PEG; GAUSSIANBLUR con Truck_Factor N y Blurriness = (k+0,5)/2,7",
+   "k": 60,
+   "sigma_medido_px": 57.983,
+   "sigma_ley_px": 58.07,
+   "tolerancia_sigma_px": 0.25,
+   "masa_alfa_rel": 0.9997,
+   "tolerancia_masa": 0.003,
+   "error_imagen_max_rms_8bit_con_sigma_medido": [
+    0.91,
+    0.17
+   ],
+   "tolerancia_error": "max <= 3,5; rms <= 0,3 al aplicar sigma_ley con nucleo gaussiano r = ceil(3 sigma)"
+  },
+  {
+   "id": "iso_k81",
+   "fuente": "barra: contorno de un rectangulo engrosado (alfa pico 0,698, meseta 79 px) centrada, 1920x1080, sin PEG; GAUSSIANBLUR con Truck_Factor N y Blurriness = (k+0,5)/2,7",
+   "k": 81,
+   "sigma_medido_px": 78.772,
+   "sigma_ley_px": 78.81,
+   "tolerancia_sigma_px": 0.25,
+   "masa_alfa_rel": 0.9991,
+   "tolerancia_masa": 0.003,
+   "error_imagen_max_rms_8bit_con_sigma_medido": [
+    0.96,
+    0.2
+   ],
+   "tolerancia_error": "max <= 3,5; rms <= 0,3 al aplicar sigma_ley con nucleo gaussiano r = ceil(3 sigma)"
+  },
+  {
+   "id": "iso_k100",
+   "fuente": "barra: contorno de un rectangulo engrosado (alfa pico 0,698, meseta 79 px) centrada, 1920x1080, sin PEG; GAUSSIANBLUR con Truck_Factor N y Blurriness = (k+0,5)/2,7",
+   "k": 100,
+   "sigma_medido_px": 97.688,
+   "sigma_ley_px": 97.56,
+   "tolerancia_sigma_px": 0.25,
+   "masa_alfa_rel": 0.9982,
+   "tolerancia_masa": 0.003,
+   "error_imagen_max_rms_8bit_con_sigma_medido": [
+    0.86,
+    0.23
+   ],
+   "tolerancia_error": "max <= 3,5; rms <= 0,3 al aplicar sigma_ley con nucleo gaussiano r = ceil(3 sigma)"
+  }
+ ],
+ "casos_direccionales": [
+  {
+   "id": "d_h20v8",
+   "opciones": {
+    "Directional": "Y",
+    "Horizontal": 20,
+    "Vertical": 8,
+    "Angle": 0,
+    "Truck_Factor": "N"
+   },
+   "sigma_x_ley": 52.15,
+   "sigma_y_ley": 20.73,
+   "tolerancia_sigma_rel": 0.015,
+   "error_imagen_max_rms_8bit_con_ley": [
+    1.42,
+    0.15
+   ],
+   "tolerancia_error": "max <= 3,5; rms <= 0,3"
+  },
+  {
+   "id": "d_h8v20",
+   "opciones": {
+    "Directional": "Y",
+    "Horizontal": 8,
+    "Vertical": 20,
+    "Angle": 0,
+    "Truck_Factor": "N"
+   },
+   "sigma_x_ley": 20.73,
+   "sigma_y_ley": 52.15,
+   "tolerancia_sigma_rel": 0.015,
+   "error_imagen_max_rms_8bit_con_ley": [
+    1.16,
+    0.14
+   ],
+   "tolerancia_error": "max <= 3,5; rms <= 0,3"
+  },
+  {
+   "id": "d_h30v5",
+   "opciones": {
+    "Directional": "Y",
+    "Horizontal": 30,
+    "Vertical": 5,
+    "Angle": 0,
+    "Truck_Factor": "N"
+   },
+   "sigma_x_ley": 78.81,
+   "sigma_y_ley": 12.83,
+   "tolerancia_sigma_rel": 0.015,
+   "error_imagen_max_rms_8bit_con_ley": [
+    1.48,
+    0.15
+   ],
+   "tolerancia_error": "max <= 3,5; rms <= 0,3"
+  },
+  {
+   "id": "d_h43v12",
+   "opciones": {
+    "Directional": "Y",
+    "Horizontal": 43,
+    "Vertical": 12,
+    "Angle": 0,
+    "Truck_Factor": "N"
+   },
+   "sigma_x_ley": 113.36,
+   "sigma_y_ley": 31.59,
+   "tolerancia_sigma_rel": 0.015,
+   "error_imagen_max_rms_8bit_con_ley": [
+    1.43,
+    0.21
+   ],
+   "tolerancia_error": "max <= 3,5; rms <= 0,3"
+  },
+  {
+   "id": "d_h60v20",
+   "opciones": {
+    "Directional": "Y",
+    "Horizontal": 60,
+    "Vertical": 20,
+    "Angle": 0,
+    "Truck_Factor": "N"
+   },
+   "sigma_x_ley": 158.78,
+   "sigma_y_ley": 52.15,
+   "tolerancia_sigma_rel": 0.015,
+   "error_imagen_max_rms_8bit_con_ley": [
+    0.93,
+    0.23
+   ],
+   "tolerancia_error": "max <= 3,5; rms <= 0,3"
+  },
+  {
+   "id": "d_h60v0",
+   "opciones": {
+    "Directional": "Y",
+    "Horizontal": 60,
+    "Vertical": 0,
+    "Angle": 0,
+    "Truck_Factor": "N"
+   },
+   "sigma_x_ley": 158.78,
+   "sigma_y_ley": 0.0,
+   "tolerancia_sigma_rel": 0.015,
+   "error_imagen_max_rms_8bit_con_ley": [
+    1.06,
+    0.19
+   ],
+   "tolerancia_error": "max <= 3,5; rms <= 0,3"
+  },
+  {
+   "id": "bi_a0_h20v0",
+   "opciones": {
+    "Directional": "Y",
+    "Bidirectional": "N",
+    "Angle": 0,
+    "Horizontal": 20,
+    "Vertical": 0,
+    "Truck_Factor": "N"
+   },
+   "sigma_H_V_ley": [
+    52.15,
+    0.0
+   ],
+   "desplazamiento_centroide_px": [
+    40.9,
+    0.0
+   ],
+   "varianza_anadida_xx_yy_xy": [
+    911.6,
+    0.7,
+    -2.1
+   ],
+   "error_imagen_max_rms_8bit_con_modelo_orientado": [
+    1.88,
+    0.17
+   ],
+   "tolerancia_error": "max <= 3,6; rms <= 0,3",
+   "nota": "direccion +u = (cos a, sin a), x derecha, y abajo; unilateral solo si Bidirectional = N"
+  },
+  {
+   "id": "bi_a90_h20v0",
+   "opciones": {
+    "Directional": "Y",
+    "Bidirectional": "N",
+    "Angle": 90,
+    "Horizontal": 20,
+    "Vertical": 0,
+    "Truck_Factor": "N"
+   },
+   "sigma_H_V_ley": [
+    52.15,
+    0.0
+   ],
+   "desplazamiento_centroide_px": [
+    -0.0,
+    40.91
+   ],
+   "varianza_anadida_xx_yy_xy": [
+    -0.7,
+    913.1,
+    -2.1
+   ],
+   "error_imagen_max_rms_8bit_con_modelo_orientado": [
+    1.76,
+    0.17
+   ],
+   "tolerancia_error": "max <= 3,6; rms <= 0,3",
+   "nota": "direccion +u = (cos a, sin a), x derecha, y abajo; unilateral solo si Bidirectional = N"
+  },
+  {
+   "id": "bi_a180_h20v0",
+   "opciones": {
+    "Directional": "Y",
+    "Bidirectional": "N",
+    "Angle": 180,
+    "Horizontal": 20,
+    "Vertical": 0,
+    "Truck_Factor": "N"
+   },
+   "sigma_H_V_ley": [
+    52.15,
+    0.0
+   ],
+   "desplazamiento_centroide_px": [
+    -40.9,
+    0.0
+   ],
+   "varianza_anadida_xx_yy_xy": [
+    911.6,
+    0.7,
+    -2.4
+   ],
+   "error_imagen_max_rms_8bit_con_modelo_orientado": [
+    1.8,
+    0.16
+   ],
+   "tolerancia_error": "max <= 3,6; rms <= 0,3",
+   "nota": "direccion +u = (cos a, sin a), x derecha, y abajo; unilateral solo si Bidirectional = N"
+  },
+  {
+   "id": "bi_a270_h20v0",
+   "opciones": {
+    "Directional": "Y",
+    "Bidirectional": "N",
+    "Angle": 270,
+    "Horizontal": 20,
+    "Vertical": 0,
+    "Truck_Factor": "N"
+   },
+   "sigma_H_V_ley": [
+    52.15,
+    0.0
+   ],
+   "desplazamiento_centroide_px": [
+    0.0,
+    -40.9
+   ],
+   "varianza_anadida_xx_yy_xy": [
+    -1.3,
+    912.7,
+    -2.3
+   ],
+   "error_imagen_max_rms_8bit_con_modelo_orientado": [
+    1.74,
+    0.16
+   ],
+   "tolerancia_error": "max <= 3,6; rms <= 0,3",
+   "nota": "direccion +u = (cos a, sin a), x derecha, y abajo; unilateral solo si Bidirectional = N"
+  },
+  {
+   "id": "bi_a45_h20v0",
+   "opciones": {
+    "Directional": "Y",
+    "Bidirectional": "N",
+    "Angle": 45,
+    "Horizontal": 20,
+    "Vertical": 0,
+    "Truck_Factor": "N"
+   },
+   "sigma_H_V_ley": [
+    52.15,
+    0.0
+   ],
+   "desplazamiento_centroide_px": [
+    28.88,
+    28.88
+   ],
+   "varianza_anadida_xx_yy_xy": [
+    455.3,
+    457.6,
+    454.4
+   ],
+   "error_imagen_max_rms_8bit_con_modelo_orientado": [
+    3.44,
+    0.21
+   ],
+   "tolerancia_error": "max <= 3,6; rms <= 0,3",
+   "nota": "direccion +u = (cos a, sin a), x derecha, y abajo; unilateral solo si Bidirectional = N"
+  },
+  {
+   "id": "bi_a135_h20v0",
+   "opciones": {
+    "Directional": "Y",
+    "Bidirectional": "N",
+    "Angle": 135,
+    "Horizontal": 20,
+    "Vertical": 0,
+    "Truck_Factor": "N"
+   },
+   "sigma_H_V_ley": [
+    52.15,
+    0.0
+   ],
+   "desplazamiento_centroide_px": [
+    -28.89,
+    28.88
+   ],
+   "varianza_anadida_xx_yy_xy": [
+    456.6,
+    457.8,
+    -459.4
+   ],
+   "error_imagen_max_rms_8bit_con_modelo_orientado": [
+    3.46,
+    0.21
+   ],
+   "tolerancia_error": "max <= 3,6; rms <= 0,3",
+   "nota": "direccion +u = (cos a, sin a), x derecha, y abajo; unilateral solo si Bidirectional = N"
+  },
+  {
+   "id": "bi_a30_h20v0",
+   "opciones": {
+    "Directional": "Y",
+    "Bidirectional": "N",
+    "Angle": 30,
+    "Horizontal": 20,
+    "Vertical": 0,
+    "Truck_Factor": "N"
+   },
+   "sigma_H_V_ley": [
+    52.15,
+    0.0
+   ],
+   "desplazamiento_centroide_px": [
+    35.35,
+    20.41
+   ],
+   "varianza_anadida_xx_yy_xy": [
+    684.8,
+    229.4,
+    393.8
+   ],
+   "error_imagen_max_rms_8bit_con_modelo_orientado": [
+    3.52,
+    0.26
+   ],
+   "tolerancia_error": "max <= 3,6; rms <= 0,3",
+   "nota": "direccion +u = (cos a, sin a), x derecha, y abajo; unilateral solo si Bidirectional = N"
+  },
+  {
+   "id": "a180_h20v8",
+   "opciones": {
+    "Directional": "Y",
+    "Angle": 180,
+    "Horizontal": 20,
+    "Vertical": 8,
+    "Truck_Factor": "N"
+   },
+   "sigma_H_V_ley": [
+    52.15,
+    20.73
+   ],
+   "desplazamiento_centroide_px": [
+    -0.0,
+    0.0
+   ],
+   "varianza_anadida_xx_yy_xy": [
+    2595.5,
+    406.7,
+    -2.2
+   ],
+   "error_imagen_max_rms_8bit_con_modelo_orientado": [
+    1.42,
+    0.15
+   ],
+   "tolerancia_error": "max <= 3,6; rms <= 0,3",
+   "nota": "direccion +u = (cos a, sin a), x derecha, y abajo; unilateral solo si Bidirectional = N"
+  },
+  {
+   "id": "a30_h20v8",
+   "opciones": {
+    "Directional": "Y",
+    "Angle": 30,
+    "Horizontal": 20,
+    "Vertical": 8,
+    "Truck_Factor": "N"
+   },
+   "sigma_H_V_ley": [
+    52.15,
+    20.73
+   ],
+   "desplazamiento_centroide_px": [
+    0.0,
+    0.0
+   ],
+   "varianza_anadida_xx_yy_xy": [
+    2045.2,
+    952.4,
+    946.1
+   ],
+   "error_imagen_max_rms_8bit_con_modelo_orientado": [
+    1.6,
+    0.15
+   ],
+   "tolerancia_error": "max <= 3,6; rms <= 0,3",
+   "nota": "direccion +u = (cos a, sin a), x derecha, y abajo; unilateral solo si Bidirectional = N"
+  },
+  {
+   "id": "am45_h20v8",
+   "opciones": {
+    "Directional": "Y",
+    "Angle": -45,
+    "Horizontal": 20,
+    "Vertical": 8,
+    "Truck_Factor": "N"
+   },
+   "sigma_H_V_ley": [
+    52.15,
+    20.73
+   ],
+   "desplazamiento_centroide_px": [
+    -0.0,
+    0.0
+   ],
+   "varianza_anadida_xx_yy_xy": [
+    1497.6,
+    1499.9,
+    -1097.5
+   ],
+   "error_imagen_max_rms_8bit_con_modelo_orientado": [
+    1.68,
+    0.15
+   ],
+   "tolerancia_error": "max <= 3,6; rms <= 0,3",
+   "nota": "direccion +u = (cos a, sin a), x derecha, y abajo; unilateral solo si Bidirectional = N"
+  },
+  {
+   "id": "bi_a0_h20v8",
+   "opciones": {
+    "Directional": "Y",
+    "Bidirectional": "N",
+    "Angle": 0,
+    "Horizontal": 20,
+    "Vertical": 8,
+    "Truck_Factor": "N"
+   },
+   "sigma_H_V_ley": [
+    52.15,
+    20.73
+   ],
+   "desplazamiento_centroide_px": [
+    40.89,
+    0.0
+   ],
+   "varianza_anadida_xx_yy_xy": [
+    909.4,
+    408.1,
+    -2.2
+   ],
+   "error_imagen_max_rms_8bit_con_modelo_orientado": [
+    1.91,
+    0.17
+   ],
+   "tolerancia_error": "max <= 3,6; rms <= 0,3",
+   "nota": "direccion +u = (cos a, sin a), x derecha, y abajo; unilateral solo si Bidirectional = N"
+  },
+  {
+   "id": "bi_a45_h20v20",
+   "opciones": {
+    "Directional": "Y",
+    "Bidirectional": "N",
+    "Angle": 45,
+    "Horizontal": 20,
+    "Vertical": 20,
+    "Truck_Factor": "N"
+   },
+   "sigma_H_V_ley": [
+    52.15,
+    52.15
+   ],
+   "desplazamiento_centroide_px": [
+    28.87,
+    28.87
+   ],
+   "varianza_anadida_xx_yy_xy": [
+    1746.4,
+    1748.9,
+    -844.6
+   ],
+   "error_imagen_max_rms_8bit_con_modelo_orientado": [
+    1.73,
+    0.16
+   ],
+   "tolerancia_error": "max <= 3,6; rms <= 0,3",
+   "nota": "direccion +u = (cos a, sin a), x derecha, y abajo; unilateral solo si Bidirectional = N"
+  },
+  {
+   "id": "a45_h14v14",
+   "opciones": {
+    "Directional": "Y",
+    "Angle": 45,
+    "Horizontal": 14,
+    "Vertical": 14,
+    "Truck_Factor": "N"
+   },
+   "sigma_H_V_ley": [
+    36.53,
+    36.53
+   ],
+   "desplazamiento_centroide_px": [
+    -0.0,
+    0.0
+   ],
+   "varianza_anadida_xx_yy_xy": [
+    1256.4,
+    1257.8,
+    -2.1
+   ],
+   "error_imagen_max_rms_8bit_con_modelo_orientado": [
+    1.29,
+    0.13
+   ],
+   "tolerancia_error": "max <= 3,6; rms <= 0,3",
+   "nota": "direccion +u = (cos a, sin a), x derecha, y abajo; unilateral solo si Bidirectional = N"
+  }
+ ],
+ "casos_de_regresion_extra": [
+  {
+   "id": "meseta_40_41",
+   "esperado": "sigma(k=40) == sigma(k=41) = 39,521 px (+-0,05)"
+  },
+  {
+   "id": "truck_Y_igual_N",
+   "esperado": "Truck_Factor Y con READ de escala 0,3 y Blurriness 31, 37,1, 53,1, 74,2, 100 da la misma imagen que Truck N con k = 25, 30, 43, 60, 81 (sigma 23,56 / 28,77 / 42,00 / 57,98 / 78,78 por ajuste de error maximo; tolerancia 0,1 px)"
+  },
+  {
+   "id": "angle90_intercambia",
+   "esperado": "Angle 90 con (H, V) = (20, 8) es identico (diferencia maxima 0 / 255) a Angle 0 con (8, 20)"
+  },
+  {
+   "id": "bidireccional_N_sin_directional",
+   "esperado": "sin Directional = Y no cambia nada (BL01)"
+  }
+ ]
+}

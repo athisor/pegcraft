@@ -2,11 +2,11 @@
  "caso": "c10_peg_apagado",
  "version_formato": 1,
  "descripcion": "Peg_Apagado (apagado, z 0,5, escala x 2) en la cadena de un READ: la regla R7 cuenta su Z y su matriz.",
- "origen": "paridad",
+ "origen": "convencion",
  "origen_por_bloque": {
   "grafo": "regla",
   "atributos": "regla",
-  "evaluacion": "paridad",
+  "evaluacion": "convencion",
   "medicion": "harmony"
  },
  "medicion": {
@@ -358,10 +358,10 @@
      "posicion.y": 0.0,
      "posicion.z": 0.5
     },
-    "z": 0.5,
+    "z": 0.0,
     "matriz": [
      [
-      2.0,
+      1.0,
       0.0,
       0.0
      ],
@@ -373,11 +373,11 @@
     ],
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    },
    "Top/Peg_Hijo": {
@@ -401,10 +401,10 @@
      "posicion.y": 0.0,
      "posicion.z": 0.25
     },
-    "z": 0.75,
+    "z": 0.25,
     "matriz": [
      [
-      2.0,
+      1.0,
       0.0,
       0.0
      ],
@@ -416,11 +416,11 @@
     ],
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    },
    "Top/Dibujo_A": {
@@ -451,10 +451,10 @@
      "dibujo": "1",
      "ruta_relativa": "elements/Dibujo_A/Dibujo_A-1.tvg"
     },
-    "z": 0.75,
+    "z": 0.25,
     "matriz": [
      [
-      2.0,
+      1.0,
       0.0,
       0.0
      ],
@@ -466,12 +466,12 @@
     ],
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
      "dibujo": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    }
   },
@@ -496,10 +496,10 @@
      "posicion.y": 0.0,
      "posicion.z": 0.5
     },
-    "z": 0.5,
+    "z": 0.0,
     "matriz": [
      [
-      2.0,
+      1.0,
       0.0,
       0.0
      ],
@@ -511,11 +511,11 @@
     ],
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    },
    "Top/Peg_Hijo": {
@@ -539,10 +539,10 @@
      "posicion.y": 0.0,
      "posicion.z": 0.25
     },
-    "z": 0.75,
+    "z": 0.25,
     "matriz": [
      [
-      2.0,
+      1.0,
       0.0,
       0.0
      ],
@@ -554,11 +554,11 @@
     ],
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    },
    "Top/Dibujo_A": {
@@ -589,10 +589,10 @@
      "dibujo": "1",
      "ruta_relativa": "elements/Dibujo_A/Dibujo_A-1.tvg"
     },
-    "z": 0.75,
+    "z": 0.25,
     "matriz": [
      [
-      2.0,
+      1.0,
       0.0,
       0.0
      ],
@@ -604,12 +604,12 @@
     ],
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
      "dibujo": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    }
   }

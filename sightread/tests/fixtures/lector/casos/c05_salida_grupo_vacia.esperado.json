@@ -2,11 +2,11 @@
  "caso": "c05_salida_grupo_vacia",
  "version_formato": 1,
  "descripcion": "Grupo_1 con dos salidas; la salida 1 del MULTIPORT_OUT no tiene cable interior (salida vacia) y el composite la recibe.",
- "origen": "paridad",
+ "origen": "convencion",
  "origen_por_bloque": {
   "grafo": "regla",
   "atributos": "regla",
-  "evaluacion": "paridad",
+  "evaluacion": "convencion",
   "medicion": "harmony"
  },
  "medicion": {
@@ -229,12 +229,12 @@
     ],
     "origen": {
      "apagado": "regla",
-     "apagado_efectivo": "paridad",
-     "cadena": "paridad",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
      "canales": "regla",
      "dibujo": "regla",
-     "z": "paridad",
-     "matriz": "paridad"
+     "z": "regla",
+     "matriz": "regla"
     }
    }
   }

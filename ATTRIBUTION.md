@@ -1,6 +1,6 @@
 # Atribución
 
-pegcraft es un proyecto independiente; su núcleo de sala limpia es `sightread/` (ver [NOTICE](NOTICE)). Durante el diseño se consultó la familia
+pegcraft es un proyecto independiente, hecho con el método de sala limpia de `sightread/` (ver [NOTICE](NOTICE) y la auditoría del Paso 7, [`docs/informes/paso-7-auditoria.md`](docs/informes/paso-7-auditoria.md)). Durante el diseño se consultó la familia
 de aplicaciones y bibliotecas de código abierto **ArtCraft** (organización de GitHub `storytold`). Este archivo registra,
 **por separado para cada paquete**, qué se (1) *usó como dependencia*, (2) *solo se observó* como referencia de diseño,
 (3) *se copió o adaptó* y (4) *se extendió o modificó*, y qué *no se usó en absoluto*.
@@ -16,9 +16,9 @@ pegcraft no usa los nombres ArtCraft, AniCraft, VectorCraft, EffectCraft, FilmCr
 
 | Paquete | Dependencia | Solo observado | Copiado / adaptado | Extendido |
 |---|---|---|---|---|
-| craft-ui / craft-libs | **sí** (git, rev fijo) | ejemplo de docking | sin código [M] | no |
-| forks de egui / winit (`storytold/egui`, `storytold/winit`) | **sí** (git `[patch]`, revs fijos) | – | el bloque `[patch]`, copiado del manifiesto de FilmCraft [M] | no |
-| FilmCraft | no | lectura adelantada, shuttle, notas de composición | bloque `[patch]` + una línea de comentario; `Cargo.lock` sembrado [M] | no |
+| craft-ui / craft-libs | **no desde el Paso 6** (retirada; antes git con rev fijo) | ejemplo de docking | sin código [M] | no |
+| forks de egui / winit (`storytold/egui`, `storytold/winit`) | **no desde el Paso 6** (el `[patch]` se quitó) | – | el bloque `[patch]` se copió del manifiesto de FilmCraft y **ya no existe** [M] | no |
+| FilmCraft | no | lectura adelantada, shuttle, notas de composición | nada vigente: el bloque `[patch]` y su comentario se retiraron del repositorio (Paso 6); el `Cargo.lock` se generó desde cero [M] | no |
 | AniCraft | no | rasterizador, trazos, recortes/máscaras, UI de línea de tiempo y escenario | **nada** [M] | no |
 | VectorCraft | no | uso de `vello_cpu`, trazos de ancho variable, pruebas doradas | nada [N: no se comparó código] | no |
 | EffectCraft | no | máscaras tiny-skia/kurbo, track matte, keyframes, dock | nada [M en dock y panel kit; N en el panel de capas] | no |
@@ -27,8 +27,10 @@ pegcraft no usa los nombres ArtCraft, AniCraft, VectorCraft, EffectCraft, FilmCr
 
 ## craft-ui y craft-libs  (`storytold/craft-libs`)
 
+**Estado actual (30-11-2026, Paso 6): ya no es dependencia de ningún crate del workspace.** La interfaz nueva (`pegcraft-ui-shell`) usa `egui_dock` (MIT, crates.io) para el acoplado de paneles. `pegcraft-viewer-craft`, único usuario de `craft-ui`, se retiró el 30-11-2026 (decisión D10); lo que sigue describe su historia.
+
 1. **Dependencia [M].** `craft-ui` desde `https://github.com/storytold/craft-libs`, fijado en la revisión
-   `6e03f65bf45181db77ba6229716e6624db9eb25b`, características `serde` y `system_fonts` (ver `crates/pegcraft-viewer-craft/Cargo.toml`).
+   `6e03f65bf45181db77ba6229716e6624db9eb25b`, características `serde` y `system_fonts` (ver `crates/pegcraft-viewer-craft/Cargo.toml`; los forks, en `crates/Cargo.toml`).
    Se usa para el docking (`craft_ui::docking`, `craft_ui::layout`) y la pila de fuentes (`craft_ui::fonts`). Licencia: MIT OR Apache-2.0.
    Vienen con él crates transitivos de craft-libs (por ejemplo de i18n y fuentes) [I]. La API es inestable (v0.1.0) y solo se obtiene por git.
 2. **Observado [M].** `crates/ui/examples/docking_native.rs`: la idea de un `enum` de paneles más un `Layout<Panel>` dibujado por una implementación de `DockContent`.
@@ -38,7 +40,9 @@ pegcraft no usa los nombres ArtCraft, AniCraft, VectorCraft, EffectCraft, FilmCr
 
 ## Forks de egui y winit  (`storytold/egui`, `storytold/winit`)
 
-1. **Dependencia [M].** Mediante `[patch.crates-io]` en `crates/pegcraft-viewer-craft/Cargo.toml`: `storytold/egui` en `6d518fc799681571963842f95b55a6b68431b15a`
+**Estado actual (30-11-2026, Paso 6): ya no son dependencia.** `crates/Cargo.toml` no tiene `[patch]` y `Cargo.lock` no contiene fuentes git; egui y eframe vienen de crates.io. Lo que sigue describe la historia del visor heredado.
+
+1. **Dependencia [M].** Mediante `[patch.crates-io]` en `crates/Cargo.toml` (raíz del workspace): `storytold/egui` en `6d518fc799681571963842f95b55a6b68431b15a`
    (egui, epaint, ecolor, emath, egui-winit, egui-wgpu, egui_glow, egui_extras, egui_kittest y otros) y `storytold/winit` en
    `a517b3846ee8457d84ee4975110bfda6797c44dc`. Licencias: MIT OR Apache-2.0 (fork de egui) y Apache-2.0 (fork de winit, según detecta GitHub) [M].
    La característica `default_fonts` de egui trae sus fuentes incluidas, con sus propias licencias (OFL / Ubuntu Font Licence) [I]; este repositorio no las redistribuye.
@@ -52,11 +56,11 @@ Riesgo: las revisiones solo viven en GitHub; conviene `cargo vendor` antes de de
 1. **Dependencia.** Ningún crate de FilmCraft es dependencia [M].
 2. **Observado [I].** Documentación y cabeceras: un lector con lectura adelantada y un control shuttle en el crate de UI, y un compositor CPU en f32 premultiplicado de luz lineal.
    La comparación de código de `play_ahead.rs` y `shuttle.rs` contra `main.rs` no halló líneas comunes [M].
-3. **Copiado/adaptado [M].** `crates/pegcraft-viewer-craft/Cargo.toml`:
+3. **Copiado/adaptado [M].** `crates/Cargo.toml` (antes `crates/pegcraft-viewer-craft/Cargo.toml`):
    - el bloque `[patch.crates-io]` (unas 20 entradas git con revisiones fijas) y la línea de comentario que lo precede, tomados del `Cargo.toml` raíz de FilmCraft.
      11 de las 19 líneas normalizadas de ese manifiesto son idénticas a líneas de FilmCraft. Son datos de configuración, pero están copiados.
      Licencia de origen: MIT OR Apache-2.0. Se añadió un aviso de procedencia al inicio del archivo de destino.
-   - `crates/pegcraft-viewer-craft/Cargo.lock` se sembró con el `Cargo.lock` de FilmCraft (el comentario del manifiesto lo dice; 331 de sus 342 pares paquete/versión aparecen también en el lock de FilmCraft) [M]. Son datos generados y no admiten cabecera.
+   - `Cargo.lock`: ya no se copia de FilmCraft. Se sembró con el suyo hasta el 30-11-2026; ese día se descartó y el workspace `crates/` tiene un único `Cargo.lock` generado desde cero con `cargo generate-lockfile`. El bloque `[patch]` sigue copiado y vive ahora en `crates/Cargo.toml` (compilar sin forks falla: `craft-ui` exige la API de los forks de egui).
 4. **Extendido.** El manifiesto se redujo a las dependencias que el visor necesita.
 
 ## AniCraft  (`storytold/anicraft`)
@@ -108,17 +112,39 @@ Riesgo: las revisiones solo viven en GitHub; conviene `cargo vendor` antes de de
 
 ## Archivos que adaptan código propio de pegcraft
 
-No es material de ArtCraft; se listan porque sus cabeceras dicen «adaptación»: `crates/pegcraft-viewer*/src/render.rs` adapta `crates/pegcraft-render/src/main.rs` (mismo repositorio, copias idénticas byte a byte en los dos visores),
-y `crates/pegcraft-gpu/src/main.rs` copia la lógica de lectura de escenas de `pegcraft-render`.
+No es material de ArtCraft; se listan porque sus cabeceras dicen «adaptación» (ambos archivos se retiraron el 30-11-2026): `crates/pegcraft-viewer-craft/src/render.rs` adaptaba `crates/pegcraft-render/src/main.rs` (mismo repositorio; no es copia byte a byte: 741 a 758 líneas de `diff`). El spike `pegcraft-viewer`, que tenía otro `render.rs`, se retiró el 30-11-2026 [M],
+y `crates/pegcraft-gpu/src/legacy.rs` (modo heredado `escena.json`, antes `main.rs`; retirado con el visor el 30-11-2026) copiaba la lógica de lectura de escenas de `pegcraft-render`. El modo `scene_ir` de `pegcraft-gpu` (`src/ir.rs`, 30-11-2026) no copia nada: usa el modelo, la validación y el rasterizador CPU de `pegcraft-scene-ir` como dependencia de crate.
 
 ## No usado
 
 - El nombre **ArtCraft**, su wordmark y logos, el ícono de la app AniCraft y todo lo de `docs/brand/`: son marcas y **no** están cubiertas por las licencias de código abierto; aquí no se usan ni se distribuyen.
-- Fuentes y conjuntos de íconos (Lucide, Feather, fuentes Ubuntu / Noto, `egui-phosphor`): no se incluye ninguno. Los íconos del visor se dibujan en código (`iconos.rs`).
+- Fuentes y conjuntos de íconos de terceros (Lucide, Feather, Noto, `egui-phosphor`): no se incluye ninguno. Los íconos de la interfaz nueva son dibujos propios (`crates/pegcraft-ui-shell/iconos/svg/`, con `manifiesto.json` y `ATRIBUCION.md`); las fuentes de texto son las que trae `egui` con `default_fonts` (ver abajo).
 - Documentos de muestra, corpus XFL, fixtures de prueba, imágenes doradas, presets, shaders y otros recursos de cualquier app ArtCraft.
 - Cualquier código de Adobe, Toon Boom u otros productos comerciales (ver NOTICE).
 
 ## Bibliotecas de terceros (no ArtCraft)
 
-Rust: `kurbo`, `tiny-skia`, `roxmltree`, `serde_json`, `png`, `pollster`, `rfd`, `vello`/`wgpu`, `egui`/`eframe`; Python: `numpy`, `Pillow`, `safetensors`, entre otras.
+Rust: `kurbo`, `tiny-skia`, `roxmltree`, `serde_json`, `png`, `pollster`, `rfd`, `vello`/`wgpu`, `egui`/`eframe`; Python: `numpy`, `Pillow`, `safetensors`, `scipy`, `fontTools`, entre otras.
 Cada una conserva su propia licencia (ver los manifiestos y los archivos lock). Los textos de licencia no se reverificaron para este archivo **[N]**.
+
+## Interfaz de estudio desacoplada (`pegcraft-ui-*`, Paso 6, 30-11-2026)
+
+Crates propios: `pegcraft-ui-contract`, `pegcraft-ui-mock`, `pegcraft-ui-shell`, `pegcraft-ui-ir` y `pegcraft-ui-app`, todos `MIT OR Apache-2.0`. Dependencias nuevas, todas de crates.io con `Cargo.lock` generado desde cero y sin `[patch]`:
+
+| crate | versión | licencia | uso |
+|---|---|---|---|
+| `egui`, `eframe` | 0.37 | `MIT OR Apache-2.0` | interfaz inmediata y ventana nativa (`glow`) |
+| `egui_dock` | 0.22 | `MIT` | pestañas, divisores, ventanas flotantes y menú `+` |
+| `roxmltree` | 0.21 | `MIT OR Apache-2.0` | solo lee el XML de los SVG propios de los iconos |
+| `png` | 0.18 | `MIT OR Apache-2.0` | escribe las capturas `--screenshot` |
+| `serde`, `serde_json` | 1 | `MIT OR Apache-2.0` | contrato y manifiesto de iconos |
+
+La resolución completa del shell, la app y el backend de `scene_ir` (119 paquetes, medida con `cargo metadata`) solo contiene licencias MIT, Apache-2.0, BSD, Zlib, ISC, Unicode, Unlicense y 0BSD, más dos excepciones que conviene saber:
+`self_cell` (`Apache-2.0 OR GPL-2.0-only`: se toma la opción Apache-2.0) y las **fuentes de texto** que `egui` incluye con `default_fonts` (`epaint_default_fonts`: `(MIT OR Apache-2.0) AND OFL-1.1 AND Ubuntu-font-1.0`), licencias libres de fuentes que no figuran en la lista de D5.
+No se copió código de ningún crate de ArtCraft; el docking es `egui_dock`, no `craft-ui`.
+
+## Lo consultado y las reglas del formato (Paso 7, 30-11-2026)
+
+Lo que se consultó de la familia ArtCraft (arriba) es diseño de aplicaciones y de rasterizado, de código abierto y con licencia permisiva; según este archivo nada de ello se copió y ninguna regla del formato de Harmony sale de allí:
+cada regla del lector y del horneador cita su fuente (observación de archivos propios o medición en Harmony con escenas sintéticas) en `sightread/docs/PROCEDENCIA.md` y en `docs/informes/paso-7-auditoria.md`.
+La herramienta `tools/sincronizar_sightread.py` copia `sightread/` en una sola dirección desde su repositorio; `tools/mutar.py` solo aplica y restaura pruebas de mutación: ninguna de las dos trae código de terceros.

@@ -23,6 +23,7 @@ llave de velocity; varias llaves de igual valor máximo/mínimo; velocity antes 
 """
 from __future__ import annotations
 
+import copy
 import math
 import xml.etree.ElementTree as ET
 from bisect import bisect_right
@@ -70,21 +71,64 @@ def _hermite(p0, p1, m0, m1, u):
 class Curva:
     """Polilínea de la trayectoria (n >= 2 puntos) con longitud de arco acumulada en espacio de matriz. `uso` = (useVeloX, useVeloY, useVeloZ) como bool."""
 
-    def __init__(self, P, tcb, metricas: Metricas, uso=(True, True, True), nseg: int = NSEG):
+    def __init__(self, P, tcb, metricas: Metricas, uso=(True, True, True), nseg: int = NSEG, memo: dict | None = None):
         W_tan = [metricas.KX, metricas.KY, metricas.KZ]
         W_arc = [w if u else 0.0 for w, u in zip(W_tan, uso)]
         self.P, self.n, self.nseg = P, len(P), nseg
         self.sal, self.ent = _tangentes(P, tcb, W_tan)
         self.ss, self.pts = [], []
-        s, prev = 0.0, None
+        ss_add, pts_add = self.ss.append, self.pts.append
+        # Mismas operaciones y mismo orden que `_hermite` + `_largo(_sub(q, prev), W_arc)`, sin las llamadas ni las listas intermedias;
+        # los coeficientes dependen solo de u = j/nseg, así que se calculan una vez por curva.
+        coef = []
+        for j in range(nseg + 1):
+            u = j / nseg
+            u2, u3 = u * u, u * u * u
+            coef.append((2 * u3 - 3 * u2 + 1, u3 - 2 * u2 + u, -2 * u3 + 3 * u2, u3 - u2))
+        w0, w1, w2 = W_arc
+        sqrt = math.sqrt
+        s = 0.0
+        px = py = pz = None
         for k in range(self.n - 1):
-            for j in range(nseg + (1 if k == self.n - 2 else 0)):
-                q = _hermite(P[k], P[k + 1], self.sal[k], self.ent[k + 1], j / nseg)
-                if prev is not None:
-                    s += _largo(_sub(q, prev), W_arc)
-                self.ss.append(s)
-                self.pts.append(q)
-                prev = q
+            # Los nseg+1 puntos de un tramo y las longitudes de sus nseg pasos internos dependen solo de (P[k], P[k+1], sal[k], ent[k+1]) y de los pesos:
+            # con `memo` se calculan una vez por tramo distinto (en escenas reales ~80 % de los tramos se repiten: los quietos entre llaves iguales).
+            # La clave usa repr para no confundir -0.0 con 0.0. Solo el paso de unión con el tramo anterior se calcula con el punto previo real.
+            clave = None
+            tramo = None
+            if memo is not None:
+                clave = ("t", nseg, w0, w1, w2, repr((P[k], P[k + 1], self.sal[k], self.ent[k + 1])))
+                tramo = memo.get(clave)
+            if tramo is None:
+                a0, a1, a2 = P[k]
+                b0, b1, b2 = P[k + 1]
+                m0, m1, m2 = self.sal[k]
+                n0, n1, n2 = self.ent[k + 1]
+                qs, ds = [], [0.0]
+                qx0 = qy0 = qz0 = None
+                for j in range(nseg + 1):
+                    h00, h10, h01, h11 = coef[j]
+                    qx = h00 * a0 + h10 * m0 + h01 * b0 + h11 * n0
+                    qy = h00 * a1 + h10 * m1 + h01 * b1 + h11 * n1
+                    qz = h00 * a2 + h10 * m2 + h01 * b2 + h11 * n2
+                    if qx0 is not None:
+                        ds.append(sqrt(((qx - qx0) * w0) ** 2 + ((qy - qy0) * w1) ** 2 + ((qz - qz0) * w2) ** 2))
+                    qs.append([qx, qy, qz])
+                    qx0, qy0, qz0 = qx, qy, qz
+                tramo = (qs, ds)
+                if clave is not None:
+                    memo[clave] = tramo
+            qs, ds = tramo
+            cnt = nseg + (1 if k == self.n - 2 else 0)
+            q = qs[0]
+            if px is not None:
+                s += sqrt(((q[0] - px) * w0) ** 2 + ((q[1] - py) * w1) ** 2 + ((q[2] - pz) * w2) ** 2)
+            ss_add(s)
+            pts_add(q)
+            for j in range(1, cnt):
+                s += ds[j]
+                ss_add(s)
+                pts_add(qs[j])
+            px, py, pz = qs[cnt - 1]
         self.L = s
 
     def arco_punto(self, i: int) -> float:
@@ -112,8 +156,11 @@ class Curva:
 class ColTrayectoria3D(Columna):
     """Columna tipo 2 con `path3D`. `posicion(f)` -> (x, y, z) en campos; `velocidad` = columna `velocity` como ColFuncion (None si no existe)."""
 
-    def __init__(self, nombre: str, tipo: int, elem: ET.Element, metricas: Metricas | None = None):
+    def __init__(self, nombre: str, tipo: int, elem: ET.Element, metricas: Metricas | None = None, memo: dict | None = None):
+        """`memo` (opcional): dict compartido por las columnas de una escena; ver `ColFuncion`. Las trayectorias con los mismos puntos, tcb, métricas y
+        `useVelo*` comparten la polilínea calculada (que nadie modifica después de construirla); el resultado es idéntico al de calcularla cada vez."""
         super().__init__(nombre, tipo, elem)
+        self._memo = memo
         self.metricas = metricas or Metricas()
         self.velocidad: ColFuncion | None = None
         self.P: list[list[float]] = []
@@ -156,17 +203,31 @@ class ColTrayectoria3D(Columna):
         self.locks = sorted(locks)                    # por cuadro (estable): la última llave es la de mayor cuadro
         ve = el.find("velocity")
         if ve is not None:
-            self.velocidad = ColFuncion(self.nombre + "/velocity", 3, ve, modo="velocidad")
+            self.velocidad = ColFuncion(self.nombre + "/velocity", 3, ve, modo="velocidad", memo=self._memo)
             for a in self.velocidad.avisos:
                 self.aviso("velocity: " + a)
         if len(self.P) >= 2:
-            self.curva = Curva(self.P, self.tcb, self.metricas, uso)
+            self.curva = self._curva(uso)
             if self.curva.L <= 0.0:
                 self.aviso("longitud total nula: la posición es el primer punto")
         elif len(self.P) == 1:
             self.aviso("trayectoria de un solo punto: posición constante")
         else:
             self.aviso("trayectoria sin puntos: (0, 0, 0)")
+
+    def _curva(self, uso) -> Curva:
+        if self._memo is None:
+            return Curva(self.P, self.tcb, self.metricas, uso)
+        m = self.metricas
+        clave = ("c", repr((self.P, self.tcb, m.KX, m.KY, m.KZ, uso)))     # repr distingue -0.0 de 0.0; claves iguales dan la misma polilínea
+        c = self._memo.get(clave)
+        if c is None:
+            c = self._memo[clave] = Curva(self.P, self.tcb, self.metricas, uso, memo=self._memo)
+        if c.P is self.P:
+            return c
+        c = copy.copy(c)                                                    # propia solo la lista P; sal, ent, ss y pts se comparten
+        c.P = self.P
+        return c
 
     @seguro((0.0, 0.0, 0.0))
     def posicion(self, f: float) -> tuple[float, float, float]:

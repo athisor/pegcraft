@@ -1,0 +1,78 @@
+{
+  "scene_ir": 1,
+  "canvas": { "width": 128, "height": 96, "background": "#000000" },
+  "layers": [
+    {
+      "type": "shape",
+      "id": "cielo",
+      "geometry": { "rect": { "x": 0, "y": 0, "width": 128, "height": 96 } },
+      "fill": {
+        "paint": {
+          "type": "linear", "x1": 0, "y1": 0, "x2": 0, "y2": 96,
+          "stops": [ { "offset": 0, "color": "#1a3a8a" }, { "offset": 1, "color": "#a0c8ff" } ]
+        }
+      }
+    },
+    {
+      "type": "shape",
+      "id": "sol",
+      "geometry": { "ellipse": { "cx": 96, "cy": 24, "rx": 12, "ry": 12 } },
+      "fill": {
+        "paint": {
+          "type": "radial", "cx": 96, "cy": 24, "r": 12,
+          "stops": [ { "offset": 0, "color": "#fff2b0" }, { "offset": 1, "color": "#ff8000" } ]
+        }
+      }
+    },
+    {
+      "type": "group",
+      "id": "brillo",
+      "blend": "add",
+      "opacity": 0.8,
+      "blur": 3,
+      "children": [
+        {
+          "type": "shape",
+          "geometry": { "ellipse": { "cx": 96, "cy": 24, "rx": 24, "ry": 24 } },
+          "fill": {
+            "paint": {
+              "type": "radial", "cx": 96, "cy": 24, "r": 24,
+              "stops": [ { "offset": 0, "color": "#ffcc66ff" }, { "offset": 1, "color": "#ffcc6600" } ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "id": "colina",
+      "opacity": 0.9,
+      "geometry": { "ellipse": { "cx": 40, "cy": 90, "rx": 60, "ry": 25 } },
+      "fill": { "paint": { "type": "solid", "color": "#102010" } },
+      "mattes": [
+        {
+          "mode": "inside",
+          "source": {
+            "type": "shape",
+            "geometry": { "rect": { "x": 0, "y": 0, "width": 64, "height": 96 } },
+            "fill": { "paint": { "type": "solid", "color": "#000000" } }
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "id": "sombra",
+      "blend": "multiply",
+      "transform": [1, 0, 0, 1, 8, 4],
+      "children": [
+        {
+          "type": "shape",
+          "geometry": { "path": "M 10 60 L 30 60 L 20 40 Z" },
+          "fill": { "paint": { "type": "solid", "color": "#8080a0" }, "rule": "nonzero" },
+          "stroke": { "paint": { "type": "solid", "color": "#ffffff" }, "width": 2, "cap": "round", "join": "round" }
+        }
+      ]
+    }
+  ]
+}

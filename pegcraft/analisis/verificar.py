@@ -59,7 +59,7 @@ def _sospechoso(texto: str, barra_ok: bool = False) -> str | None:
 
 
 def _tokens(sensibles) -> list[str]:
-    from ..bake.apilado import TIPOS_MODELADOS
+    from ..bake2.constantes import TIPOS_MODELADOS
     base = set(CATEGORIAS) | set(TIPOS_MODELADOS)
     return sorted({s for s in sensibles if len(s) >= 3 and not s.isdigit() and s not in base and s.lower() not in _ALTO}, key=len, reverse=True)
 

@@ -1,0 +1,670 @@
+{
+ "estado": "medido",
+ "origen": "harmony",
+ "version_harmony": "24.0.2 build 23443",
+ "fecha": "2026-11-30",
+ "metodo": "Escena creada por Harmony 24.0.2 (-batch) a partir de una copia de una escena vacia guardada por el usuario: el contenido (la red de nodos de `grafo`) se agrego con la API de scripting de Harmony, que escribe la escena; se le quito el bloque `metas` (guias vacias) para este repositorio. Lectura: node.getMatrix por nodo y render a PNG con alfa de 1920x1080 en el cuadro 1 (60 px por campo en x, 45 en y)",
+ "cadenas": {
+  "e": "control: PEG -> READ",
+  "cuerpo": "solo el cuerpo (READ del DC), deformado",
+  "cab_k": "solo la cabeza: DC -> Kinematic -> PEG -> READ",
+  "cab_k_ap": "como cab_k con el Kinematic apagado",
+  "cab_sin_k": "cabeza: DC -> PEG -> READ, sin Kinematic",
+  "cab_k_reposo": "cab_k con el Offset en reposo (offset.x=1), Curve deformada"
+ },
+ "render": {
+  "e": {
+   "sha256": "826b4e23e498c7c99dfe843c7f6099991b9f3e4ef87ef8f9c786548bce7c6af5",
+   "tam": [
+    1920,
+    1080
+   ],
+   "px_opacos": 6414,
+   "caja": [
+    789,
+    278,
+    1251,
+    624
+   ],
+   "activo": {
+    "R_e": true,
+    "P_e": true
+   },
+   "px_distintos_del_control": 0
+  },
+  "cuerpo": {
+   "sha256": "8b0ffa91e01e924ca96a7b8b99563e00783e5622478b89613672559037d3a4bd",
+   "tam": [
+    1920,
+    1080
+   ],
+   "px_opacos": 7426,
+   "caja": [
+    969,
+    278,
+    1473,
+    624
+   ],
+   "activo": {
+    "R_cuerpo": true,
+    "P_cuerpo": true,
+    "O_cuerpo": true,
+    "C_cuerpo": true,
+    "DC_cuerpo": true,
+    "K_cuerpo": true,
+    "Ph_cuerpo": true
+   },
+   "px_distintos_del_control": 10365
+  },
+  "cab_k": {
+   "sha256": "f9048e36d933bd2cf1ddfe710b7efc7973002d0711cfb373c7dff37c44bb3ca0",
+   "tam": [
+    1920,
+    1080
+   ],
+   "px_opacos": 6414,
+   "caja": [
+    1149,
+    278,
+    1611,
+    624
+   ],
+   "activo": {
+    "Rh_cab_k": true,
+    "P_cab_k": true,
+    "O_cab_k": true,
+    "C_cab_k": true,
+    "DC_cab_k": true,
+    "K_cab_k": true,
+    "Ph_cab_k": true
+   },
+   "px_distintos_del_control": 12578
+  },
+  "cab_k_ap": {
+   "sha256": "8b0ffa91e01e924ca96a7b8b99563e00783e5622478b89613672559037d3a4bd",
+   "tam": [
+    1920,
+    1080
+   ],
+   "px_opacos": 7426,
+   "caja": [
+    969,
+    278,
+    1473,
+    624
+   ],
+   "activo": {
+    "Rh_cab_k_ap": true,
+    "P_cab_k_ap": true,
+    "O_cab_k_ap": true,
+    "C_cab_k_ap": true,
+    "DC_cab_k_ap": true,
+    "K_cab_k_ap": false,
+    "Ph_cab_k_ap": true
+   },
+   "px_distintos_del_control": 10365
+  },
+  "cab_sin_k": {
+   "sha256": "8b0ffa91e01e924ca96a7b8b99563e00783e5622478b89613672559037d3a4bd",
+   "tam": [
+    1920,
+    1080
+   ],
+   "px_opacos": 7426,
+   "caja": [
+    969,
+    278,
+    1473,
+    624
+   ],
+   "activo": {
+    "Rh_cab_sin_k": true,
+    "P_cab_sin_k": true,
+    "O_cab_sin_k": true,
+    "C_cab_sin_k": true,
+    "DC_cab_sin_k": true,
+    "Ph_cab_sin_k": true
+   },
+   "px_distintos_del_control": 10365
+  },
+  "cab_k_reposo": {
+   "sha256": "4286afe580c2957629e94ab2760664027c0026030ba4e25afceb5c4b4f5f73f0",
+   "tam": [
+    1920,
+    1080
+   ],
+   "px_opacos": 6414,
+   "caja": [
+    969,
+    278,
+    1431,
+    624
+   ],
+   "activo": {
+    "Rh_cab_k_reposo": true,
+    "P_cab_k_reposo": true,
+    "O_cab_k_reposo": true,
+    "C_cab_k_reposo": true,
+    "DC_cab_k_reposo": true,
+    "K_cab_k_reposo": true,
+    "Ph_cab_k_reposo": true
+   },
+   "px_distintos_del_control": 9698
+  }
+ },
+ "matriz_READ": {
+  "e": {
+   "R": {
+    "m16": [
+     1,
+     0,
+     0,
+     0.2222222222222222,
+     0,
+     1,
+     0,
+     0.08333333333333333,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "tx_campos": 2.0
+   }
+  },
+  "cuerpo": {
+   "R": {
+    "m16": [
+     1,
+     0,
+     0,
+     0.2222222222222222,
+     0,
+     1,
+     0,
+     0.08333333333333333,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "tx_campos": 2.0
+   }
+  },
+  "cab_k": {
+   "Rh": {
+    "m16": [
+     1,
+     0,
+     0,
+     0.888888888888889,
+     0,
+     1,
+     0,
+     0.08333333333333333,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "tx_campos": 8.0
+   }
+  },
+  "cab_k_ap": {
+   "Rh": {
+    "m16": [
+     1,
+     0,
+     0,
+     0.2222222222222222,
+     0,
+     1,
+     0,
+     0.08333333333333333,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "tx_campos": 2.0
+   }
+  },
+  "cab_sin_k": {
+   "Rh": {
+    "m16": [
+     1,
+     0,
+     0,
+     0.2222222222222222,
+     0,
+     1,
+     0,
+     0.08333333333333333,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "tx_campos": 2.0
+   }
+  },
+  "cab_k_reposo": {
+   "Rh": {
+    "m16": [
+     1,
+     0,
+     0,
+     0.5555555555555557,
+     0,
+     1,
+     0,
+     0.08333333333333333,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "tx_campos": 5.0
+   }
+  }
+ },
+ "px_por_campo": "60 en x (1920x1080, 4:3)",
+ "grafo": {
+  "nodos": [
+   {
+    "n": "P_e",
+    "t": "PEG",
+    "a": {
+     "POSITION.X": 2,
+     "POSITION.Y": 1
+    }
+   },
+   {
+    "n": "P_cuerpo",
+    "t": "PEG",
+    "a": {
+     "POSITION.X": 2,
+     "POSITION.Y": 1
+    }
+   },
+   {
+    "n": "O_cuerpo",
+    "t": "OffsetModule",
+    "a": {
+     "offset.X": 4
+    }
+   },
+   {
+    "n": "C_cuerpo",
+    "t": "CurveModule",
+    "a": {
+     "offset.X": 9
+    }
+   },
+   {
+    "n": "DC_cuerpo",
+    "t": "DeformationCompositeModule",
+    "a": {}
+   },
+   {
+    "n": "K_cuerpo",
+    "t": "KinematicOutputModule",
+    "a": {}
+   },
+   {
+    "n": "Ph_cuerpo",
+    "t": "PEG",
+    "a": {}
+   },
+   {
+    "n": "P_cab_k",
+    "t": "PEG",
+    "a": {
+     "POSITION.X": 2,
+     "POSITION.Y": 1
+    }
+   },
+   {
+    "n": "O_cab_k",
+    "t": "OffsetModule",
+    "a": {
+     "offset.X": 4
+    }
+   },
+   {
+    "n": "C_cab_k",
+    "t": "CurveModule",
+    "a": {
+     "offset.X": 9
+    }
+   },
+   {
+    "n": "DC_cab_k",
+    "t": "DeformationCompositeModule",
+    "a": {}
+   },
+   {
+    "n": "K_cab_k",
+    "t": "KinematicOutputModule",
+    "a": {}
+   },
+   {
+    "n": "Ph_cab_k",
+    "t": "PEG",
+    "a": {}
+   },
+   {
+    "n": "P_cab_k_ap",
+    "t": "PEG",
+    "a": {
+     "POSITION.X": 2,
+     "POSITION.Y": 1
+    }
+   },
+   {
+    "n": "O_cab_k_ap",
+    "t": "OffsetModule",
+    "a": {
+     "offset.X": 4
+    }
+   },
+   {
+    "n": "C_cab_k_ap",
+    "t": "CurveModule",
+    "a": {
+     "offset.X": 9
+    }
+   },
+   {
+    "n": "DC_cab_k_ap",
+    "t": "DeformationCompositeModule",
+    "a": {}
+   },
+   {
+    "n": "K_cab_k_ap",
+    "t": "KinematicOutputModule",
+    "a": {}
+   },
+   {
+    "n": "Ph_cab_k_ap",
+    "t": "PEG",
+    "a": {}
+   },
+   {
+    "n": "P_cab_sin_k",
+    "t": "PEG",
+    "a": {
+     "POSITION.X": 2,
+     "POSITION.Y": 1
+    }
+   },
+   {
+    "n": "O_cab_sin_k",
+    "t": "OffsetModule",
+    "a": {
+     "offset.X": 4
+    }
+   },
+   {
+    "n": "C_cab_sin_k",
+    "t": "CurveModule",
+    "a": {
+     "offset.X": 9
+    }
+   },
+   {
+    "n": "DC_cab_sin_k",
+    "t": "DeformationCompositeModule",
+    "a": {}
+   },
+   {
+    "n": "Ph_cab_sin_k",
+    "t": "PEG",
+    "a": {}
+   },
+   {
+    "n": "P_cab_k_reposo",
+    "t": "PEG",
+    "a": {
+     "POSITION.X": 2,
+     "POSITION.Y": 1
+    }
+   },
+   {
+    "n": "O_cab_k_reposo",
+    "t": "OffsetModule",
+    "a": {
+     "offset.X": 1
+    }
+   },
+   {
+    "n": "C_cab_k_reposo",
+    "t": "CurveModule",
+    "a": {
+     "offset.X": 9
+    }
+   },
+   {
+    "n": "DC_cab_k_reposo",
+    "t": "DeformationCompositeModule",
+    "a": {}
+   },
+   {
+    "n": "K_cab_k_reposo",
+    "t": "KinematicOutputModule",
+    "a": {}
+   },
+   {
+    "n": "Ph_cab_k_reposo",
+    "t": "PEG",
+    "a": {}
+   }
+  ],
+  "enlaces": [
+   [
+    "P_e",
+    0,
+    "R_e",
+    0
+   ],
+   [
+    "P_cuerpo",
+    0,
+    "O_cuerpo",
+    0
+   ],
+   [
+    "O_cuerpo",
+    0,
+    "C_cuerpo",
+    0
+   ],
+   [
+    "C_cuerpo",
+    0,
+    "DC_cuerpo",
+    0
+   ],
+   [
+    "DC_cuerpo",
+    0,
+    "K_cuerpo",
+    0
+   ],
+   [
+    "K_cuerpo",
+    0,
+    "Ph_cuerpo",
+    0
+   ],
+   [
+    "DC_cuerpo",
+    0,
+    "R_cuerpo",
+    0
+   ],
+   [
+    "P_cab_k",
+    0,
+    "O_cab_k",
+    0
+   ],
+   [
+    "O_cab_k",
+    0,
+    "C_cab_k",
+    0
+   ],
+   [
+    "C_cab_k",
+    0,
+    "DC_cab_k",
+    0
+   ],
+   [
+    "DC_cab_k",
+    0,
+    "K_cab_k",
+    0
+   ],
+   [
+    "K_cab_k",
+    0,
+    "Ph_cab_k",
+    0
+   ],
+   [
+    "Ph_cab_k",
+    0,
+    "Rh_cab_k",
+    0
+   ],
+   [
+    "P_cab_k_ap",
+    0,
+    "O_cab_k_ap",
+    0
+   ],
+   [
+    "O_cab_k_ap",
+    0,
+    "C_cab_k_ap",
+    0
+   ],
+   [
+    "C_cab_k_ap",
+    0,
+    "DC_cab_k_ap",
+    0
+   ],
+   [
+    "DC_cab_k_ap",
+    0,
+    "K_cab_k_ap",
+    0
+   ],
+   [
+    "K_cab_k_ap",
+    0,
+    "Ph_cab_k_ap",
+    0
+   ],
+   [
+    "Ph_cab_k_ap",
+    0,
+    "Rh_cab_k_ap",
+    0
+   ],
+   [
+    "P_cab_sin_k",
+    0,
+    "O_cab_sin_k",
+    0
+   ],
+   [
+    "O_cab_sin_k",
+    0,
+    "C_cab_sin_k",
+    0
+   ],
+   [
+    "C_cab_sin_k",
+    0,
+    "DC_cab_sin_k",
+    0
+   ],
+   [
+    "DC_cab_sin_k",
+    0,
+    "Ph_cab_sin_k",
+    0
+   ],
+   [
+    "Ph_cab_sin_k",
+    0,
+    "Rh_cab_sin_k",
+    0
+   ],
+   [
+    "P_cab_k_reposo",
+    0,
+    "O_cab_k_reposo",
+    0
+   ],
+   [
+    "O_cab_k_reposo",
+    0,
+    "C_cab_k_reposo",
+    0
+   ],
+   [
+    "C_cab_k_reposo",
+    0,
+    "DC_cab_k_reposo",
+    0
+   ],
+   [
+    "DC_cab_k_reposo",
+    0,
+    "K_cab_k_reposo",
+    0
+   ],
+   [
+    "K_cab_k_reposo",
+    0,
+    "Ph_cab_k_reposo",
+    0
+   ],
+   [
+    "Ph_cab_k_reposo",
+    0,
+    "Rh_cab_k_reposo",
+    0
+   ]
+  ]
+ }
+}

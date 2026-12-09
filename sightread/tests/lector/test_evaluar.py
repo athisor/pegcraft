@@ -1,4 +1,4 @@
-"""Pruebas del Evaluador (modo de compatibilidad «paridad», por omisión) con escenas sintéticas mínimas.
+"""Pruebas del Evaluador (modo «harmony», el único) con escenas sintéticas mínimas: grafo, cadena, Z, matriz sin rotación ni sesgo, dibujo.
 
     python -I -m unittest discover -s tests/lector -p "test_evaluar*.py"
 """
@@ -85,7 +85,7 @@ class Canales(unittest.TestCase):
         self.assertEqual(ev.canales("Top/P1", 6)["columnas"], {"posicion.x": "Col_X"})
 
     def test_columna_sin_puntos_cae_al_val_del_atributo(self):
-        # A8-07: columna `<noFrames/>` (sin puntos) + val estatico: manda el val, no el 0 de la columna (plano E, plano I, plano M)
+        # A8-07: columna `<noFrames/>` (sin puntos) + val estatico: manda el val, no el 0 de la columna
         vacia = lambda n: f'<column type="3" name="{n}"><noFrames /><points version="2" /></column>'  # noqa: E731
         attrs = ('<scale><separate val="true" /><x col="ATV_E" val="1" /><y col="ATV_E" val="1" /></scale>'
                  '<rotation><separate val="false" /><anglez col="ATV_G" val="5.034" /></rotation>')
@@ -129,6 +129,64 @@ class Cadena(unittest.TestCase):
         cables = cable("P1", "Curva") + cable("Curva", "Pc") + cable("Pc", "P2") + cable("P2", "Hoja") + cable("Hoja", "Comp")
         ev = Evaluador(ESC.abrir_xml(xstage(nodos, cables)))
         self.assertEqual(ev.cadena("Top/Hoja"), ("Top/P2", "Top/P1"))
+        # R13: lo cruzado sin aplicar queda a la vista, del más cercano al más lejano
+        self.assertEqual(ev.cruzados("Top/Hoja"), (("Top/Pc", "PointConstraint2"), ("Top/Curva", "CurveModule")))
+        self.assertEqual(ev.cruzados("Top/P1"), ())
+
+    def test_cruzados_desconocido_si_estructura_no_y_corte(self):
+        g = grupo("G", [modulo("MULTIPORT_IN", "In"), modulo("BendyBoneModule", "Hueso"), modulo("MULTIPORT_OUT", "sin-nombre")],
+                  cable("In", "Hueso") + cable("Hueso", "sin-nombre"))
+        nodos = [peg("P0"), read("Otro"), modulo("TIPO_RARO", "Raro"), peg("P1"), g, read("Hoja"), modulo("COMPOSITE", "Comp")]
+        cables = (cable("P0", "Otro") + cable("Otro", "Raro") + cable("Raro", "P1") + cable("P1", "G") + cable("G", "Hoja")
+                  + cable("Hoja", "Comp"))
+        ev = Evaluador(ESC.abrir_xml(xstage(nodos, cables)))
+        # GROUP y MULTIPORT no cuentan; el tipo desconocido sí; el otro READ corta (P0 no se ve)
+        self.assertEqual(ev.cruzados("Top/Hoja"), (("Top/G/Hueso", "BendyBoneModule"), ("Top/Raro", "TIPO_RARO")))
+
+    def test_pc2_activo_segun_sus_dos_entradas(self):
+        # R14: actúa si el segmento entre los PIVOTES de sus dos entradas ya movidas difiere del de reposo (no si las matrices difieren); con active = 0, no.
+        # Con los pivotes en el mismo lugar el segmento de reposo mide cero y el nodo no actúa nunca (ver test_medido_sintetico.py::R14PointConstraint2).
+        def esc(pos_a, pos_b, active="100", piv_a=(1, 0), piv_b=(3, 1)):
+            nodos = [peg("A", pos=pos_a, piv=piv_a), peg("B", pos=pos_b, piv=piv_b),
+                     modulo("PointConstraint2", "Pc", f'<active val="{active}"/>'), read("Hoja"), modulo("COMPOSITE", "Comp")]
+            cables = cable("A", "Pc") + cable("B", "Pc", pi=1) + cable("Pc", "Hoja") + cable("Hoja", "Comp")
+            return Evaluador(ESC.abrir_xml(xstage(nodos, cables)))
+
+        quieto, movido, apagado = esc((1, 2, 0), (1, 2, 0)), esc((1, 2, 0), (1.5, 2, 0)), esc((1, 2, 0), (1.5, 2, 0), active="0")
+        sin_pivotes = esc((1, 2, 0), (1.5, 2, 0), piv_a=(0, 0), piv_b=(0, 0))
+        self.assertFalse(quieto.pc2_activo("Top/Pc", 1))          # las dos entradas se desplazaron igual: s = 1, sin giro: solo sigue a la primaria
+        self.assertTrue(movido.pc2_activo("Top/Pc", 1))
+        self.assertFalse(apagado.pc2_activo("Top/Pc", 1))
+        self.assertFalse(sin_pivotes.pc2_activo("Top/Pc", 1))
+        m = lambda ev: ev.nodos(1, solo_con_dibujo=False)[0]  # noqa: E731
+        self.assertEqual([any("R14" in a for a in m(ev)["avisos"]) for ev in (quieto, movido, apagado, sin_pivotes)], [False] * 4)
+        # la matriz de Harmony SI incluye el nodo: con la entrada 1 movida cambia; apagado o sin pivotes es la de la entrada 0 (R5)
+        self.assertNotAlmostEqual(m(movido)["matriz"][0][0], m(quieto)["matriz"][0][0], places=3)
+        cerca(self, m(apagado)["matriz"], m(quieto)["matriz"])
+        cerca(self, m(sin_pivotes)["matriz"], m(quieto)["matriz"])
+
+    def test_kinematic_output_avisa(self):
+        # R15: un READ que cuelga de un KinematicOutputModule lo avisa; el lector no lo aplica (matriz de R5; la de Harmony SI lo incluye: test_medido_sintetico.py::R15KinematicOutput)
+        nodos = [peg("P1", pos=(1, 0, 0)), modulo("CurveModule", "Curva"), modulo("KinematicOutputModule", "Kin"), read("Hoja"),
+                 modulo("COMPOSITE", "Comp")]
+        cables = cable("P1", "Curva") + cable("Curva", "Kin") + cable("Kin", "Hoja") + cable("Hoja", "Comp")
+        fila = Evaluador(ESC.abrir_xml(xstage(nodos, cables))).nodos(1, solo_con_dibujo=False)[0]
+        self.assertTrue(any("R15" in a for a in fila["avisos"]))
+        self.assertEqual(fila["matriz"][0][2], 1)
+
+    def test_deformadores_de_forma_y_sin_regla_avisan(self):
+        # R16: un solo aviso por READ con las curvas/offsets que cruza; R17: un tipo sin regla, uno por nodo; TransformationSwitch calla
+        nodos = [peg("P1", pos=(1, 0, 0)), modulo("OffsetModule", "Off"), modulo("CurveModule", "Curva"),
+                 modulo("DeformationCompositeModule", "DC"), modulo("TransformationSwitch", "TS"), read("Hoja"), modulo("COMPOSITE", "Comp")]
+        cables = (cable("P1", "Off") + cable("Off", "Curva") + cable("Curva", "DC") + cable("DC", "TS") + cable("TS", "Hoja")
+                  + cable("Hoja", "Comp"))
+        fila = Evaluador(ESC.abrir_xml(xstage(nodos, cables))).nodos(1, solo_con_dibujo=False)[0]
+        r16 = [a for a in fila["avisos"] if "R16" in a]
+        self.assertEqual(len(r16), 1)
+        self.assertIn("2 CurveModule/OffsetModule, el más cercano Top/Curva", r16[0])
+        self.assertEqual([a for a in fila["avisos"] if "R17" in a], ["DeformationCompositeModule sin regla, cruzado por el puerto 0: Top/DC (R17)"])
+        self.assertFalse(any("TransformationSwitch" in a for a in fila["avisos"]))
+        self.assertEqual(fila["matriz"][0][2], 1)                 # los avisos no tocan la matriz (R12)
 
     def test_cadena_a_traves_de_grupo(self):
         g = grupo("G", [modulo("MULTIPORT_IN", "In"), peg("Pg", pos=(5, 0, 0)), modulo("MULTIPORT_OUT", "sin-nombre")],
@@ -138,7 +196,7 @@ class Cadena(unittest.TestCase):
         ev = Evaluador(ESC.abrir_xml(xstage(nodos, cables)))
         self.assertEqual(ev.cadena("Top/Hoja"), ("Top/G/Pg", "Top/P1"))
         fila = ev.nodos(1)[0]
-        self.assertEqual(fila["matriz"][0][2], 5)
+        self.assertAlmostEqual(fila["matriz"][0][2], 5, places=12)
 
     def test_corte_en_read_termina_la_cadena(self):
         nodos = [peg("P0", pos=(7, 0, 9)), read("Otro"), peg("P1", pos=(1, 0, 2)), read("Hoja"), modulo("COMPOSITE", "Comp")]
@@ -164,33 +222,37 @@ class Cadena(unittest.TestCase):
 
 
 class MatrizYZ(unittest.TestCase):
-    def test_matriz_y_z_paridad(self):
-        e = ESC.abrir_xml(cadena_simple(peg("P1", pos=(1, 2, 2), rot=90), peg("P2", pos=(3, 0, 3), esc=(2, 2)),
-                                         r=read("Hoja", pos=(0, 0, 0.25))))
+    def test_matriz_y_z(self):
+        """Traslaciones y escala (sin rotación: la matriz con rotación y sesgo se prueba en test_evaluar_harmony.py, con la compensación del aspecto)."""
+        e = ESC.abrir_xml(cadena_simple(peg("P1", pos=(1, 2, 2)), peg("P2", pos=(3, 0, 3), esc=(2, 2)), r=read("Hoja", pos=(0, 0, 0.25))))
         f = Evaluador(e).nodos(1)[0]
-        # P1: T(1,2)·R90 ; P2: T(3,0)·S2 ; en campos, sin conversión de unidades
-        cerca(self, f["matriz"], [[0, -2, 1], [2, 0, 5]])
+        # P1: T(1,2) ; P2: T(3,0)·S2 ; en campos
+        cerca(self, f["matriz"], [[2, 0, 4], [0, 2, 2]], 1e-12)
         self.assertAlmostEqual(f["z"], 5.25)
         self.assertEqual(f["dibujo"], "1")
         self.assertEqual(f["padre"], None)
 
-    def test_peg_apagado_cuenta_en_paridad(self):
+    def test_peg_apagado_no_cuenta(self):
+        """A8-02: un PEG apagado es la identidad: no transforma ni suma su Z (el modo `paridad` que lo contaba se retiró)."""
         e = ESC.abrir_xml(cadena_simple(peg("P1", pos=(1, 0, 2), apagado=True), peg("P2", pos=(0, 1, 3))))
         f = Evaluador(e).nodos(1)[0]
-        self.assertAlmostEqual(f["z"], 5.0)                         # R7: apagados incluidos
-        cerca(self, f["matriz"], [[1, 0, 1], [0, 1, 1]])
+        self.assertAlmostEqual(f["z"], 3.0)
+        cerca(self, f["matriz"], [[1, 0, 0], [0, 1, 1]], 1e-12)
         self.assertTrue(f["dibujable"])
 
     def test_pivote(self):
-        e = ESC.abrir_xml(cadena_simple(peg("P1", rot=90, piv=(1, 0))))
+        e = ESC.abrir_xml(cadena_simple(peg("P1", esc=(2, 2), piv=(1, 0))))
         f = Evaluador(e).nodos(1)[0]
-        cerca(self, f["matriz"], [[0, -1, 1], [1, 0, -1]], 1e-12)       # T(piv)·R·T(-piv)
+        cerca(self, f["matriz"], [[2, 0, -1], [0, 2, 0]], 1e-12)       # T(piv)·S·T(-piv)
 
-    def test_sesgo_ignorado_con_aviso(self):
+    def test_sesgo_se_aplica_sin_aviso(self):
+        """A4-05: el sesgo entra en la matriz (el aviso «R4: no se considera» era del modo `paridad`, retirado)."""
         e = ESC.abrir_xml(cadena_simple(peg("P1", rot=0, sesgo=20)))
         f = Evaluador(e).nodos(1)[0]
-        cerca(self, f["matriz"], [[1, 0, 0], [0, 1, 0]])                # R4
-        self.assertTrue(any("sesgo" in a for a in f["avisos"]))
+        self.assertAlmostEqual(f["matriz"][0][0], 1.0, places=12)
+        self.assertAlmostEqual(f["matriz"][1][1], math.cos(math.radians(20)), places=12)
+        self.assertNotAlmostEqual(f["matriz"][0][1], 0.0, places=3)
+        self.assertFalse(any("sesgo" in a for a in f["avisos"]))
 
     def test_static_constraint(self):
         st = modulo("StaticConstraint", "Est", '<translate><x val="2" /><y val="3" /><z val="0.5" /></translate>'

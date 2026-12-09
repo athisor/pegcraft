@@ -1,20 +1,18 @@
 """Plano -> PNG por lotes con GPU (crates\\pegcraft-gpu, vello+wgpu) o CPU (pegcraft-render), y comparacion pixel a pixel.
 
-    python -m pegcraft.gpu.render_lote DIR_plano --frames 22:46 --out carpeta [--gpu|--cpu|--ambos] [--flags "--ss 2 --aa-gauss 0.45 --opacidad-grupo"]
-        [--sin-cache] [--lista-json]
+    python -m pegcraft.gpu.render_lote DIR_plano --frames 22:46 --out carpeta [--gpu|--cpu|--ambos]
 
-Reconstruye el escena.json de cada cuadro con Plano.cuadro(N) (0,5 ms) y lo manda al crate. GPU: UN proceso con el dispositivo abierto para todo el
-lote (resumen de tiempos por cuadro en <out>/gpu/resumen.json). CPU: un proceso pegcraft-render por cuadro. --ambos compara los PNG
-(<out>/comparacion.json: max dif, % px distintos, % px dif>24 por cuadro).
+Rearma el documento `scene_ir` 1.3 de cada cuadro con Plano.cuadro_ir(N) y lo dibuja con `scene-ir` (CPU: `pegcraft-render scene-ir`, un proceso por cuadro;
+GPU: `pegcraft-gpu scene-ir`, un proceso por cuadro; resumen de tiempos en <out>/gpu/resumen.json). Un plano del horneador anterior da `PlanoNoSoportado`.
+--ambos compara los PNG (<out>/comparacion.json: max dif, % px distintos, % px dif>24 por cuadro).
 """
-import argparse, json, subprocess, sys, time
+import argparse, json, os, subprocess, sys, time
 from pathlib import Path
 
 import numpy as np
 
 RAIZ = Path(__file__).resolve().parents[2]
-GPU_EXE = RAIZ / "crates" / "pegcraft-gpu" / "target" / "release" / "pegcraft-gpu" + (".exe" if sys.platform == "win32" else "")
-FLAGS = "--ss 2 --aa-gauss 0.45 --opacidad-grupo"
+GPU_EXE = Path(os.environ["PEGCRAFT_GPU_EXE"]) if os.environ.get("PEGCRAFT_GPU_EXE") else RAIZ / "crates" / "target" / "release" / ("pegcraft-gpu" + (".exe" if sys.platform == "win32" else ""))
 
 
 def rango(spec, frames):
@@ -27,39 +25,46 @@ def rango(spec, frames):
 
 
 def escribir_escenas(plano_dir, frames, destino):
+    """Escribe el `scene_ir` 1.3 de cada cuadro (un plano del horneador anterior da `PlanoNoSoportado`). `plano_dir`: la carpeta o un `Plano` ya abierto."""
     from ..compilar.plano import Plano
     t0 = time.perf_counter()
-    P = Plano(plano_dir)
+    P = plano_dir if isinstance(plano_dir, Plano) else Plano(plano_dir)
     fr = rango(frames, P.frames)
     destino = Path(destino); destino.mkdir(parents=True, exist_ok=True)
     rutas = []
     for n in fr:
         r = destino / f"f{n:04d}.json"
-        json.dump(P.cuadro(n), open(r, "w", encoding="utf-8"), ensure_ascii=False)
+        json.dump(P.cuadro_ir(n), open(r, "w", encoding="utf-8"), ensure_ascii=False)
         rutas.append(r)
     return rutas, time.perf_counter() - t0
 
 
-def render_gpu(escenas_dir, out, flags, sin_cache=False, extra=()):
+def render_gpu_ir(rutas, out, fallback_cpu=False):
+    """Planos v2: un `pegcraft-gpu scene-ir` por cuadro. Devuelve (resumen {pared_ms, cuadros_por_s, medio_ms, init_gpu_ms}, tiempo total)."""
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
-    cmd = [str(GPU_EXE), "--lote", str(escenas_dir), "--outdir", str(out), "--resumen", str(out / "resumen.json"), *flags.split(), *extra]
-    if sin_cache:
-        cmd.append("--sin-cache")
     t0 = time.perf_counter()
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    if r.returncode:
-        raise RuntimeError("pegcraft-gpu fallo: " + r.stderr[-400:])
-    return json.loads(r.stdout), time.perf_counter() - t0
+    ms = []
+    for r in rutas:
+        cmd = [str(GPU_EXE), "scene-ir", str(r), "--out", str(out / (r.stem + ".png"))] + (["--fallback-cpu"] if fallback_cpu else [])
+        p = subprocess.run(cmd, capture_output=True, text=True)
+        if p.returncode:
+            raise RuntimeError(f"pegcraft-gpu scene-ir fallo ({r.name}): " + p.stderr[-400:])
+        ms.append(float(json.loads(p.stdout)["ms"]["total"]))
+    tot = time.perf_counter() - t0
+    j = {"pared_ms": tot * 1000.0, "cuadros_por_s": len(rutas) / tot if tot else 0.0, "medio_ms": round(sum(ms) / len(ms), 3) if ms else 0.0, "init_gpu_ms": None}
+    (out / "resumen.json").write_text(json.dumps({"cuadros": [{"cuadro": r.stem, "ms": m} for r, m in zip(rutas, ms)], **j}, indent=1), encoding="utf-8")
+    return j, tot
 
 
-def render_cpu(rutas, out, flags):
+def render_cpu(rutas, out):
+    """Un `pegcraft-render scene-ir` por cuadro. Devuelve (tiempos por cuadro, tiempo total)."""
     from ..medir.render import EXE
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     t = []
     t0 = time.perf_counter()
     for r in rutas:
         t1 = time.perf_counter()
-        subprocess.run([str(EXE), str(r), "--out", str(out / (r.stem + ".png")), *flags.split()], check=True, capture_output=True)
+        subprocess.run([str(EXE), "scene-ir", str(r), "--out", str(out / (r.stem + ".png"))], check=True, capture_output=True)
         t.append(time.perf_counter() - t1)
     return t, time.perf_counter() - t0
 
@@ -81,17 +86,18 @@ def main(argv=None):
     ap.add_argument("plano"); ap.add_argument("--frames", default="todos"); ap.add_argument("--out", required=True)
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--gpu", action="store_true"); g.add_argument("--cpu", action="store_true"); g.add_argument("--ambos", action="store_true")
-    ap.add_argument("--flags", default=FLAGS); ap.add_argument("--sin-cache", action="store_true")
     a = ap.parse_args(argv)
     out = Path(a.out)
-    rutas, t_esc = escribir_escenas(a.plano, a.frames, out / "escenas")
+    from ..compilar.plano import Plano
+    P = Plano(a.plano)
+    rutas, t_esc = escribir_escenas(P, a.frames, out / "escenas")
     res = {"cuadros": len(rutas), "escenas_s": round(t_esc, 3)}
     nombres = [r.stem for r in rutas]
     if a.cpu or a.ambos:
-        t, tot = render_cpu(rutas, out / "cpu", a.flags)
+        t, tot = render_cpu(rutas, out / "cpu")
         res["cpu"] = {"total_s": round(tot, 2), "por_cuadro_s": round(tot / len(t), 3), "cuadros_por_s": round(len(t) / tot, 2)}
     if a.gpu or a.ambos or not a.cpu:
-        j, tot = render_gpu(out / "escenas", out / "gpu", a.flags, a.sin_cache)
+        j, tot = render_gpu_ir(rutas, out / "gpu")
         res["gpu"] = {"total_proceso_s": round(tot, 2), "pared_lote_s": round(j["pared_ms"] / 1000, 3), "cuadros_por_s": round(j["cuadros_por_s"], 2), "medio_ms": j["medio_ms"], "init_gpu_ms": j["init_gpu_ms"]}
     if a.ambos:
         f = comparar(out / "cpu", out / "gpu", nombres)

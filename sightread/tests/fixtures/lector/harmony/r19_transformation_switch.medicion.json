@@ -1,0 +1,313 @@
+{
+ "estado": "parcial",
+ "origen": "harmony",
+ "version_harmony": "24.0.2 build 23443",
+ "fecha": "2026-11-30",
+ "metodo": "Escena creada por Harmony 24.0.2 (-batch) a partir de una copia de una escena vacia guardada por el usuario: el contenido (la red de nodos de `grafo`) se agrego con la API de scripting de Harmony, que escribe la escena; se le quito el bloque `metas` (guias vacias) para este repositorio. Lectura: node.getMatrix por nodo y render a PNG con alfa de 1920x1080 en el cuadro 1 (60 px por campo en x, 45 en y)",
+ "resultados": {
+  "nota": "x0 de la caja del render: 789 = sin deformar; 969 = +180 (puerto 0); 1149 = +360 (puerto 1); 1329 = +540 (puerto 2); sin caja = no se dibuja",
+  "casos": {
+   "switch_encendido_f1": {
+    "dibujo_expuesto": "1",
+    "log": [],
+    "caja": [
+     969,
+     278,
+     1431,
+     624
+    ],
+    "px": 6414,
+    "TS_activo": true,
+    "matriz_tx_campos": 2.0
+   },
+   "switch_encendido_f2": {
+    "dibujo_expuesto": "2",
+    "log": [],
+    "caja": [
+     669,
+     323,
+     1131,
+     669
+    ],
+    "px": 6414,
+    "TS_activo": true,
+    "matriz_tx_campos": 0.0
+   },
+   "switch_encendido_f3": {
+    "dibujo_expuesto": "3",
+    "log": [],
+    "caja": [
+     669,
+     323,
+     1131,
+     669
+    ],
+    "px": 6414,
+    "TS_activo": true,
+    "matriz_tx_campos": 0.0
+   },
+   "switch_encendido_f4": {
+    "dibujo_expuesto": "1",
+    "log": [],
+    "caja": [
+     969,
+     278,
+     1431,
+     624
+    ],
+    "px": 6414,
+    "TS_activo": true,
+    "matriz_tx_campos": 2.0
+   },
+   "switch_apagado_f1": {
+    "dibujo_expuesto": "1",
+    "log": [
+     "setEnable fallo TS"
+    ],
+    "caja": [
+     969,
+     278,
+     1431,
+     624
+    ],
+    "px": 6414,
+    "TS_activo": false,
+    "matriz_tx_campos": 2.0
+   },
+   "switch_apagado_f2": {
+    "dibujo_expuesto": "2",
+    "log": [
+     "setEnable fallo TS"
+    ],
+    "caja": [
+     669,
+     323,
+     1131,
+     669
+    ],
+    "px": 6414,
+    "TS_activo": false,
+    "matriz_tx_campos": 0.0
+   },
+   "switch_apagado_f3": {
+    "dibujo_expuesto": "3",
+    "log": [
+     "setEnable fallo TS"
+    ],
+    "caja": [
+     669,
+     323,
+     1131,
+     669
+    ],
+    "px": 6414,
+    "TS_activo": false,
+    "matriz_tx_campos": 0.0
+   },
+   "switch_apagado_f4": {
+    "dibujo_expuesto": "1",
+    "log": [
+     "setEnable fallo TS"
+    ],
+    "caja": [
+     969,
+     278,
+     1431,
+     624
+    ],
+    "px": 6414,
+    "TS_activo": false,
+    "matriz_tx_campos": 2.0
+   }
+  }
+ },
+ "primera_prueba_con_PEG_en_los_puertos": {
+  "log": [
+   "setEnable fallo TS_ap"
+  ],
+  "lectura_x_campos_por_fotograma": {
+   "R_ts": {
+    "1": 2.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 2.0
+   },
+   "R_ts_ap": {
+    "1": 2.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 2.0
+   }
+  },
+  "interpretacion": "x=2 -> puerto 0 (PEG A); x=-3 -> puerto 1 (PEG B); x=5 -> puerto 2 (PEG C). Dibujo expuesto por fotograma: 1,2,3,1. Listas: transformation1='2;' (puerto 1), transformation2='3;' (puerto 2)."
+ },
+ "grafo": {
+  "nodos": [
+   {
+    "n": "P",
+    "t": "PEG",
+    "a": {
+     "POSITION.X": 2,
+     "POSITION.Y": 1
+    }
+   },
+   {
+    "n": "TS",
+    "t": "TransformationSwitch",
+    "a": {
+     "transformationnames.size": 2
+    }
+   },
+   {
+    "n": "O0",
+    "t": "OffsetModule",
+    "a": {
+     "offset.X": 4
+    }
+   },
+   {
+    "n": "C0",
+    "t": "CurveModule",
+    "a": {}
+   },
+   {
+    "n": "D0",
+    "t": "DeformationCompositeModule",
+    "a": {}
+   },
+   {
+    "n": "O1",
+    "t": "OffsetModule",
+    "a": {
+     "offset.X": 7
+    }
+   },
+   {
+    "n": "C1",
+    "t": "CurveModule",
+    "a": {}
+   },
+   {
+    "n": "D1",
+    "t": "DeformationCompositeModule",
+    "a": {}
+   },
+   {
+    "n": "O2",
+    "t": "OffsetModule",
+    "a": {
+     "offset.X": 10
+    }
+   },
+   {
+    "n": "C2",
+    "t": "CurveModule",
+    "a": {}
+   },
+   {
+    "n": "D2",
+    "t": "DeformationCompositeModule",
+    "a": {}
+   }
+  ],
+  "enlaces": [
+   [
+    "P",
+    0,
+    "O0",
+    0
+   ],
+   [
+    "O0",
+    0,
+    "C0",
+    0
+   ],
+   [
+    "C0",
+    0,
+    "D0",
+    0
+   ],
+   [
+    "D0",
+    0,
+    "TS",
+    0
+   ],
+   [
+    "P",
+    0,
+    "O1",
+    0
+   ],
+   [
+    "O1",
+    0,
+    "C1",
+    0
+   ],
+   [
+    "C1",
+    0,
+    "D1",
+    0
+   ],
+   [
+    "D1",
+    0,
+    "TS",
+    1
+   ],
+   [
+    "P",
+    0,
+    "O2",
+    0
+   ],
+   [
+    "O2",
+    0,
+    "C2",
+    0
+   ],
+   [
+    "C2",
+    0,
+    "D2",
+    0
+   ],
+   [
+    "D2",
+    0,
+    "TS",
+    2
+   ],
+   [
+    "TS",
+    0,
+    "R_ts",
+    0
+   ]
+  ],
+  "linkattr": [
+   [
+    "TS",
+    "Drawing.ELEMENT",
+    "Col_Dibujo"
+   ]
+  ],
+  "atributos_tardios": [
+   [
+    "TS",
+    "transformationnames.transformation1",
+    "2;"
+   ],
+   [
+    "TS",
+    "transformationnames.transformation2",
+    "3;"
+   ]
+  ]
+ }
+}

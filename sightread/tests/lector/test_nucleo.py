@@ -260,7 +260,7 @@ class TestResumen(Base):
         self.assertEqual(r["grupos"], [{"nodos": 3, "reads": 1, "ruta": "Top/Caja"},
                                        {"nodos": 1, "reads": 1, "ruta": "Top/Apagada"}])
         self.assertEqual((r["elementos"], r["columnas_de_dibujo"], r["fotogramas"]), (1, 1, 10))
-        self.assertEqual((r["apagados"], r["composites"], r["backdrops"]), (2, 2, 1))
+        self.assertEqual((r["apagados"], r["composites"], r["backdrops"]), (2, 1, 1))     # `composites` cuenta solo el tipo COMPOSITE (A2-03 retirada: ya no el de deformación)
         self.assertEqual(r["avisos"], [])
 
     def test_dibujos_de_reads(self):

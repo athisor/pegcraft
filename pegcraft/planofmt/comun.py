@@ -64,3 +64,14 @@ def desplegar(rs, f):
         if ini <= f < ini + n:
             return v
     return None
+
+
+def nombres_piezas(piezas):
+    """Nombre unico de cada pieza de un cuadro: `<id>@<puertos>` (con `#n` si se repite). Misma regla para el plano y para los tensores."""
+    vistos, out = {}, []
+    for p in piezas:
+        k = f"{p['id']}@{'.'.join(str(x) for x in p.get('puertos', []))}"
+        n = vistos.get(k, 0)
+        vistos[k] = n + 1
+        out.append(k if n == 0 else f"{k}#{n}")
+    return out

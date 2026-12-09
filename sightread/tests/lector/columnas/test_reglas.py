@@ -38,7 +38,7 @@ class TestFuncion(unittest.TestCase):
         self.assertEqual(c.valor(-5), 0.0)           # antes de la primera: constante
         self.assertEqual(c.valor(99), 10.0)          # después de la última: constante
 
-    def test_tramo_sin_manijas_en_ninguna_llave_es_recta_aunque_otro_tramo_curve(self):      # A8-04 (medido en plano J, cámara sin manijas)
+    def test_tramo_sin_manijas_en_ninguna_llave_es_recta_aunque_otro_tramo_curve(self):      # A8-04 (medido en cámara sin manijas)
         c = leer_columnas(escena(bez("A", "<pt x='1' y='0'/>", "<pt x='11' y='10'/>",
                                      "<pt x='21' y='0' lhx='-0.5' lhy='20'/>")))["A"]
         for f in range(1, 12):
@@ -115,6 +115,17 @@ class TestTrayectoria(unittest.TestCase):
         c = leer_columnas(escena(tray("T", self.P2, vel("<pt x='1' y='0' rhx='4'/>", "<pt x='10' y='1' lhx='-3'/>"))))["T"]
         self.assertTrue(any("fuera de [0,1]" in a for a in c.avisos))
         self.assertFalse(c.velocidad.exacto)
+
+    def test_velocity_fuera_de_rango_en_tramo_sostenido_no_avisa(self):
+        # CENSO-R2: la manija derecha del punto 1 cae en un tramo constSeg y la izquierda del punto 10 también: ninguna se evalúa
+        v = vel("<pt x='1' y='0' rhy='-1.78' constSeg='true'/>", "<pt x='10' y='1' lhy='4'/>")
+        a = leer_columnas(escena(tray("T", self.P2, v)))["T"]
+        self.assertFalse(any("fuera de [0,1]" in x for x in a.avisos))
+        self.assertTrue(a.velocidad.exacto)
+        # el valor no cambia respecto de la misma columna sin esas manijas
+        b = leer_columnas(escena(tray("T", self.P2, vel("<pt x='1' y='0' constSeg='true'/>", "<pt x='10' y='1'/>"))))["T"]
+        for f in (1, 3, 5.5, 9, 10, 12):
+            self.assertEqual(a.posicion(f), b.posicion(f))
 
     def test_metricas_de_la_escena(self):
         # La longitud depende de K: la misma trayectoria con otras métricas da otra fracción de la curva si los ejes pesan distinto

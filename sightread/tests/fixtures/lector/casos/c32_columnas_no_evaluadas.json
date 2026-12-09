@@ -1,0 +1,28 @@
+{
+ "nombre": "c32_columnas_no_evaluadas",
+ "descripcion": "C01 (trampa 1): el pivote de un PEG y los atributos del nodo CAMERA con columna. Harmony ignora la columna y usa el val; la escala, que SI se evalua por columna, es el control.",
+ "camara": "Camara_A",
+ "fotogramas": 2,
+ "evaluar": [1],
+ "elementos": [
+  {"id": 2, "nombre": "Dibujo_A", "carpeta": "Dibujo_A", "dibujos": ["1"]}
+ ],
+ "columnas": [
+  {"nombre": "Col_Dibujo", "tipo": 0, "elemento": 2, "secuencias": [{"cuadros": "1-2", "dibujo": "1"}]},
+  {"nombre": "Col_PivX", "tipo": 3, "puntos": [{"x": "1", "y": 4.0, "constSeg": false}, {"x": "2", "y": 4.0, "constSeg": false}]},
+  {"nombre": "Col_EscX", "tipo": 3, "puntos": [{"x": "1", "y": 0.5, "constSeg": false}, {"x": "2", "y": 0.5, "constSeg": false}]},
+  {"nombre": "Col_CamX", "tipo": 3, "puntos": [{"x": "1", "y": 2.0, "constSeg": false}, {"x": "2", "y": 2.0, "constSeg": false}]}
+ ],
+ "nodos": [
+  {"tipo": "PEG", "nombre": "Peg_A", "attrs": {"scale/x": {"val": 1, "col": "Col_EscX"}, "scale/y": 0.5, "pivot/x": {"val": 1, "col": "Col_PivX"}, "pivot/y": 1}},
+  {"tipo": "READ", "nombre": "Dibujo_A", "attrs": {"drawing/element": {"col": "Col_Dibujo"}}},
+  {"tipo": "CAMERA", "nombre": "Camara_A", "attrs": {"offset/x": {"val": 0.5, "defaultValue": 0, "col": "Col_CamX"}, "offset/y": {"val": 0, "defaultValue": 0}, "offset/z": {"val": 12, "defaultValue": 12}, "pivot/x": {"val": 0, "defaultValue": 0}, "pivot/y": {"val": 0, "defaultValue": 0}, "angle": {"val": 0, "defaultValue": 0}, "overrideSceneFov": false}},
+  {"tipo": "COMPOSITE", "nombre": "Composite"},
+  {"tipo": "DISPLAY", "nombre": "Pantalla"}
+ ],
+ "enlaces": [
+  {"origen": "Peg_A", "destino": "Dibujo_A"},
+  {"origen": "Dibujo_A", "destino": "Composite"},
+  {"origen": "Composite", "destino": "Pantalla"}
+ ]
+}

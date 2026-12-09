@@ -1,0 +1,835 @@
+{
+ "caso": "c31_read_metricas_ny30",
+ "version_formato": 1,
+ "descripcion": "C02: READ y PEG con escala, giro, pivote y offset en metricas no estandar; solo matrices. Control: el PEG no lleva el pivote implicito.",
+ "origen": "convencion",
+ "origen_por_bloque": {
+  "grafo": "regla",
+  "atributos": "regla",
+  "evaluacion": "convencion",
+  "medicion": "harmony"
+ },
+ "medicion": {
+  "estado": "medido",
+  "origen": "harmony",
+  "version_harmony": "Harmony Premium 24.0.2 build 23443 (-batch)",
+  "fecha": "2026-11-30",
+  "metodo": "Matrices (node.getMatrix) leidas en Harmony 24.0.2 -batch sobre una copia de una escena vacia creada por el usuario con el contenido del caso insertado por edicion del XML (regla C02, entrega del paso 3a).",
+  "metricas": [
+   4,
+   3,
+   24,
+   30,
+   12
+  ],
+  "pivote_implicito_x_campos": 2.4000000000000004,
+  "error_lectura": {
+   "matriz_campos_xy": 5.1e-06
+  },
+  "unidades": "matriz en campos: F = D^-1 M D con D = diag(KX,KY,KZ,1); m16 = lo que devuelve getMatrix (espacio de matriz, fila a fila)",
+  "nodos": {
+   "Top/R_esc": {
+    "tipo": "READ",
+    "fotogramas": {
+     "1": {
+      "matriz": [
+       [
+        0.5,
+        0.0,
+        1.2
+       ],
+       [
+        0.0,
+        0.5,
+        0.0
+       ]
+      ],
+      "z": 0.0,
+      "m16_espacio_de_matriz": [
+       0.5,
+       0,
+       0,
+       0.10666666666666665,
+       0,
+       0.5,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1
+      ]
+     }
+    }
+   },
+   "Top/R_rot": {
+    "tipo": "READ",
+    "fotogramas": {
+     "1": {
+      "matriz": [
+       [
+        0.866025404,
+        -0.375,
+        0.321539031
+       ],
+       [
+        0.666666667,
+        0.866025404,
+        -1.6
+       ]
+      ],
+      "z": 0.0,
+      "m16_espacio_de_matriz": [
+       0.8660254037844387,
+       -0.49999999999999994,
+       0,
+       0.028581247192653064,
+       0.49999999999999994,
+       0.8660254037844387,
+       0,
+       -0.10666666666666663,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1
+      ]
+     }
+    }
+   },
+   "Top/R_esc_piv": {
+    "tipo": "READ",
+    "fotogramas": {
+     "1": {
+      "matriz": [
+       [
+        0.5,
+        0.0,
+        1.7
+       ],
+       [
+        0.0,
+        0.5,
+        0.5
+       ]
+      ],
+      "z": 0.0,
+      "m16_espacio_de_matriz": [
+       0.5,
+       0,
+       0,
+       0.15111111111111108,
+       0,
+       0.5,
+       0,
+       0.03333333333333333,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1
+      ]
+     }
+    }
+   },
+   "Top/R_esc_off": {
+    "tipo": "READ",
+    "fotogramas": {
+     "1": {
+      "matriz": [
+       [
+        0.5,
+        0.0,
+        3.2
+       ],
+       [
+        0.0,
+        0.5,
+        1.0
+       ]
+      ],
+      "z": 0.0,
+      "m16_espacio_de_matriz": [
+       0.5,
+       0,
+       0,
+       0.28444444444444444,
+       0,
+       0.5,
+       0,
+       0.06666666666666667,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1
+      ]
+     }
+    }
+   },
+   "Top/R_sin": {
+    "tipo": "READ",
+    "fotogramas": {
+     "1": {
+      "matriz": [
+       [
+        1,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1,
+        0.0
+       ]
+      ],
+      "z": 0.0,
+      "m16_espacio_de_matriz": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1
+      ]
+     }
+    }
+   },
+   "Top/P_esc": {
+    "tipo": "PEG",
+    "fotogramas": {
+     "1": {
+      "matriz": [
+       [
+        0.5,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.5,
+        0.0
+       ]
+      ],
+      "z": 0.0,
+      "m16_espacio_de_matriz": [
+       0.5,
+       0,
+       0,
+       0,
+       0,
+       0.5,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1
+      ]
+     }
+    }
+   },
+   "Top/P_rot": {
+    "tipo": "PEG",
+    "fotogramas": {
+     "1": {
+      "matriz": [
+       [
+        0.866025404,
+        -0.375,
+        0.0
+       ],
+       [
+        0.666666667,
+        0.866025404,
+        0.0
+       ]
+      ],
+      "z": 0.0,
+      "m16_espacio_de_matriz": [
+       0.8660254037844387,
+       -0.49999999999999994,
+       0,
+       0,
+       0.49999999999999994,
+       0.8660254037844387,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1
+      ]
+     }
+    }
+   },
+   "Top/P_esc_piv": {
+    "tipo": "PEG",
+    "fotogramas": {
+     "1": {
+      "matriz": [
+       [
+        0.5,
+        0.0,
+        0.5
+       ],
+       [
+        0.0,
+        0.5,
+        0.5
+       ]
+      ],
+      "z": 0.0,
+      "m16_espacio_de_matriz": [
+       0.5,
+       0,
+       0,
+       0.044444444444444446,
+       0,
+       0.5,
+       0,
+       0.03333333333333333,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1
+      ]
+     }
+    }
+   }
+  },
+  "notas": [
+   "El PEG no lleva el pivote implicito: P_esc y P_rot tienen traslacion 0.",
+   "El render del READ sale desplazado c_x campos en x sin escala ni giro (C02 a); eso no esta en la matriz y es de quien dibuja."
+  ]
+ },
+ "escena": {
+  "fotogramas": 2,
+  "fps": 24
+ },
+ "nodos": [
+  {
+   "ruta": "Top/R_esc",
+   "tipo": "READ",
+   "nombre": "R_esc",
+   "padre": null,
+   "apagado": false,
+   "apagado_efectivo": false
+  },
+  {
+   "ruta": "Top/R_rot",
+   "tipo": "READ",
+   "nombre": "R_rot",
+   "padre": null,
+   "apagado": false,
+   "apagado_efectivo": false
+  },
+  {
+   "ruta": "Top/R_esc_piv",
+   "tipo": "READ",
+   "nombre": "R_esc_piv",
+   "padre": null,
+   "apagado": false,
+   "apagado_efectivo": false
+  },
+  {
+   "ruta": "Top/R_esc_off",
+   "tipo": "READ",
+   "nombre": "R_esc_off",
+   "padre": null,
+   "apagado": false,
+   "apagado_efectivo": false
+  },
+  {
+   "ruta": "Top/R_sin",
+   "tipo": "READ",
+   "nombre": "R_sin",
+   "padre": null,
+   "apagado": false,
+   "apagado_efectivo": false
+  },
+  {
+   "ruta": "Top/P_esc",
+   "tipo": "PEG",
+   "nombre": "P_esc",
+   "padre": null,
+   "apagado": false,
+   "apagado_efectivo": false
+  },
+  {
+   "ruta": "Top/P_rot",
+   "tipo": "PEG",
+   "nombre": "P_rot",
+   "padre": null,
+   "apagado": false,
+   "apagado_efectivo": false
+  },
+  {
+   "ruta": "Top/P_esc_piv",
+   "tipo": "PEG",
+   "nombre": "P_esc_piv",
+   "padre": null,
+   "apagado": false,
+   "apagado_efectivo": false
+  },
+  {
+   "ruta": "Top/Composite",
+   "tipo": "COMPOSITE",
+   "nombre": "Composite",
+   "padre": null,
+   "apagado": false,
+   "apagado_efectivo": false
+  },
+  {
+   "ruta": "Top/Pantalla",
+   "tipo": "DISPLAY",
+   "nombre": "Pantalla",
+   "padre": null,
+   "apagado": false,
+   "apagado_efectivo": false
+  }
+ ],
+ "cables_literales": [
+  [
+   "Top",
+   "Top/Composite",
+   0,
+   "Top/Pantalla",
+   0
+  ],
+  [
+   "Top",
+   "Top/R_esc",
+   0,
+   "Top/Composite",
+   0
+  ],
+  [
+   "Top",
+   "Top/R_rot",
+   0,
+   "Top/Composite",
+   1
+  ],
+  [
+   "Top",
+   "Top/R_esc_piv",
+   0,
+   "Top/Composite",
+   2
+  ],
+  [
+   "Top",
+   "Top/R_esc_off",
+   0,
+   "Top/Composite",
+   3
+  ],
+  [
+   "Top",
+   "Top/R_sin",
+   0,
+   "Top/Composite",
+   4
+  ]
+ ],
+ "fuentes": {
+  "Top/Composite": {
+   "0": [
+    [
+     "Top/R_esc",
+     0
+    ]
+   ],
+   "1": [
+    [
+     "Top/R_rot",
+     0
+    ]
+   ],
+   "2": [
+    [
+     "Top/R_esc_piv",
+     0
+    ]
+   ],
+   "3": [
+    [
+     "Top/R_esc_off",
+     0
+    ]
+   ],
+   "4": [
+    [
+     "Top/R_sin",
+     0
+    ]
+   ]
+  },
+  "Top/Pantalla": {
+   "0": [
+    [
+     "Top/Composite",
+     0
+    ]
+   ]
+  }
+ },
+ "puertos_composite": {
+  "Top/Composite": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "atributos": {},
+ "evaluacion": {
+  "1": {
+   "Top/R_esc": {
+    "tipo": "READ",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/R_esc"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 0.5,
+     "escala.y": 0.5,
+     "rotacion": 0.0,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "offset.x": 0.0,
+     "offset.y": 0.0,
+     "offset.z": 0.0
+    },
+    "dibujo": {
+     "elemento_id": 2,
+     "elemento": "Dibujo_A",
+     "carpeta": "Dibujo_A",
+     "dibujo": "1",
+     "ruta_relativa": "elements/Dibujo_A/Dibujo_A-1.tvg"
+    },
+    "z": 0.0,
+    "matriz": null,
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "dibujo": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/R_rot": {
+    "tipo": "READ",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/R_rot"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 1.0,
+     "escala.y": 1.0,
+     "rotacion": 30.0,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "offset.x": 0.0,
+     "offset.y": 0.0,
+     "offset.z": 0.0
+    },
+    "dibujo": {
+     "elemento_id": 2,
+     "elemento": "Dibujo_A",
+     "carpeta": "Dibujo_A",
+     "dibujo": "1",
+     "ruta_relativa": "elements/Dibujo_A/Dibujo_A-1.tvg"
+    },
+    "z": 0.0,
+    "matriz": null,
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "dibujo": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/R_esc_piv": {
+    "tipo": "READ",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/R_esc_piv"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 0.5,
+     "escala.y": 0.5,
+     "rotacion": 0.0,
+     "sesgo": 0.0,
+     "pivote.x": 1.0,
+     "pivote.y": 1.0,
+     "offset.x": 0.0,
+     "offset.y": 0.0,
+     "offset.z": 0.0
+    },
+    "dibujo": {
+     "elemento_id": 2,
+     "elemento": "Dibujo_A",
+     "carpeta": "Dibujo_A",
+     "dibujo": "1",
+     "ruta_relativa": "elements/Dibujo_A/Dibujo_A-1.tvg"
+    },
+    "z": 0.0,
+    "matriz": null,
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "dibujo": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/R_esc_off": {
+    "tipo": "READ",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/R_esc_off"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 0.5,
+     "escala.y": 0.5,
+     "rotacion": 0.0,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "offset.x": 2.0,
+     "offset.y": 1.0,
+     "offset.z": 0.0
+    },
+    "dibujo": {
+     "elemento_id": 2,
+     "elemento": "Dibujo_A",
+     "carpeta": "Dibujo_A",
+     "dibujo": "1",
+     "ruta_relativa": "elements/Dibujo_A/Dibujo_A-1.tvg"
+    },
+    "z": 0.0,
+    "matriz": null,
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "dibujo": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/R_sin": {
+    "tipo": "READ",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [],
+    "cortada": false,
+    "canales": {
+     "escala.x": 1.0,
+     "escala.y": 1.0,
+     "rotacion": 0.0,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "offset.x": 0.0,
+     "offset.y": 0.0,
+     "offset.z": 0.0
+    },
+    "dibujo": {
+     "elemento_id": 2,
+     "elemento": "Dibujo_A",
+     "carpeta": "Dibujo_A",
+     "dibujo": "1",
+     "ruta_relativa": "elements/Dibujo_A/Dibujo_A-1.tvg"
+    },
+    "z": 0.0,
+    "matriz": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ]
+    ],
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "dibujo": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/P_esc": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/P_esc"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 0.5,
+     "escala.y": 0.5,
+     "rotacion": 0.0,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 0.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": [
+     [
+      0.5,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.5,
+      0.0
+     ]
+    ],
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/P_rot": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/P_rot"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 1.0,
+     "escala.y": 1.0,
+     "rotacion": 30.0,
+     "sesgo": 0.0,
+     "pivote.x": 0.0,
+     "pivote.y": 0.0,
+     "posicion.x": 0.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": null,
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   },
+   "Top/P_esc_piv": {
+    "tipo": "PEG",
+    "padre": null,
+    "apagado": false,
+    "apagado_efectivo": false,
+    "cadena": [
+     "Top/P_esc_piv"
+    ],
+    "cortada": false,
+    "canales": {
+     "escala.x": 0.5,
+     "escala.y": 0.5,
+     "rotacion": 0.0,
+     "sesgo": 0.0,
+     "pivote.x": 1.0,
+     "pivote.y": 1.0,
+     "posicion.x": 0.0,
+     "posicion.y": 0.0,
+     "posicion.z": 0.0
+    },
+    "z": 0.0,
+    "matriz": null,
+    "origen": {
+     "apagado": "regla",
+     "apagado_efectivo": "convencion",
+     "cadena": "convencion",
+     "canales": "regla",
+     "z": "regla",
+     "matriz": "regla"
+    }
+   }
+  }
+ }
+}

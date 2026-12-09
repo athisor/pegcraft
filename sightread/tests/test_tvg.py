@@ -258,7 +258,16 @@ class TestDibujo(unittest.TestCase):
         a = arte(False, [tgly(False, [t1, t2])])
         s = a_svg(decodificar(archivo([arte_vacio(False), arte_vacio(False), a, arte_vacio(False)], PAL)))
         self.assertIn('stroke="#000000" stroke-opacity="0.502"', s)
-        self.assertIn('stroke="#000000" stroke-width="2"', s)     # id ...03: negro opaco
+        self.assertIn('stroke="#000000" stroke-width="2"', s)     # id ...03 sin paleta que lo traiga: negro opaco
+
+    def test_id_3_se_resuelve_por_la_paleta_si_la_trae(self):
+        """PL02: el id ...03 no es un negro fijo; si la paleta lo trae, vale su color (y su alfa)."""
+        pal = tpal(False, [(3, (0, 198, 203, 128), "Vectorized Line")])
+        t = tgvs(False, tgsd(False, lapiz=(3, 1.0)), [(0, 0), (10, 0)])
+        a = arte(False, [tgly(False, [t])])
+        s = a_svg(decodificar(archivo([arte_vacio(False), arte_vacio(False), a, arte_vacio(False)], pal)))
+        self.assertIn('stroke="#00c6cb" stroke-opacity="0.502"', s)
+        self.assertNotIn("#000000", s)
 
     def test_invisible_no_dibuja_lapiz(self):
         t = tgvs(False, tgsd(False, lapiz=(ROJO, 1.0), invisible=True), [(0, 0), (10, 0)])
@@ -286,6 +295,28 @@ class TestDibujo(unittest.TestCase):
         self.assertEqual(s.count(" Z"), 3)     # dos bucles de relleno + el lapiz cerrado
         self.assertIn("M 0 0 L 100 0 L 100 100 L 0 100 L 0 0 Z", s)
         self.assertIn('stroke="#000000" stroke-opacity="0.502" stroke-width="4"', s)
+
+    def test_tgco_sin_matriz_de_18_bytes(self):
+        # CENSO-R1: byte 0 = 0 -> sin los 6 doubles; el id va en [1:9] y el TGCO mide 18 B. La ranura se resuelve y no entra a m["tgco"].
+        corto = b"\x00" + struct.pack("<Q", AZUL) + b"\x00" + b"\xff" * 8
+        self.assertEqual(len(corto), 18)
+        estilo = bytes([0]) + b"\x01\xcd\x00" + reg(b"TGCO", corto) + b"\x00" + struct.pack("<I", 0) + b"\x00\x00"
+        t1 = tgvs(False, estilo, cuadrado(0, 0, 10, 10))
+        t2 = tgvs(False, tgsd(False, der=("ref", 1)), cuadrado(20, 0, 30, 10))
+        a = arte(False, [tgly(False, [t1, t2])])
+        m = decodificar(archivo([arte_vacio(False), a, arte_vacio(False), arte_vacio(False)], PAL))
+        trazos = m["artes"]["colour"]["capas"][0]["trazos"]
+        self.assertEqual(trazos[0]["estilo"]["der"], "%016x" % AZUL)
+        self.assertEqual(trazos[1]["estilo"]["der"], "%016x" % AZUL)     # la referencia 1 apunta al TGCO corto
+        self.assertEqual(m["tgco"], {})
+        a_svg(m)
+
+    def test_tgco_con_byte_0_desconocido_es_ilegible(self):
+        raro = b"\x02" + struct.pack("<Q", AZUL) + b"\x00" + b"\xff" * 8
+        estilo = bytes([0]) + b"\x01\xcd\x00" + reg(b"TGCO", raro) + b"\x00" + struct.pack("<I", 0) + b"\x00\x00"
+        a = arte(False, [tgly(False, [tgvs(False, estilo, cuadrado(0, 0, 10, 10))])])
+        with self.assertRaises(TvgIlegible):
+            decodificar(archivo([arte_vacio(False), a, arte_vacio(False), arte_vacio(False)], PAL))
 
     def test_referencia_sin_resolver(self):
         t = tgvs(False, tgsd(False, lapiz=(ROJO, 1.0)), ref=9)
@@ -317,6 +348,49 @@ class TestDibujo(unittest.TestCase):
         self.assertNotIn("<path", a_svg(m))
         m["paleta"]["%016x" % ROJO]["rgba"] = (1, 2, 3, 255)      # como hace la integracion con los degradados
         self.assertIn('fill="#010203"', a_svg(m))
+
+    # ---------------------------------------------------------------- TX02: la imagen de una textura (TCTC)
+    @staticmethod
+    def tctc(ancho, alto, pixeles, n=None, bpp=32, sobra=b""):
+        """Cuerpo de un TCTC (TX02/TX03): u8 cero + n + ancho + alto + bpp + u16 cero + pixeles RGBA; el largo del registro es L = n + 19."""
+        n = len(pixeles) if n is None else n
+        return b"\x00" + struct.pack("<IIIIH", n, ancho, alto, bpp, 0) + pixeles + sobra
+
+    def paleta_textura(self, cuerpo, f=None):
+        pal = struct.pack("<I", 1) + b"\x7c\x00" + reg(b"TCTC", cuerpo, f=f) + reg(b"TCID", struct.pack("<I", 1) + "t".encode("utf-16-le") + struct.pack("<Q", NEGRO) + struct.pack("<I", 0))
+        t = tgvs(False, tgsd(False, der=(NEGRO, (2, 0, 0, 3, 5, 7))), cuadrado(0, 0, 10, 10))
+        return decodificar(archivo([arte_vacio(False), arte(False, [tgly(False, [t])]), arte_vacio(False), arte_vacio(False)], pal))
+
+    def test_tx02_la_textura_expone_sus_pixeles_rgba_rectos_con_la_fila_0_arriba(self):
+        px = bytes([255, 0, 0, 255,   0, 255, 0, 128,
+                    0, 0, 255, 0,     10, 20, 30, 40])
+        for f in (None, 15):                                         # la forma F del registro cambia el largo de la cabecera, no el cuerpo
+            m = self.paleta_textura(self.tctc(2, 2, px), f=f)
+            e = m["paleta"]["%016x" % NEGRO]
+            self.assertEqual((e["tipo"], e["rgba"]), ("textura", None))
+            self.assertEqual((e["textura"]["ancho"], e["textura"]["alto"]), (2, 2))
+            self.assertEqual(e["textura"]["rgba"], px)
+        self.assertEqual(m["tgco"]["%016x" % NEGRO], [(2, 0, 0, 3, 5, 7)])
+
+    def test_tx02_una_textura_no_cuadrada_conserva_ancho_y_alto(self):
+        px = bytes(range(256))[:3 * 2 * 4]
+        e = self.paleta_textura(self.tctc(3, 2, px))["paleta"]["%016x" % NEGRO]["textura"]
+        self.assertEqual((e["ancho"], e["alto"], len(e["rgba"])), (3, 2, 24))
+
+    def test_tx02_un_tctc_incoherente_queda_como_textura_sin_imagen(self):
+        px = bytes(16)
+        malos = {"n distinto de ancho x alto x 4": self.tctc(2, 2, px, n=12),
+                 "bpp 24": self.tctc(2, 2, px, bpp=24),
+                 "bytes de mas": self.tctc(2, 2, px, sobra=b"\x00"),
+                 "bytes de menos": self.tctc(2, 2, px)[:-1],
+                 "ancho 0": self.tctc(0, 2, b"", n=0),
+                 "demasiado corto": b"\x00" + bytes(10),
+                 "con la cabecera de 23 B de la primera lectura": bytes(4) + self.tctc(2, 2, px)}
+        for nombre, cuerpo in malos.items():
+            with self.subTest(nombre):
+                e = self.paleta_textura(cuerpo)["paleta"]["%016x" % NEGRO]
+                self.assertEqual(e["tipo"], "textura")
+                self.assertNotIn("textura", e)
 
     def test_capas_agrupadas_en_tgnd_y_texto(self):
         d1 = False

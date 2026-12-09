@@ -1,0 +1,22 @@
+{
+  "regla": "WR01",
+  "version_harmony": "24.0.2",
+  "resolucion": "1920x1080",
+  "descripcion": "Casos sinteticos abstractos. Cada rama = tarjeta de color solido -> COMPOSITE -> WRITE (nombre w<rama>, salida propia). Colores RGBA del pixel central del PNG renderizado. Tolerancia 0 en color solido.",
+  "casos": [
+    {"id": "orden_abc", "escena": "3 ramas: a rojo, b verde, c azul; WRITE en el archivo en el orden a,b,c; drawingName distinto por WRITE", "esperado": {"archivos": ["a", "b", "c"], "a": [255,0,0,255], "b": [0,255,0,255], "c": [0,0,255,255]}, "tolerancia": 0},
+    {"id": "orden_cba", "escena": "igual pero WRITE en el archivo en el orden c,b,a", "esperado": {"archivos": ["a", "b", "c"], "a": [255,0,0,255], "b": [0,255,0,255], "c": [0,0,255,255]}, "tolerancia": 0, "nota": "el orden del archivo no cambia el contenido de cada salida; getNodes devuelve [c, b, a]"},
+    {"id": "nombres_invertidos", "escena": "WRITE nombrados zz, mm, aa en ese orden de archivo", "esperado": {"getNodes": ["zz", "mm", "aa"]}, "tolerancia": 0, "nota": "el nombre no ordena"},
+    {"id": "apagado_a", "escena": "WRITE a apagado; b y c encendidos (drawingName distinto)", "esperado": {"archivos": ["b", "c"], "b": [0,255,0,255], "c": [0,0,255,255]}, "tolerancia": 0, "nota": "la CLI -batch -scene omite el apagado"},
+    {"id": "apagado_ab", "escena": "a y b apagados", "esperado": {"archivos": ["c"], "c": [0,0,255,255]}, "tolerancia": 0},
+    {"id": "todos_apagados", "escena": "ninguno encendido", "esperado": {"archivos": [], "codigo_salida": 91}, "tolerancia": 0},
+    {"id": "render_script_de_apagado", "escena": "WRITE a apagado; render.renderNodes([a], [1]) por script", "esperado": {"a": [255,0,0,255]}, "tolerancia": 0, "nota": "el script SI renderiza un WRITE apagado; getEnable(a) = false"},
+    {"id": "mismo_drawingName_3", "escena": "a, b, c encendidos con el MISMO drawingName, leadingZeros y tipo", "esperado": {"archivos": ["unico"], "unico": "uno de [rojo, verde, azul], aleatorio entre corridas; a veces ilegible"}, "tolerancia": null, "nota": "6 corridas: rojo, azul, verde, verde, rojo, azul; en otra, archivo corrupto. La referencia no es reproducible"},
+    {"id": "write_en_grupo_a", "escena": "a dentro de un grupo hecho por Harmony; b, c en la raiz", "esperado": {"getNodes": ["wb", "wc", "GA/wa"], "archivos": ["a", "b", "c"], "a": [255,0,0,255]}, "tolerancia": 0},
+    {"id": "write_en_grupo_todos", "escena": "las tres ramas en grupos GA, GB, GC", "esperado": {"getNodes": ["GA/wa", "GB/wb", "GC/wc"], "archivos": ["a", "b", "c"]}, "tolerancia": 0},
+    {"id": "display_conectado", "escena": "dos WRITE (a rojo, b verde) y un DISPLAY conectado al composite de b", "esperado": {"archivos": ["a", "b"], "a": [255,0,0,255], "b": [0,255,0,255]}, "tolerancia": 0},
+    {"id": "solo_display", "escena": "sin WRITE; DISPLAY conectado a una tarjeta", "esperado": {"archivos": [], "codigo_salida": 91}, "tolerancia": 0},
+    {"id": "referencia_banco_primer_write", "escena": "escena con dos WRITE encendidos: primero 'Write' (salida normal), segundo 'Write_1' (ruta de salida distinta, imagen distinta)", "esperado": {"referencia": "salida del primer WRITE", "max_dif_vs_primero_8bit": 1, "px_dif_mayor_8_vs_segundo": "> 2.0e6 de 2.07e6"}, "tolerancia": "max |dif| <= 1 / 255 sobre RGB sobre negro", "nota": "medido en dos familias de escenas del banco (A: salida en subcarpeta de exportacion, B: carpeta de cuadros por omision): max dif 1 y 0"},
+    {"id": "real_primero_vs_nombre", "escena": "PENDIENTE: escena con dos WRITE encendidos cuyo primero NO se llame 'Write' (p. ej. 'Write_1' primero en el archivo y 'Write' segundo)", "esperado": null, "nota": "no hay ninguna en el banco; sirve para separar 'primero del archivo' de 'nombre Write'"}
+  ]
+}

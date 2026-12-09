@@ -1,4 +1,4 @@
-"""`python -m pegcraft analizar` y pegcraft.analisis: lo que pegcraft no conoce, sobre escenas sinteticas (nombres inventados).
+"""`python -m pegcraft analizar` y pegcraft.analisis: lo que pegcraft no conoce, sobre escenas sinteticas (nombres inventados). Las tablas y los avisos de bake2 se prueban en test_analisis_v2.py.
 Los casos raros (tipo de nodo, atributo, columna) se generan EDITANDO el XML de una escena sintetica ya hecha, nunca copiando firmas (ADR-0012).
 python -m unittest discover -s tests -p test_analisis.py"""
 import json, os, subprocess, sys, tempfile, unittest
@@ -9,7 +9,7 @@ sys.path.insert(0, str(RAIZ))
 sys.path.insert(0, str(RAIZ / "sightread" / "tests" / "lector"))      # constructor de escenas sinteticas
 from pegcraft.analisis import CATEGORIAS, lote
 from pegcraft.analisis.escena import analizar_escena, elegir_fotogramas, normalizar
-from pegcraft.bake import apilado
+from pegcraft.bake2 import constantes as K
 from test_evaluar_ayuda import cable, modulo, peg, read, xstage
 
 COL_RARAS = ('<column type="77" name="Rara" id="9" /><column type="1" name="Sonido" id="10" />')
@@ -50,15 +50,14 @@ class TestEscena(unittest.TestCase):
 
     def test_escena_limpia_no_tiene_nada_desconocido(self):
         r = analizar_escena(self.dir / "limpia" / "a.xstage")
-        cats = {h["categoria"] for h in r["hallazgos"]} - {"dibujo_faltante"}     # el .tvg sintetico no existe en disco
+        # el .tvg sintetico no existe en disco y la escena no declara resolucion (C01: se usa 1920x1080)
+        cats = {h["categoria"] for h in r["hallazgos"] if not h["clave"].endswith("(C01)")} - {"dibujo_faltante"}
         self.assertEqual(cats, set(), r["hallazgos"])
         self.assertEqual(r["fotogramas"], [1, 12, 24])
 
     def test_tipo_de_nodo_inventado(self):
         r = analizar_escena(self.dir / "rara" / "b.xstage")
         self.assertIn("NodoInventadoZZ", claves(r, "nodo_tipo_no_soportado"))
-        self.assertIn("NodoInventadoZZ tratado como transparente", claves(r, "efecto_no_soportado"))
-        self.assertIn("BLEND_MODE_MODULE eMULTIPLY", claves(r, "efecto_no_soportado"))
         h = next(h for h in r["hallazgos"] if h["clave"] == "NodoInventadoZZ")
         self.assertEqual(h["nodos"], ["Top/Inv"])
 
@@ -91,9 +90,9 @@ class TestEscena(unittest.TestCase):
         self.assertIs(Escena.atributo_elem, antes)
 
     def test_tipos_modelados_cubre_lo_que_el_horneado_conoce(self):
-        for t in list(apilado.FILTRO) + ["READ", "PEG", "COMPOSITE", "GROUP", "CUTTER", "GLOW", "OffsetModule", "CurveModule", "StaticConstraint"]:
-            self.assertIn(t, apilado.TIPOS_MODELADOS)
-        self.assertNotIn("NodoInventadoZZ", apilado.TIPOS_MODELADOS)
+        for t in ["READ", "PEG", "COMPOSITE", "GROUP", "CUTTER", "GLOW", "OffsetModule", "CurveModule", "StaticConstraint"]:
+            self.assertIn(t, K.TIPOS_MODELADOS)
+        self.assertNotIn("NodoInventadoZZ", K.TIPOS_MODELADOS)
 
     def test_fotogramas_y_normalizar(self):
         self.assertEqual(elegir_fotogramas(100), [1, 50, 100])
@@ -200,7 +199,6 @@ class TestCompartible(unittest.TestCase):
         self.assertEqual({k for h in j["hallazgos"] for k in h}, {"categoria", "clave", "n", "escenas"})
         por = {(h["categoria"], h["clave"]): h for h in j["hallazgos"]}
         self.assertEqual(por[("nodo_tipo_no_soportado", "NodoInventadoZZ")]["escenas"], 1)
-        self.assertIn(("efecto_no_soportado", "BLEND_MODE_MODULE eMULTIPLY"), por)
         self.assertIn(("atributo_no_leido", "PEG.rarezaInventada"), por)
         self.assertTrue(any(c == "columna_opaca" and k.startswith("tipo 77") for c, k in por))
         self.assertIn(("error_lectura", "abrir: ValueError"), por)         # el tipo de la excepcion si; el mensaje no

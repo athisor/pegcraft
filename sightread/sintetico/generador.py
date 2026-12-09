@@ -12,6 +12,9 @@ los nombres los inventa la especificacion (`Pieza_A`, `Grupo_1`).
 
 Especificacion (todo opcional salvo `nombre` y `nodos`):
   nombre, fotogramas (def. 24), fps (def. 24)
+  metrics: {"unitAspectRatioX": 16, "unitAspectRatioY": 9, "numberOfUnitsX": 24, "numberOfUnitsY": 24, "numberOfUnitsZ": 12}   (cada clave opcional;
+           las que faltan valen 4, 3, 24, 24, 12) · sin_metrics: true   no escribe `options/metrics` (P02: el lector usa los valores por omision)
+  camara: "Camara_A"   escribe `scenes/scene/options/camera@val` (antes de `defaultDisplay`, C01) con el nombre del nodo de camara (A8-02); el nodo CAMERA es un modulo generico con attrs
   codificacion: {"bom": false, "entidades_numericas": false}   BOM al inicio; caracteres no ASCII como &#NNN;
   elementos: [{"id": 2, "nombre": "Dibujo_A", "carpeta": "Dibujo_A", "dibujos": ["1", "2"]}]
   columnas:
@@ -359,7 +362,13 @@ def construir(spec):
                 dr.append(_el("dwg", {"name": d}))
         els.append(el)
     op = ET.SubElement(raiz, "options")
-    op.append(_el("metrics", {"unitAspectRatioX": 4, "unitAspectRatioY": 3, "numberOfUnitsX": 24, "numberOfUnitsY": 24, "numberOfUnitsZ": 12}))
+    if not spec.get("sin_metrics"):                                    # P02: sin `metrics` el lector y Harmony usan 4, 3, 24, 24, 12
+        metricas = {"unitAspectRatioX": 4, "unitAspectRatioY": 3, "numberOfUnitsX": 24, "numberOfUnitsY": 24, "numberOfUnitsZ": 12}
+        for k, v in spec.get("metrics", {}).items():
+            if k not in metricas:
+                raise ValueError(f"metrics: clave desconocida '{k}'")
+            metricas[k] = v
+        op.append(_el("metrics", metricas))
     op.append(_el("resolution", {"name": "HDTV_1080p24", "size": "1920,1080", "fovFit": "VerticalFitFov",
                                  "fov": "41.112090439166927", "projection": "PerspectiveProjection"}))
     op.append(_el("framerate", {"val": fps}))
@@ -376,6 +385,10 @@ def construir(spec):
     for c in spec["columnas"]:
         cs.append(_columna(c, ids))
     so = ET.SubElement(sc, "options")
+    if spec.get("camara"):                                               # A8-02, C01: la camara activa, antes de defaultDisplay (como la escena medida)
+        if not any(n["nombre"] == spec["camara"] for n in spec["nodos"]):
+            raise ValueError(f"camara '{spec['camara']}' no es un nodo de la raiz")
+        so.append(_el("camera", {"val": spec["camara"]}))
     so.append(_el("defaultDisplay", {"val": "Display"}))
     rg = _el("rootgroup", {"name": "Top"})
     rg.append(_el("options", hijos=[_el("collapsed", {"val": False})]))

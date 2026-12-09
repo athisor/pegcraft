@@ -1,0 +1,21 @@
+{
+ "nombre": "c33_elemento_carpeta_distinta",
+ "descripcion": "EL01: elemento con elementName Drawing y elementFolder Drawing.2; el dibujo vive en elements/Drawing.2/Drawing-1.tvg.",
+ "fotogramas": 24,
+ "evaluar": [1, 12],
+ "elementos": [{"id": 2, "nombre": "Drawing", "carpeta": "Drawing.2", "dibujos": ["1", "2"]}],
+ "columnas": [
+  {"nombre": "Col_Dibujo", "tipo": 0, "elemento": 2, "secuencias": [{"cuadros": "1-24", "dibujo": "1"}]}
+ ],
+ "nodos": [
+  {"tipo": "PEG", "nombre": "Peg_A", "attrs": {"scale/x": 2, "scale/y": 0.5}},
+  {"tipo": "READ", "nombre": "Dibujo_A", "attrs": {"drawing/element": {"col": "Col_Dibujo"}}},
+  {"tipo": "COMPOSITE", "nombre": "Composite"},
+  {"tipo": "DISPLAY", "nombre": "Pantalla"}
+ ],
+ "enlaces": [
+  {"origen": "Peg_A", "destino": "Dibujo_A"},
+  {"origen": "Dibujo_A", "destino": "Composite"},
+  {"origen": "Composite", "destino": "Pantalla"}
+ ]
+}

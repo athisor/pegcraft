@@ -1,6 +1,4 @@
-"""Wrapper fino (compatibilidad): equivale a `python -m pegcraft hornear ...`. Los defaults NO son los del script antiguo:
-ahora --matriz-causal si y --deformadores si; para el estado anterior (0,908): --conectores no --matriz-causal no --deformadores no --desfase 3.425,-1.07.
-Version original: archivo\\scripts_sesion\\scripts\\hornear.py"""
+"""Wrapper fino: equivale a `python -m pegcraft hornear ...` (un fotograma -> scene_ir.json con el horneador `bake2`)."""
 import sys
 from pathlib import Path
 sys.dont_write_bytecode = True

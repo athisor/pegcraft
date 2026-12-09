@@ -1,0 +1,28 @@
+{
+ "nombre": "dx01_columna_repetida",
+ "descripcion": "DX01: columnas de dibujo con el mismo nombre; los READ las citan por nombre y Harmony usa solo la primera del archivo.",
+ "fotogramas": 8,
+ "elementos": [
+  {"id": 2, "nombre": "Dibujo_A", "carpeta": "Dibujo_A", "dibujos": ["1", "2", "3"]},
+  {"id": 3, "nombre": "Dibujo_B", "carpeta": "Dibujo_B", "dibujos": ["1", "2", "A"]}
+ ],
+ "columnas": [
+  {"nombre": "Dup", "tipo": 0, "elemento": 2, "secuencias": [{"cuadros": "1-8", "dibujo": "1"}]},
+  {"nombre": "Dup", "tipo": 0, "elemento": 3, "secuencias": [{"cuadros": "1-8", "dibujo": "1"}]},
+  {"nombre": "DupR", "tipo": 0, "elemento": 3, "secuencias": [{"cuadros": "1-8", "dibujo": "1"}]},
+  {"nombre": "DupR", "tipo": 0, "elemento": 2, "secuencias": [{"cuadros": "1-8", "dibujo": "1"}]},
+  {"nombre": "Dup3", "tipo": 0, "elemento": 2, "secuencias": [{"cuadros": "1-4", "dibujo": "2"}]},
+  {"nombre": "Dup3", "tipo": 0, "elemento": 3, "secuencias": [{"cuadros": "3-8", "dibujo": "1"}]},
+  {"nombre": "X1", "tipo": 0, "elemento": 2, "secuencias": [{"cuadros": "1-8", "dibujo": "1"}]},
+  {"nombre": "X2", "tipo": 0, "elemento": 2, "secuencias": [{"cuadros": "1-8", "dibujo": "2"}]}
+ ],
+ "nodos": [
+  {"tipo": "READ", "nombre": "T5a", "attrs": {"drawing/element": {"col": "Dup"}}},
+  {"tipo": "READ", "nombre": "T5b", "attrs": {"drawing/element": {"col": "Dup"}}},
+  {"tipo": "READ", "nombre": "T5r", "attrs": {"drawing/element": {"col": "DupR"}}},
+  {"tipo": "READ", "nombre": "T6", "attrs": {"drawing/element": {"col": "Dup3"}}},
+  {"tipo": "READ", "nombre": "T7a", "attrs": {"drawing/element": {"col": "X1"}}},
+  {"tipo": "READ", "nombre": "T7b", "attrs": {"drawing/element": {"col": "X2"}}}
+ ],
+ "enlaces": []
+}

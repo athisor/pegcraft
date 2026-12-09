@@ -1,0 +1,31 @@
+{
+  "descripcion": "TX04: relleno de textura con imagen sintetica 96x64 (PNG RGBA opaco, base64 abajo; fila 0 arriba): mosaico, TGCO completo, filtro y reduccion. Motor: Harmony Premium 24.0.2 -batch, 1920x1080, k=0.288, READ sin pegs, escala del READ = esc.",
+  "textura_png_base64": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABACAYAAADlNHIOAAABH0lEQVR4nO3ZXQqCQBhG4deadtB1tJV24W5qOe2yKC+EMgVjOKXnubG/MeFgDXzNLbmlolMu2SbZJM/j++Pr4Ov983bW+v7x9+uHr2ve+tdzldRW/xv+mgFgBoAZAGYAmAFgBoCV5ngZ2SM/jt0+9/Nnun322Ppx7cT7y15f3KezDAAzAMwAMADADAAzAKyk/PY+OQtf7x0AMwDMADADwEp29CWsm3cAzACwkvLb++QsfL13AMwAMAPADAAzAMwAMAPAnAfEecCq+RMEMwDMADADwAwAMwDMeUCcB6yaQ3mY/wEwA8AMADMAzAAw5wFxHrBq/gTBDAAzAMwAMAPADABzHpC684D94TwVYOL8qsoAMAPADAAzAMwAMIfyYd0BuQ80CasLxb4AAAAASUVORK5CYII=",
+  "textura": {"ancho": 96, "alto": 64, "nota": "R = x*255/95, G = y*255/63, B = 128 o 40 en damero de 8x8; marcas: rojo en las 8 filas y 24 columnas de arriba-izquierda, azul en 8x8 de abajo-derecha"},
+  "paleta": "fila 'Texture <nombre> <id> Tile' en la .plt; imagen en <paleta>_textures/<id>.tga (23 714 bytes). Sin esa carpeta Harmony dibuja un marcador rojo/transparente con el mismo mosaico y la misma matriz.",
+  "tgco": {
+    "a_espejo_x":     {"M": [-323.012, 6.424, 0.0, 640.0, -3068.909, 486.224], "s": [0.97, 2.88]},
+    "b_giro_68":      {"M": [352.891, 892.787, -595.191, 235.261, 997.541, 274.229], "s": [2.88, 2.88]},
+    "c_giro_18_est":  {"M": [1334.29, 436.855, -179.646, 614.27, -3068.909, -1421.732], "s": [4.21, 2.88]},
+    "convencion": "X = a*u + c*v + e ; Y = b*u + d*v + f ; px = (960 + k*X*S, 540 - k*Y*S) ; u hacia la derecha, v hacia arriba, fila 0 de la imagen en v = 1"
+  },
+  "px_ok_tol8_esc1.0": {
+    "a_espejo_x": {"convencion_a_c": {"mosaico_bilineal": 0.9124, "mosaico_afilado": 1.0, "sin_mosaico": 0.0886}, "convencion_traspuesta": {"mosaico": 0.4637}},
+    "b_giro_68":  {"convencion_a_c": {"mosaico_bilineal": 0.822, "mosaico_afilado": 0.998, "sin_mosaico": 0.0826}, "convencion_traspuesta": {"mosaico": 0.0032}},
+    "c_giro_18_est": {"convencion_a_c": {"mosaico_bilineal": 0.8191, "mosaico_afilado": 1.0, "sin_mosaico": 0.3281}, "convencion_traspuesta": {"mosaico": 0.006}}
+  },
+  "barrido_k_forma_a_esc1.0": {"0.286": 0.0227, "0.2875": 0.6776, "0.288": 0.9124, "0.2885": 0.6734, "0.290": 0.0221, "metrica": "px_ok tol8, mosaico, filtro bilineal (el afilado da 1.0 en 0.288)"},
+  "px_ok_tol8_esc0.4": {
+    "b_giro_68":  {"s": [1.15, 1.15], "afilado": 0.9976, "bilineal": 0.9654, "caja4x4": 0.901},
+    "c_giro_18_est": {"s": [1.68, 1.15], "afilado": 1.0, "bilineal": 0.915, "caja4x4": 0.9206},
+    "a_espejo_x": {"s": [0.39, 1.15], "afilado": 0.7838, "bilineal": 0.7786, "caja4x4": 0.9609, "caja8x8": 0.9596, "caja4x4_tol24": 0.9962}
+  },
+  "px_ok_tol8_esc0.15_reduccion": {
+    "b_giro_68":  {"s": [0.43, 0.43], "afilado_puntual": 0.6799, "caja4x4": 0.9727, "caja8x8": 0.9674, "caja4x4_tol24": 0.9999},
+    "a_espejo_x": {"s": [0.15, 0.43], "afilado_puntual": 0.2728, "caja4x4": 0.948, "caja8x8": 0.9895, "caja4x4_tol24": 1.0},
+    "c_giro_18_est": {"s": [0.63, 0.43], "afilado_puntual": 0.7395, "caja4x4": 0.9692, "caja8x8": 0.9632, "caja4x4_tol24": 0.9998}
+  },
+  "regla_de_filtro": "por eje: s >= 1 -> bilineal afilado t' = clamp((t-0.5)*s+0.5,0,1); s < 1 -> promedio de caja del area del pixel (4x4 a 8x8 muestras)",
+  "modelo": "tx04_modelo.py (python, numpy, PIL): modelo contra un render; argumentos: render.png textura.png nombre x0,y0,x1,y1 a,b,c,d,e,f [k]",
+  "derivado_o_medido": "medido: render de Harmony de una escena hecha en la interfaz; el modelo se ajusta al render; el unico parametro ajustado fue k (barrido 0.286 a 0.290: pico en 0.288, el de GR05b)."
+}

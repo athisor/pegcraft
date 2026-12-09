@@ -17,7 +17,8 @@ _spec = importlib.util.spec_from_file_location("generar_ejemplo", EJ / "generar.
 G = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(G)
 
-from pegcraft import config, ver as V
+from pegcraft import config
+from pegcraft.bake2.ver import ver
 from sightread import plt
 from sightread.lector import abrir
 from sightread.tvg import a_svg, decodificar
@@ -63,7 +64,7 @@ class TestEjemploMinimo(unittest.TestCase):
         import numpy as np
         from PIL import Image
         with tempfile.TemporaryDirectory() as t:
-            png = V.ver(EJ / "escena.xstage", 1, Path(t) / "o.png")
+            png = ver(EJ / "escena.xstage", 1, Path(t) / "o.png")
             with Image.open(png) as im:
                 a = np.asarray(im.convert("RGBA"), dtype=np.int16)
         with Image.open(EJ / "esperado_f1.png") as im:
@@ -76,6 +77,43 @@ class TestEjemploMinimo(unittest.TestCase):
         cubiertos = ma | mb
         iguales = (np.abs(a - b).max(axis=-1) <= 1) & cubiertos
         self.assertGreaterEqual(iguales.sum() / cubiertos.sum(), 0.99)
+
+
+class TestCompararPng(unittest.TestCase):
+    """`tools/empaquetar/comparar_png.py` (lo usa `prueba_limpia.ps1`): tolera el redondeo de un borde y rechaza un cambio real."""
+
+    def comparar(self, cambio):
+        import subprocess
+        import numpy as np
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as t:
+            a = np.asarray(Image.open(EJ / "esperado_f1.png").convert("RGBA")).copy()
+            b = a.copy()
+            cambio(b)
+            Image.fromarray(a).save(Path(t) / "a.png")
+            Image.fromarray(b).save(Path(t) / "b.png")
+            return subprocess.run([sys.executable, str(RAIZ / "tools" / "empaquetar" / "comparar_png.py"), str(Path(t) / "a.png"), str(Path(t) / "b.png")],
+                                  capture_output=True, text=True).returncode
+
+    def test_iguales_y_un_pixel_a_2_dan_cero(self):
+        self.assertEqual(self.comparar(lambda b: None), 0)
+
+        def un_pixel(b):
+            b[100, 100, 0] = (int(b[100, 100, 0]) + 2) % 256
+        self.assertEqual(self.comparar(un_pixel), 0)
+
+    def test_un_cambio_real_da_uno(self):
+        def bloque(b):
+            b[200:400, 300:900, :3] = 255 - b[200:400, 300:900, :3]          # ~6 % del cuadro invertido
+        self.assertEqual(self.comparar(bloque), 1)
+
+        def sin_alfa(b):
+            b[:, :960, 3] = 0                                                 # media imagen transparente: el IoU cae
+        self.assertEqual(self.comparar(sin_alfa), 1)
+
+        def poco_alfa(b):
+            b[100:101, 100:1100, 3] = 0                                       # 1000 pixeles (0,05 %): cae el IoU, no la fraccion a +-1
+        self.assertEqual(self.comparar(poco_alfa), 1)
 
 
 if __name__ == "__main__":

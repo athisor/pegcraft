@@ -34,9 +34,7 @@ def escribir(plano, jsons):
     frames = sorted(jsons); piezas = list(sd["piezas"])
     bk = np.zeros((len(frames), len(piezas) * BK), np.float32); bk[:, 7::BK] = -1
     for fi, f in enumerate(frames):
-        # misma regla de nombres que exportar._nombres
-        from .exportar import _nombres
-        for k, p in zip(_nombres(jsons[f]["piezas"]), jsons[f]["piezas"]):
+        for k, p in zip(comun.nombres_piezas(jsons[f]["piezas"]), jsons[f]["piezas"]):
             o = piezas.index(k) * BK
             (a, b, tx), (c, d, ty) = p["matriz_campo"]
             bk[fi, o:o + 12] = [a, b, tx, c, d, ty, p["opacidad"], di[Path(p["dibujo"]).stem], p["orden"], p["z"], 1.0, 0.0]
@@ -67,8 +65,7 @@ def verificar(plano, jsons):
             err = max(err, abs(t["keys"][a + j][0] - k["time"]), abs(t["keys"][a + j][1] - k["value"]))
     bk = t["baked"]; eb = 0.0
     for fi, f in enumerate(dic["baked"]["frames"]):
-        from .exportar import _nombres
-        for k, p in zip(_nombres(jsons[f]["piezas"]), jsons[f]["piezas"]):
+        for k, p in zip(comun.nombres_piezas(jsons[f]["piezas"]), jsons[f]["piezas"]):
             o = dic["baked"]["piezas"].index(k) * BK
             m = [x for r in p["matriz_campo"] for x in r]
             eb = max(eb, float(np.max(np.abs(bk[fi, o:o + 6] - np.array(m, np.float32)))))

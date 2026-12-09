@@ -11,6 +11,7 @@ from collections import OrderedDict
 from collections.abc import Iterator, Mapping
 from pathlib import Path
 
+from ._gc import sin_recoleccion
 from .modelo import Backdrop, Cable, Elemento, Nodo
 from .tipos import (
     COLUMNA_EXPOSICION,
@@ -123,7 +124,9 @@ def abrir(ruta) -> "Escena":
     if e is not None:
         _CACHE.move_to_end(clave)
         return e
-    e = Escena(xs, leer_xml(xs))
+    raiz = leer_xml(xs)
+    with sin_recoleccion():
+        e = Escena(xs, raiz)
     _CACHE[clave] = e
     while len(_CACHE) > _CACHE_MAX:
         _CACHE.popitem(last=False)
@@ -287,7 +290,16 @@ class Escena:
 
     def _indice_columnas(self) -> dict[str, ET.Element]:
         if self._col_elem is None:
-            self._col_elem = {c.get("name"): c for c in self.escena_xml.iterfind("columns/column") if c.get("name")}
+            idx: dict[str, ET.Element] = {}
+            for c in self.escena_xml.iterfind("columns/column"):
+                n = c.get("name")
+                if not n:
+                    continue
+                previa = idx.get(n)
+                if previa is not None and previa.get("type") == COLUMNA_EXPOSICION and c.get("type") == COLUMNA_EXPOSICION:
+                    continue    # DX01: de varias columnas de dibujo con el mismo nombre, Harmony usa solo la primera del archivo
+                idx[n] = c
+            self._col_elem = idx
         return self._col_elem
 
     def elemento_de_columna(self, nombre: str | None) -> Elemento | None:
@@ -349,6 +361,22 @@ class Escena:
     def puertos_composite(self, ruta) -> list[int]:
         """Puertos de entrada con cable, ascendente."""
         return sorted(self._ent.get(self.ruta_norm(ruta), {}))
+
+    def puertos_declarados(self, ruta) -> list[tuple[int, str]]:
+        """P53: puertos declarados de un `MULTIPORT_IN`/`MULTIPORT_OUT` (`<ports><port idx type/>`), `(idx, tipo)` en orden de archivo, tengan cable o no.
+        Un nodo sin `ports` (o de otro tipo) da una lista vacia; un `port` con `idx` ilegible se salta y se avisa; sin `type` el tipo es `""`."""
+        r = self.ruta_norm(ruta)
+        n = self.nodos.get(r)
+        ps = n.elem.find("ports") if n is not None and n.tipo in (TIPO_MULTIPORT_IN, TIPO_MULTIPORT_OUT) else None
+        out: list[tuple[int, str]] = []
+        for p in ps if ps is not None else ():
+            if p.tag != "port":
+                continue
+            try:
+                out.append((int(p.get("idx")), p.get("type") or ""))
+            except (TypeError, ValueError):
+                self._aviso_una_vez(f"puerto declarado ilegible en {r}")
+        return out
 
     # ------------------------------------------------------------ grafo resuelto
 

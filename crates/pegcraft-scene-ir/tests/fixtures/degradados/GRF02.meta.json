@@ -1,0 +1,117 @@
+{
+ "id": "GRF02",
+ "titulo": "lineal con alfa 255 a 0 (interpolacion sin premultiplicar)",
+ "tipo": "linear",
+ "paradas_harmony": [
+  [
+   0.0,
+   255,
+   0,
+   0,
+   255
+  ],
+  [
+   1.0,
+   0,
+   0,
+   255,
+   0
+  ]
+ ],
+ "peg": {
+  "escala_x": 1,
+  "escala_y": 1,
+  "giro_grados": 0
+ },
+ "marco_y_compensacion": {
+  "marco": {
+   "ox": -500,
+   "oy": 0.0,
+   "xx": 1000,
+   "yy": 1000
+  },
+  "media_celda_px_imagen": [
+   -0.5,
+   0.5
+  ],
+  "delta_local": [
+   0.001157,
+   -0.001154
+  ]
+ },
+ "recorte_en_lienzo_1920x1080": [
+  737,
+  403,
+  1183,
+  677
+ ],
+ "comparar": {
+  "solo_interior": true,
+  "margen_px_del_borde": 3,
+  "tolerancia_8bit_color": 2,
+  "tolerancia_8bit_alfa": 2,
+  "nota": "el color de un pixel con alfa <= 8 no se compara (no esta definido en alfa straight)"
+ },
+ "error_medido_evaluacion_propia_vs_harmony": {
+  "color_max": 0.6,
+  "alfa_max": 0.6,
+  "media": 0.19,
+  "pixeles": 108204
+ },
+ "error_si_se_omite_la_media_celda": {
+  "color_max": 0.89,
+  "alfa_max": 0.89
+ },
+ "muestras_rgba": [
+  {
+   "x": 89,
+   "y": 137,
+   "rgba": [
+    207,
+    0,
+    48,
+    207
+   ]
+  },
+  {
+   "x": 178,
+   "y": 137,
+   "rgba": [
+    154,
+    0,
+    101,
+    154
+   ]
+  },
+  {
+   "x": 223,
+   "y": 137,
+   "rgba": [
+    128,
+    0,
+    128,
+    128
+   ]
+  },
+  {
+   "x": 267,
+   "y": 137,
+   "rgba": [
+    102,
+    0,
+    153,
+    102
+   ]
+  },
+  {
+   "x": 356,
+   "y": 137,
+   "rgba": [
+    49,
+    0,
+    206,
+    49
+   ]
+  }
+ ]
+}

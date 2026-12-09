@@ -1,0 +1,254 @@
+{
+ "id": "TX02",
+ "estado": "medido (una escena de trabajo; cuatro registros TCTC de formato verificado)",
+ "formato_tctc": {
+  "ubicacion": "registro 'TCTC' del TPAL (zlib) del .tvg",
+  "campos": "tag(4) + flag(1) + u32 (sin interpretar) + u32 n_bytes_pixeles + u32 ancho + u32 alto + u32 bpp(=32) + u16 cero + pixeles RGBA 8 bit, alfa recto (no premultiplicado), fila 0 arriba; los pixeles terminan justo antes del registro TCID siguiente",
+  "verificado_en": "4 registros de 3 escenas: n_bytes_pixeles == ancho*alto*4 en los 4; anchos x altos: 1452x674, 460x686, 5702x2234, 1906x782"
+ },
+ "mapeo": {
+  "entrada": "TGCO = (a, 0, 0, d, e, f) en unidades del dibujo, y hacia arriba (GR05b)",
+  "unidades_a_px": "px = (960 + k*X, 540 - k*Y), k = 0.288 (1920x1080, fieldChart 12), mas la cadena de pegs del READ",
+  "textura_a_dibujo": "X = e + a*(x/ancho), Y = (f + d) - d*(y/alto), con (x,y) en texels desde la esquina superior izquierda",
+  "escala_px_por_texel": "a/ancho*k*S (S = escala acumulada de los pegs)",
+  "pegs": "1 unidad de position.x = 60 px, 1 unidad de position.y = 45 px (hacia arriba): medidos con la misma textura"
+ },
+ "filtro": "bilineal 'afilado': peso fraccional t' = clamp((t-0.5)*s + 0.5, 0, 1) por eje, con s = px por texel (transicion de 1 px de pantalla); sobre RGBA premultiplicado",
+ "opacidad": "alfa_final = alfa_textura * opacity_del_READ; colores sin cambio",
+ "variantes_en_harmony_vs_modelo": [
+  {
+   "caso": "neutro",
+   "escala_peg": 1.0,
+   "desplazamiento_px": [
+    0,
+    0
+   ],
+   "px_ok_lineal": 0.9291,
+   "px_ok_nearest": 0.9519,
+   "px_ok_afilado": 1.0,
+   "escala_efectiva_px_por_texel": 2.457,
+   "esquina_sup_izq_px": [
+    -950.67,
+    -147.5
+   ]
+  },
+  {
+   "caso": "despl_x_1_unidad",
+   "escala_peg": 1.0,
+   "desplazamiento_px": [
+    60.0,
+    0
+   ],
+   "px_ok_lineal": 0.9293,
+   "px_ok_nearest": 0.9522,
+   "px_ok_afilado": 1.0,
+   "escala_efectiva_px_por_texel": 2.457,
+   "esquina_sup_izq_px": [
+    -890.67,
+    -147.5
+   ]
+  },
+  {
+   "caso": "despl_y_1_unidad",
+   "escala_peg": 1.0,
+   "desplazamiento_px": [
+    0,
+    -45.0
+   ],
+   "px_ok_lineal": 0.9278,
+   "px_ok_nearest": 0.9511,
+   "px_ok_afilado": 1.0,
+   "escala_efectiva_px_por_texel": 2.457,
+   "esquina_sup_izq_px": [
+    -950.67,
+    -192.5
+   ]
+  },
+  {
+   "caso": "peg_escala_0.3",
+   "escala_peg": 0.3,
+   "desplazamiento_px": [
+    0,
+    0
+   ],
+   "px_ok_lineal": 0.9954,
+   "px_ok_nearest": 0.9706,
+   "px_ok_afilado": 0.9964,
+   "escala_efectiva_px_por_texel": 0.7371,
+   "esquina_sup_izq_px": [
+    386.8,
+    333.75
+   ]
+  },
+  {
+   "caso": "peg_escala_0.4",
+   "escala_peg": 0.4,
+   "desplazamiento_px": [
+    0,
+    0
+   ],
+   "px_ok_lineal": 0.9962,
+   "px_ok_nearest": 0.9602,
+   "px_ok_afilado": 0.9962,
+   "escala_efectiva_px_por_texel": 0.9828,
+   "esquina_sup_izq_px": [
+    195.73,
+    265.0
+   ]
+  },
+  {
+   "caso": "peg_escala_0.5",
+   "escala_peg": 0.5,
+   "desplazamiento_px": [
+    0,
+    0
+   ],
+   "px_ok_lineal": 0.9937,
+   "px_ok_nearest": 0.9471,
+   "px_ok_afilado": 0.995,
+   "escala_efectiva_px_por_texel": 1.2285,
+   "esquina_sup_izq_px": [
+    4.66,
+    196.25
+   ]
+  },
+  {
+   "caso": "peg_escala_0.6",
+   "escala_peg": 0.6,
+   "desplazamiento_px": [
+    0,
+    0
+   ],
+   "px_ok_lineal": 0.9825,
+   "px_ok_nearest": 0.9472,
+   "px_ok_afilado": 0.9981,
+   "escala_efectiva_px_por_texel": 1.4742,
+   "esquina_sup_izq_px": [
+    -186.4,
+    127.5
+   ]
+  },
+  {
+   "caso": "peg_escala_0.8",
+   "escala_peg": 0.8,
+   "desplazamiento_px": [
+    0,
+    0
+   ],
+   "px_ok_lineal": 0.9502,
+   "px_ok_nearest": 0.9499,
+   "px_ok_afilado": 1.0,
+   "escala_efectiva_px_por_texel": 1.9656,
+   "esquina_sup_izq_px": [
+    -568.54,
+    -10.0
+   ]
+  },
+  {
+   "caso": "peg_escala_1.2",
+   "escala_peg": 1.2,
+   "desplazamiento_px": [
+    0,
+    0
+   ],
+   "px_ok_lineal": 0.9099,
+   "px_ok_nearest": 0.9557,
+   "px_ok_afilado": 1.0,
+   "escala_efectiva_px_por_texel": 2.9484,
+   "esquina_sup_izq_px": [
+    -1332.81,
+    -285.0
+   ]
+  },
+  {
+   "caso": "peg_escala_1.6",
+   "escala_peg": 1.6,
+   "desplazamiento_px": [
+    0,
+    0
+   ],
+   "px_ok_lineal": 0.893,
+   "px_ok_nearest": 0.9638,
+   "px_ok_afilado": 1.0,
+   "escala_efectiva_px_por_texel": 3.9312,
+   "esquina_sup_izq_px": [
+    -2097.08,
+    -560.0
+   ]
+  }
+ ],
+ "opacidad_casos": [
+  {
+   "caso": "opacidad_44",
+   "opacidad_read": 0.44,
+   "alfa_en_interior_opaco_0_255": 112,
+   "px_ok_afilado": 1.0
+  },
+  {
+   "caso": "opacidad_100",
+   "opacidad_read": 1.0,
+   "alfa_en_interior_opaco_0_255": 255,
+   "px_ok_afilado": 1.0
+  }
+ ],
+ "controles_negativos": [
+  {
+   "control": "modelo_completo",
+   "px_ok": 1.0
+  },
+  {
+   "control": "textura_boca_abajo",
+   "px_ok": 0.525
+  },
+  {
+   "control": "esquina_f_en_vez_de_f_mas_d",
+   "px_ok": 0.0
+  },
+  {
+   "control": "k_0.30_en_vez_de_0.288",
+   "px_ok": 0.6424
+  },
+  {
+   "control": "k_0.28_en_vez_de_0.288",
+   "px_ok": 0.6712
+  }
+ ],
+ "escena_completa": {
+  "descripcion": "escena de trabajo con el relleno de textura bajo un fondo, dos capas de imagen al 40 % (a pantalla completa y reducida en un recuadro), 1920x1080, fotogramas 1 y 30",
+  "regiones_antes": {
+   "cielo": {
+    "fraccion": 0.3215,
+    "px_ok": 0.0243,
+    "perdida_sobre_total": 0.3137
+   },
+   "recuadro": {
+    "fraccion": 0.1193,
+    "px_ok": 0.0,
+    "perdida_sobre_total": 0.1193
+   },
+   "resto": {
+    "fraccion": 0.5592,
+    "px_ok": 0.9416,
+    "perdida_sobre_total": 0.0327
+   }
+  },
+  "px_ok_total_antes": [
+   0.5343,
+   0.5345
+  ],
+  "px_ok_total_despues_del_modelo": [
+   0.9773,
+   0.9775
+  ],
+  "regiones_despues": {
+   "cielo": 0.9883,
+   "recuadro": 1.0,
+   "resto": 0.9661
+  },
+  "pila_de_alfa": {
+   "cielo": "1-(1-0.40)(1-0.44)=0.664 -> 169/255 sobre negro (medido 169)",
+   "recuadro": "1-(1-0.40)(1-0.44)(1-0.40)=0.798 -> 204 (medido 204)",
+   "sin_textura": "0.40 -> 102 y 0.64 -> 163 (lo que sale hoy)"
+  }
+ }
+}

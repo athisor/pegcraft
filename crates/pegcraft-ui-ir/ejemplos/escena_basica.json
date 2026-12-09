@@ -1,0 +1,93 @@
+{
+  "scene_ir": 1,
+  "canvas": { "width": 640, "height": 360, "background": "#20242c" },
+  "layers": [
+    {
+      "type": "shape",
+      "id": "cielo",
+      "geometry": { "rect": { "x": 0, "y": 0, "width": 640, "height": 360 } },
+      "fill": {
+        "paint": {
+          "type": "linear", "x1": 0, "y1": 0, "x2": 0, "y2": 360,
+          "stops": [ { "offset": 0, "color": "#27407a" }, { "offset": 1, "color": "#9ec3e8" } ]
+        }
+      }
+    },
+    {
+      "type": "shape",
+      "id": "sol",
+      "geometry": { "ellipse": { "cx": 500, "cy": 90, "rx": 46, "ry": 46 } },
+      "fill": {
+        "paint": {
+          "type": "radial", "cx": 500, "cy": 90, "r": 46,
+          "stops": [ { "offset": 0, "color": "#fff2b0" }, { "offset": 1, "color": "#ff9a2a" } ]
+        }
+      }
+    },
+    {
+      "type": "group",
+      "id": "colinas",
+      "children": [
+        {
+          "type": "shape",
+          "id": "colina_lejana",
+          "geometry": { "path": "M 0 260 C 120 190 240 210 360 250 C 460 280 560 220 640 240 L 640 360 L 0 360 Z" },
+          "fill": { "paint": { "type": "solid", "color": "#3d6b5e" } }
+        },
+        {
+          "type": "shape",
+          "id": "colina_cercana",
+          "geometry": { "path": "M 0 310 C 140 270 300 300 420 320 C 520 336 590 300 640 306 L 640 360 L 0 360 Z" },
+          "fill": { "paint": { "type": "solid", "color": "#2a4a41" } }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "id": "figura",
+      "transform": [1, 0, 0, 1, 120, 120],
+      "children": [
+        {
+          "type": "shape",
+          "id": "cuerpo",
+          "geometry": { "rect": { "x": 0, "y": 40, "width": 70, "height": 100, "radius": 10 } },
+          "fill": { "paint": { "type": "solid", "color": "#e0653a" } },
+          "stroke": { "paint": { "type": "solid", "color": "#2b1a14" }, "width": 4, "join": "round" }
+        },
+        {
+          "type": "shape",
+          "id": "cabeza",
+          "geometry": { "ellipse": { "cx": 35, "cy": 18, "rx": 26, "ry": 24 } },
+          "fill": { "paint": { "type": "solid", "color": "#f2c9a0" } },
+          "stroke": { "paint": { "type": "solid", "color": "#2b1a14" }, "width": 4 }
+        },
+        {
+          "type": "shape",
+          "id": "ojo",
+          "geometry": { "ellipse": { "cx": 44, "cy": 14, "rx": 4, "ry": 5 } },
+          "fill": { "paint": { "type": "solid", "color": "#1b1b1b" } }
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "id": "reflejo",
+      "opacity": 0.55,
+      "blur": 4,
+      "blend": "screen",
+      "geometry": { "ellipse": { "cx": 320, "cy": 330, "rx": 180, "ry": 18 } },
+      "fill": { "paint": { "type": "solid", "color": "#bcd7ff" } },
+      "mattes": [
+        {
+          "mode": "inside",
+          "source": {
+            "type": "shape",
+            "id": "recorte",
+            "geometry": { "rect": { "x": 160, "y": 300, "width": 320, "height": 60 } },
+            "fill": { "paint": { "type": "solid", "color": "#ffffff" } }
+          }
+        }
+      ]
+    }
+  ]
+}

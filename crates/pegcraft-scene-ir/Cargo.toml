@@ -1,0 +1,13 @@
+[package]
+name = "pegcraft-scene-ir"
+version = "0.1.0"
+edition = "2021"
+description = "Contrato scene_ir v1 (lienzo 2D ya resuelto) y su rasterizador CPU determinista"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+kurbo = "0.13"
+tiny-skia = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+png = "0.18"

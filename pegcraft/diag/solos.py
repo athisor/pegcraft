@@ -3,7 +3,7 @@
 espejo) y distancia de contorno (media, p95, max, px)."""
 import json, os
 import numpy as np, cv2
-from ..medir.render import renderizar_pieza_sola
+from ..medir.render import renderizar_pieza_sola_ir
 
 alfa = lambda p: cv2.imread(str(p), cv2.IMREAD_UNCHANGED)[..., 3].astype(np.float32) / 255.0
 
@@ -44,15 +44,16 @@ def ecc(A, B):
         return "no converge"
 
 
-def solos(escena_json, carpeta_solo, salida, pares, fotograma=22, capas=None, sin_recorte=False):
+def solos(escena_json, carpeta_solo, salida, pares, fotograma=22):
     """pares: ['estado=Top/.../READ', ...]; el PNG de Harmony es <carpeta_solo>/<estado>-<fotograma:04d>.png (alfa).
-    Para varias piezas en un mismo solo: 'estado=idA+idB'. Escribe <salida>/resumen.json."""
+    Para varias piezas en un mismo solo: 'estado=idA+idB'. Escribe <salida>/resumen.json.
+    `escena_json` es un `scene_ir` 1.3 (`pegcraft hornear --procedencia`) y los ids son la `piece.source` o la `piece.key`."""
     os.makedirs(salida, exist_ok=True)
     res = {}
     for kv in pares:
         est, rid = kv.split("=", 1)
         png = os.path.join(salida, f"{est}.png")
-        ok = renderizar_pieza_sola(escena_json, rid.split("+"), png, capas, sin_recorte)
+        ok = renderizar_pieza_sola_ir(escena_json, rid.split("+"), png)
         B = alfa(png) if ok else np.zeros((1080, 1920), np.float32)
         A = alfa(os.path.join(carpeta_solo, f"{est}-{fotograma:04d}.png"))
         r = {"caja_ref": caja(A), "caja_mio": caja(B), "px_ref": int((A > .5).sum()), "px_mio": int((B > .5).sum())}

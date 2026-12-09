@@ -5,13 +5,16 @@ Uso:
   python sintetico/esperado.py --dir CARPETA [--verificar]
 
 Origen de cada dato: "regla" = calculado por reglas observadas o medidas (R1 yLocal primero, R2 columnas, R3 canales,
-R8 apagado propio, R9 padre, R10 preorden, R11 dibujo; grafo P09-P12); "paridad" = convencion de compatibilidad aun no
-medida en Harmony (R4 matriz, R5 cadena, R6 READ propio, R7 Z, herencia del apagado, guardas de trayectoria 3D: A3-01). Los valores
+R8 apagado propio, R9 padre, R10 preorden, R11 dibujo; grafo P09-P12; Z sin los PEG apagados: A8-02; matriz sin rotacion ni sesgo: A4-02);
+"convencion" = convencion aun no medida en Harmony (R5 cadena, R6 READ propio, herencia del apagado, guardas de trayectoria 3D: A3-01).
+(Antes la etiqueta se llamaba "paridad", por el modo del lector que la reproducia; ese modo se retiro y con el la matriz con rotacion o sesgo
+y la Z de un PEG apagado, que eran de ese modo y no estan medidas: ahora salen `null`.) Los valores
 medidos en Harmony (A7b-01..A7b-10) van en el campo `medicion`, que este programa NO calcula: lo conserva al regenerar y se incrusta con
 `esperado.py ESPEC.json --medicion bloque.json`.
 
 Limites a proposito: la matriz solo se da cuando posicion XY, pivote y offset XY son 0 (la unidad de la traslacion en la matriz
--campos- no esta fijada en una regla); las columnas tipo 3 con manijas Bezier solo se evaluan en cuadros de llave; la trayectoria 3D,
+-campos- no esta fijada en una regla), ningun transformador de la cadena rota ni tiene sesgo (Harmony compensa el aspecto: A4-02, A4-05; este programa
+no implementa esa composicion) y, en un READ, el pivote implicito c_x de las metricas es 0 (C02); las columnas tipo 3 con manijas Bezier solo se evaluan en cuadros de llave; la trayectoria 3D,
 solo en llaves, con un punto o con puntos coincidentes. Lo no calculable sale `null` ("sin referencia").
 """
 import argparse
@@ -131,7 +134,9 @@ class Modelo:
         """R1: columna si existe; si no val; si no defecto. -> (valor, origen)"""
         a = self._attr(ruta, clave)
         if isinstance(a, dict) and a.get("col"):
-            return self.col3(a["col"], f)
+            c = self.columnas.get(a["col"])
+            if not (c is not None and c.get("tipo") == 3 and not c.get("puntos")):      # A8-07: columna SIN puntos -> manda el val del atributo
+                return self.col3(a["col"], f)
         if isinstance(a, dict):
             a = a.get("val", DEFECTOS.get(clave, 0))
         return (DEFECTOS.get(clave, 0) if a is None else float(a)), "regla"
@@ -163,17 +168,17 @@ class Modelo:
         c = self.columnas[nombre]
         pts = sorted(c["puntos"], key=lambda p: p["t"])
         if len(pts) == 1:
-            return tuple(pts[0]["v"]), "paridad"                         # guarda: un punto = constante
+            return tuple(pts[0]["v"]), "convencion"                         # guarda: un punto = constante
         for p in pts:
             if p["t"] == f:
-                return tuple(p["v"]), ("paridad" if any(pts[i]["v"] == pts[i + 1]["v"] for i in range(len(pts) - 1)) else "regla")
+                return tuple(p["v"]), ("convencion" if any(pts[i]["v"] == pts[i + 1]["v"] for i in range(len(pts) - 1)) else "regla")
         if f < pts[0]["t"]:
-            return tuple(pts[0]["v"]), "paridad"
+            return tuple(pts[0]["v"]), "convencion"
         if f > pts[-1]["t"]:
-            return tuple(pts[-1]["v"]), "paridad"
+            return tuple(pts[-1]["v"]), "convencion"
         for a, b in zip(pts, pts[1:]):
             if a["t"] < f < b["t"] and a["v"] == b["v"]:
-                return tuple(a["v"]), "paridad"                          # cuerda nula: constante
+                return tuple(a["v"]), "convencion"                          # cuerda nula: constante
         raise SinReferencia(f"trayectoria entre llaves en {f}")
 
     def dibujo(self, ruta, f):
@@ -186,7 +191,7 @@ class Modelo:
             if f in cuadros(s["cuadros"]):
                 e = self.elementos[c["elemento"]]
                 return {"elemento_id": c["elemento"], "elemento": e["nombre"], "carpeta": e.get("carpeta", e["nombre"]),
-                        "dibujo": s["dibujo"], "ruta_relativa": f"elements/{e.get('carpeta', e['nombre'])}/{e.get('carpeta', e['nombre'])}-{s['dibujo']}.tvg"}
+                        "dibujo": s["dibujo"], "ruta_relativa": f"elements/{e.get('carpeta', e['nombre'])}/{e['nombre']}-{s['dibujo']}.tvg"}
         return None
 
     def posicion(self, ruta, f):
@@ -199,8 +204,14 @@ class Modelo:
         for k in ("position/x", "position/y", "position/z"):
             val, oo = self.valor(ruta, k, f)
             v.append(val)
-            o = "paridad" if oo == "paridad" else o
+            o = "convencion" if oo == "convencion" else o
         return tuple(v), o
+
+    def pivote_de_peg(self, ruta, clave):
+        """C01 (medido): Harmony ignora la columna del pivote de un PEG; vale el `val` del atributo."""
+        a = self._attr(ruta, clave)
+        v = a.get("val", DEFECTOS.get(clave, 0)) if isinstance(a, dict) else a
+        return float(DEFECTOS.get(clave, 0) if v is None else v)
 
     def canales(self, ruta, f):
         pos, o1 = self.posicion(ruta, f)
@@ -208,9 +219,8 @@ class Modelo:
         sy, o3 = self.valor(ruta, "scale/y", f)
         rot, o4 = self.valor(ruta, "rotation/anglez", f)
         sk, o5 = self.valor(ruta, "skew", f)
-        px, _ = self.valor(ruta, "pivot/x", f)
-        py, _ = self.valor(ruta, "pivot/y", f)
-        origen = "paridad" if "paridad" in (o1, o2, o3, o4, o5) else "regla"
+        px, py = (self.pivote_de_peg(ruta, k) if self.nodos[ruta]["tipo"] == "PEG" else self.valor(ruta, k, f)[0] for k in ("pivot/x", "pivot/y"))
+        origen = "convencion" if "convencion" in (o1, o2, o3, o4, o5) else "regla"
         pre = "offset" if self.nodos[ruta]["tipo"] == "READ" else "posicion"
         c = {"escala.x": sx, "escala.y": sy, "rotacion": rot, "sesgo": sk, "pivote.x": px, "pivote.y": py}
         if pre == "posicion":
@@ -222,15 +232,24 @@ class Modelo:
             c.update({"offset.x": ox, "offset.y": oy, "offset.z": oz})
         return {k: _r(v) for k, v in c.items()}, origen
 
-    # --- matrices (R4-R6; sesgo ignorado)
+    # --- matrices (A4-02, A4-05, R5, R6; solo escala, sin rotacion ni sesgo)
     def local(self, ruta, f):
         c, _ = self.canales(ruta, f)
         if c.get("posicion.x", 0) or c.get("posicion.y", 0) or c.get("offset.x", 0) or c.get("offset.y", 0) \
                 or c["pivote.x"] or c["pivote.y"]:
             raise SinReferencia("traslacion/pivote distintos de 0")
-        t = math.radians(c["rotacion"])
-        co, si = math.cos(t), math.sin(t)
-        return [[co * c["escala.x"], -si * c["escala.y"], 0.0], [si * c["escala.x"], co * c["escala.y"], 0.0]]
+        if c["rotacion"] or c["sesgo"]:
+            raise SinReferencia("rotacion o sesgo: la matriz de Harmony compensa el aspecto (A4-02, A4-05), no se calcula aqui")
+        if self.nodos[ruta]["tipo"] == "READ" and abs(self.pivote_implicito_x()) > 1e-12:
+            raise SinReferencia("READ con pivote implicito c_x distinto de 0 (C02)")
+        return [[c["escala.x"], 0.0, 0.0], [0.0, c["escala.y"], 0.0]]
+
+    def pivote_implicito_x(self):
+        """C02: c_x = 16*aY/aX - 12*nX/nY (campos); 0 con las metricas por omision (4, 3, 24, 24)."""
+        m = {"unitAspectRatioX": 4, "unitAspectRatioY": 3, "numberOfUnitsX": 24, "numberOfUnitsY": 24}
+        if not self.spec.get("sin_metrics"):
+            m.update(self.spec.get("metrics", {}))
+        return 16 * m["unitAspectRatioY"] / m["unitAspectRatioX"] - 12 * m["numberOfUnitsX"] / m["numberOfUnitsY"]
 
     def es_identidad_propia(self, ruta, f):
         c, _ = self.canales(ruta, f)
@@ -270,7 +289,7 @@ def _evaluar_nodo(m, ruta, f):
     cadena, cortada = m.cadena(ruta, f)
     e = {"tipo": n["tipo"], "padre": m.padre(ruta), "apagado": n["apagado"], "apagado_efectivo": m.apagado_efectivo(ruta),
          "cadena": cadena, "cortada": cortada}
-    org = {"apagado": "regla", "apagado_efectivo": "paridad", "cadena": "paridad"}
+    org = {"apagado": "regla", "apagado_efectivo": "convencion", "cadena": "convencion"}
     try:
         e["canales"], org["canales"] = m.canales(ruta, f)
     except SinReferencia:
@@ -279,29 +298,34 @@ def _evaluar_nodo(m, ruta, f):
         d = m.dibujo(ruta, f)
         e["dibujo"] = d
         org["dibujo"] = "regla"
-    # Z (R7): suma de posicion.z de los PEG de la cadena (apagados incluidos) + offset.z del propio READ
+    # Z (R7): suma de posicion.z de los PEG de la cadena SIN los apagados (A8-02: un PEG apagado no suma su Z) + offset.z del propio READ
+    org["z"] = "regla"
     try:
         z = 0.0
         for r in cadena:
-            if m.nodos[r]["tipo"] == "PEG":
-                z += m.posicion(r, f)[0][2]
+            if m.nodos[r]["tipo"] == "PEG" and not m.nodos[r]["apagado"]:
+                (px, py, pz), oz = m.posicion(r, f)
+                z += pz
+                if oz == "convencion":
+                    org["z"] = "convencion"
         if n["tipo"] == "READ":
             z += m.valor(ruta, "offset/z", f)[0]
         e["z"] = 0.0 if cortada else _r(z)
     except SinReferencia:
         e["z"] = None
-    org["z"] = "paridad"
     try:
         if cortada:
             e["matriz"] = None
         else:
             mat = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]]
             for r in reversed(cadena):                       # del mas lejano al mas cercano: padre * hijo * ... * propio
+                if m.nodos[r]["tipo"] == "PEG" and m.nodos[r]["apagado"]:
+                    continue                                 # A8-02: un PEG apagado es la identidad
                 mat = _mul(mat, m.local(r, f))
             e["matriz"] = [[_r(v) for v in fila] for fila in mat]
     except SinReferencia:
         e["matriz"] = None
-    org["matriz"] = "paridad"
+    org["matriz"] = "regla"
     e["origen"] = org
     return e
 
@@ -320,7 +344,7 @@ def calcular(spec):
     evaluacion = {}
     for f in spec.get("evaluar", [1]):
         evaluacion[str(f)] = {r: _evaluar_nodo(m, r, f) for r in m.orden if m.nodos[r]["tipo"] in ("READ", "PEG")}
-    tiene_paridad = any(v == "paridad" for fr in evaluacion.values() for e in fr.values() for v in e["origen"].values())
+    tiene_convencion = any(v == "convencion" for fr in evaluacion.values() for e in fr.values() for v in e["origen"].values())
     atr = {}
     for t in spec.get("atributos_texto", []):
         ruta = f"Top/{t['nodo']}"
@@ -332,8 +356,8 @@ def calcular(spec):
     return {
         "caso": spec["nombre"], "version_formato": 1,
         "descripcion": spec.get("descripcion", ""),
-        "origen": "paridad" if tiene_paridad else "regla",
-        "origen_por_bloque": {"grafo": "regla", "atributos": "regla", "evaluacion": "paridad" if tiene_paridad else "regla"},
+        "origen": "convencion" if tiene_convencion else "regla",
+        "origen_por_bloque": {"grafo": "regla", "atributos": "regla", "evaluacion": "convencion" if tiene_convencion else "regla"},
         "medicion": {"estado": "pendiente", "nota": "los valores medidos en Harmony llegan en la ola 2"},
         "escena": {"fotogramas": int(spec.get("fotogramas", 24)), "fps": spec.get("fps", 24)},
         "nodos": nodos,

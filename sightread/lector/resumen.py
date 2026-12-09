@@ -45,8 +45,7 @@ def resumen(e: Escena) -> dict:
         "columnas_de_dibujo": e.n_columnas_de_dibujo(),
         "fotogramas": e.n_fotogramas,
         "apagados": sum(1 for n in e.nodos.values() if n.apagado),
-        # regla de paridad (A2-03): cuenta todo tipo que contenga COMPOSITE (incluye DeformationCompositeModule)
-        "composites": sum(c for t, c in por_tipo.items() if TIPO_COMPOSITE in t.upper()),
+        "composites": por_tipo.get(TIPO_COMPOSITE, 0),
         "backdrops": len(e.backdrops),
         "avisos": list(e.avisos),
     }
