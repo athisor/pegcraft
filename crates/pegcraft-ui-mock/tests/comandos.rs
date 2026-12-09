@@ -651,6 +651,7 @@ fn transformar_la_seleccion_es_un_unico_paso_de_deshacer() {
                 d_rot: 0.0,
                 d_sx: 0.0,
                 d_sy: 0.0,
+                anchor: None,
                 commit: false,
             },
         );
@@ -668,6 +669,7 @@ fn transformar_la_seleccion_es_un_unico_paso_de_deshacer() {
             d_rot: 0.0,
             d_sx: 0.0,
             d_sy: 0.0,
+            anchor: None,
             commit: true,
         },
     );
@@ -698,6 +700,7 @@ fn transformar_rota_y_escala_y_respeta_los_bloqueos() {
             d_rot: 0.0,
             d_sx: 0.5,
             d_sy: 0.5,
+            anchor: None,
             commit: true,
         },
     );
@@ -723,6 +726,7 @@ fn transformar_rota_y_escala_y_respeta_los_bloqueos() {
             d_rot: 0.0,
             d_sx: 0.0,
             d_sy: 0.0,
+            anchor: None,
             commit: true,
         },
     );
@@ -736,6 +740,7 @@ fn transformar_rota_y_escala_y_respeta_los_bloqueos() {
             d_rot: 0.0,
             d_sx: 0.0,
             d_sy: 0.0,
+            anchor: None,
             commit: true
         }
     )
@@ -755,6 +760,7 @@ fn deshacer_a_mitad_de_un_gesto_lo_cancela() {
             d_rot: 0.0,
             d_sx: 0.0,
             d_sy: 0.0,
+            anchor: None,
             commit: false,
         },
     );
@@ -2004,4 +2010,37 @@ fn los_nombres_de_nodo_son_unicos_por_ambito() {
     let names = node_names(&b);
     let unique: BTreeSet<&String> = names.iter().collect();
     assert_eq!(names.len(), unique.len());
+}
+
+/// `d_sx`/`d_sy` son un incremento relativo al tamano actual de la caja (lo que manda el arrastre de una esquina cuadro a
+/// cuadro): la escala es multiplicativa, asi que la esquina arrastrada sigue al puntero en pasos sucesivos.
+fn escalar_en_pasos(paso: f32, pasos: usize) {
+    let mut b = MockBackend::new();
+    ok(&mut b, UiCommand::SelectLayer(Some("head".into())));
+    let c0 = b.snapshot().viewport.gizmos.selection_box.clone().unwrap();
+    assert_eq!(c0.rotation_deg, 0.0);
+    let fijo = [c0.center[0] - c0.half_size[0], c0.center[1] - c0.half_size[1]];
+    let mut esperado = c0.half_size;
+    for k in 1..=pasos {
+        ok(&mut b, UiCommand::TransformSelectionDraft { dx: 0.0, dy: 0.0, d_rot: 0.0, d_sx: paso, d_sy: paso, anchor: Some(fijo), commit: false });
+        esperado = [esperado[0] * (1.0 + paso), esperado[1] * (1.0 + paso)];
+        let c = b.snapshot().viewport.gizmos.selection_box.clone().unwrap();
+        assert!((c.half_size[0] - esperado[0]).abs() < 1e-2 && (c.half_size[1] - esperado[1]).abs() < 1e-2, "paso {k}: semieje {:?}, esperado {esperado:?}", c.half_size);
+        let esquina = [c.center[0] - c.half_size[0], c.center[1] - c.half_size[1]];
+        assert!((esquina[0] - fijo[0]).abs() < 1e-2 && (esquina[1] - fijo[1]).abs() < 1e-2, "paso {k}: la esquina fija se movio a {esquina:?}, debia quedar en {fijo:?}");
+        // la esquina opuesta (la que se arrastra) queda donde la pone el incremento acumulado
+        let opuesta = [c.center[0] + c.half_size[0], c.center[1] + c.half_size[1]];
+        let debe = [fijo[0] + 2.0 * esperado[0], fijo[1] + 2.0 * esperado[1]];
+        assert!((opuesta[0] - debe[0]).abs() < 1e-2 && (opuesta[1] - debe[1]).abs() < 1e-2, "paso {k}: la esquina arrastrada esta en {opuesta:?}, debia estar en {debe:?}");
+    }
+}
+
+#[test]
+fn escalar_con_ancla_encogiendo_en_pasos_sucesivos_deja_la_esquina_en_su_sitio() {
+    escalar_en_pasos(-0.2, 4);
+}
+
+#[test]
+fn escalar_con_ancla_creciendo_en_pasos_sucesivos_deja_la_esquina_en_su_sitio() {
+    escalar_en_pasos(0.25, 4);
 }

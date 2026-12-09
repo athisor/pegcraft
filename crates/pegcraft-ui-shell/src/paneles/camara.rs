@@ -58,6 +58,39 @@ pub fn esquinas(b: &OrientedBox) -> [[f32; 2]; 4] {
     loc.map(|p| [b.center[0] + p[0] * c - p[1] * s, b.center[1] + p[0] * s + p[1] * c])
 }
 
+/// Pieza elegible que queda encima en el punto `p` del lienzo (la ultima de la lista esta delante).
+pub fn pieza_en(g: &Gizmos, p: [f32; 2]) -> Option<String> {
+    g.pick_boxes.iter().rev().find(|b| en_caja(&b.bounds, p)).map(|b| b.layer_id.clone())
+}
+
+/// Todas las piezas elegibles en el punto `p`, de la de encima a la de debajo.
+pub fn piezas_en(g: &Gizmos, p: [f32; 2]) -> Vec<String> {
+    g.pick_boxes.iter().rev().filter(|b| en_caja(&b.bounds, p)).map(|b| b.layer_id.clone()).collect()
+}
+
+/// Mayus+clic: la seleccion que resulta de sumar la pieza clicada (o quitarla si ya estaba). `None` si no hay nada que cambiar
+/// (clic en el vacio) o si el resultado seria igual.
+pub fn alternar_capa(actuales: &[String], clicada: Option<&str>) -> Option<Vec<String>> {
+    let id = clicada?;
+    let mut v = actuales.to_vec();
+    match v.iter().position(|l| l == id) {
+        Some(i) => {
+            v.remove(i);
+        }
+        None => v.push(id.to_string()),
+    }
+    Some(v)
+}
+
+/// Con Alt+clic: la pieza que sigue a la elegida en la pila bajo el punto (da la vuelta); sin elegida en la pila, la de encima.
+pub fn pieza_siguiente(g: &Gizmos, p: [f32; 2], actual: Option<&str>) -> Option<String> {
+    let pila = piezas_en(g, p);
+    match actual.and_then(|a| pila.iter().position(|x| x == a)) {
+        Some(i) => Some(pila[(i + 1) % pila.len()].clone()),
+        None => pila.into_iter().next(),
+    }
+}
+
 /// Punto de la pantalla dentro de la caja? (en el espacio local de la caja).
 pub fn en_caja(b: &OrientedBox, p: [f32; 2]) -> bool {
     let (s, c) = b.rotation_deg.to_radians().sin_cos();
@@ -71,6 +104,28 @@ enum Asa {
     Mover,
     Esquina(usize),
     Rotar,
+    /// El circulo del pivote: arrastrarlo mueve el centro de giro y de escala, no la pieza.
+    Pivote,
+}
+
+/// Distancia (en pixeles de pantalla) hasta la que un arrastre que empieza fuera de una esquina de la caja gira la pieza.
+const RADIO_GIRO_ESQUINA: f32 = 28.0;
+/// Radio de agarre de las asas de esquina y de giro.
+const RADIO_ASA: f32 = 8.0;
+/// Radio de agarre del pivote: menor que el resto para no tapar una pieza chica que lo lleva en el centro.
+const RADIO_PIVOTE: f32 = 5.0;
+
+fn radio_de(a: Asa) -> f32 {
+    if a == Asa::Pivote {
+        RADIO_PIVOTE
+    } else {
+        RADIO_ASA
+    }
+}
+
+/// Asa que se agarra en `p`: la primera de la lista (el pivote va primero) cuyo radio de agarre contiene el punto.
+fn asa_en(asas: &[(Asa, Pos2)], p: Pos2) -> Option<Asa> {
+    asas.iter().find(|(a, c)| c.distance(p) < radio_de(*a)).map(|(a, _)| *a)
 }
 
 pub fn mostrar(ui: &mut Ui, cx: &mut Cx) {
@@ -157,16 +212,79 @@ pub fn mostrar(ui: &mut Ui, cx: &mut Cx) {
             cx.cmd(UiCommand::SetViewTransform { zoom: t.zoom, pan: t.pan, rotation_deg: r });
         }
         _ => {
+            let herramienta_de_seleccion = matches!(tool.as_str(), "select" | "transform");
+            // clic: elegir la pieza que queda encima en ese punto (o ninguna)
+            if herramienta_de_seleccion && resp.clicked() {
+                if let Some(p) = ptr {
+                    // Alt+clic baja por la pila de piezas que cubren el punto
+                    let elegida = if ui.input(|i| i.modifiers.alt) { pieza_siguiente(g, vista.a_lienzo(p), cx.s.selection.selected_layer.as_deref()) } else { pieza_en(g, vista.a_lienzo(p)) };
+                    if ui.input(|i| i.modifiers.shift) {
+                        // Mayus+clic: suma la pieza a la seleccion o la quita si ya estaba (en el vacio no hace nada)
+                        if let Some(nueva) = alternar_capa(&cx.s.selection.layers(), elegida.as_deref()) {
+                            cx.cmd(UiCommand::SelectLayers(nueva));
+                        }
+                    } else if elegida != cx.s.selection.selected_layer || cx.s.selection.layers().len() > 1 {
+                        cx.cmd(UiCommand::SelectLayer(elegida));
+                    }
+                }
+            }
             if resp.drag_started() {
-                if let (Some(p), Some(b)) = (ptr, &g.selection_box) {
+                // el agarre se decide donde se pulso, no donde esta el puntero cuando egui da por iniciado el arrastre
+                let ptr = ui.input(|i| i.pointer.press_origin()).or(ptr);
+                // arrastrar una pieza que aun no esta elegida la elige y la mueve en el mismo gesto
+                let mut caja_destino = g.selection_box.clone();
+                let mut cambio_de_pieza = false;
+                let es_transformar = tool == "transform";
+                if herramienta_de_seleccion {
+                    if let Some(p) = ptr {
+                        let sobre_asa = asa_en(&asas, p).is_some();
+                        let dentro_de_la_actual = g.selection_box.as_ref().is_some_and(|b| en_caja(b, vista.a_lienzo(p)));
+                        // el anillo fuera de una esquina de la caja de la seleccion es de giro, aunque debajo haya otra pieza
+                        let anillo_de_giro = es_transformar && !dentro_de_la_actual &&g.selection_box.as_ref().is_some_and(|b| esquinas(b).iter().any(|e| vista.a_pantalla(*e).distance(p) < RADIO_GIRO_ESQUINA));
+                        if !sobre_asa && !dentro_de_la_actual && !anillo_de_giro {
+                            if let Some(id) = pieza_en(g, vista.a_lienzo(p)) {
+                                caja_destino = g.pick_boxes.iter().find(|b| b.layer_id == id).map(|b| b.bounds.clone());
+                                cx.cmd(UiCommand::SelectLayer(Some(id)));
+                                cambio_de_pieza = true;
+                            }
+                        }
+                    }
+                }
+                cx.st.camara.caja_gesto = caja_destino.clone();
+                // un arrastre sin agarre (vacio, o fuera de la caja de la seleccion) dibuja una banda
+                let mut hay_asa = false;
+                let id_banda = resp.id.with("banda");
+                if let (Some(p), Some(b)) = (ptr, &caja_destino) {
                     cx.st.camara.arrastrando = true;
-                    let asa = asas.iter().find(|(_, c)| c.distance(p) < 8.0).map(|(a, _)| *a).or_else(|| if en_caja(b, vista.a_lienzo(p)) { Some(Asa::Mover) } else { None });
+                    let asa = if cambio_de_pieza {
+                        Some(Asa::Mover)
+                    } else {
+                        asa_en(&asas, p).or_else(|| {
+                            if en_caja(b, vista.a_lienzo(p)) {
+                                Some(Asa::Mover)
+                            } else if es_transformar && esquinas(b).iter().any(|e| vista.a_pantalla(*e).distance(p) < RADIO_GIRO_ESQUINA) {
+                                // fuera de la caja y cerca de una esquina: gira alrededor del pivote (convencion habitual de los editores)
+                                Some(Asa::Rotar)
+                            } else {
+                                None
+                            }
+                        })
+                    };
+                    hay_asa = asa.is_some();
                     let id = resp.id.with("asa");
                     ui.data_mut(|d| d.insert_temp(id, asa.map(|a| match a {
                         Asa::Mover => 0u8,
                         Asa::Esquina(i) => 10 + i as u8,
                         Asa::Rotar => 1,
+                        Asa::Pivote => 2,
                     })));
+                    ui.data_mut(|d| d.insert_temp(resp.id.with("mov"), (p, [0.0f32, 0.0f32])));
+                }
+                if !hay_asa && herramienta_de_seleccion {
+                    cx.st.camara.arrastrando = false;
+                    ui.data_mut(|d| d.insert_temp(id_banda, ptr));
+                } else {
+                    ui.data_mut(|d| d.insert_temp::<Option<Pos2>>(id_banda, None));
                 }
             }
             if resp.dragged() && cx.st.camara.arrastrando {
@@ -175,18 +293,41 @@ pub fn mostrar(ui: &mut Ui, cx: &mut Cx) {
                 let asa = codigo.flatten().map(|c| match c {
                     0 => Asa::Mover,
                     1 => Asa::Rotar,
+                    2 => Asa::Pivote,
                     n => Asa::Esquina((n - 10) as usize),
                 });
-                if let (Some(a), Some(b), Some(p)) = (asa, &g.selection_box, ptr) {
+                // en el cuadro en que se elige la pieza arrastrada aun no hay caja en la instantanea: se usa la del gesto
+                let caja_actual = g.selection_box.clone().or_else(|| cx.st.camara.caja_gesto.clone());
+                if let (Some(a), Some(b), Some(p)) = (asa, &caja_actual, ptr) {
                     let (mut dx, mut dy, mut dr, mut dsx, mut dsy) = (0.0, 0.0, 0.0, 0.0, 0.0);
-                    let d = vista.delta_lienzo(resp.drag_delta());
+                    let mut ancla = None;
+                    let mut solo_pivote = false;
+                    let mods = ui.input(|i| i.modifiers);
+                    let mut d = vista.delta_lienzo(resp.drag_delta());
                     match a {
+                        Asa::Pivote => {
+                            // el pivote sigue al puntero; la pieza no se toca
+                            let pos = vista.a_lienzo(p);
+                            cx.borrador(UiCommand::MovePivot { pos, commit: false }, UiCommand::MovePivot { pos, commit: true });
+                            solo_pivote = true;
+                        }
                         Asa::Mover => {
+                            let id_mov = resp.id.with("mov");
+                            let (origen, aplicado): (Pos2, [f32; 2]) = ui.data(|x| x.get_temp(id_mov)).unwrap_or((p, [0.0, 0.0]));
+                            if mods.shift {
+                                // Mayus: el desplazamiento total desde donde se pulso se restringe al eje dominante
+                                let tot = p - origen;
+                                let eje = if tot.x.abs() >= tot.y.abs() { Vec2::new(tot.x, 0.0) } else { Vec2::new(0.0, tot.y) };
+                                let objetivo = vista.delta_lienzo(eje);
+                                d = [objetivo[0] - aplicado[0], objetivo[1] - aplicado[1]];
+                            }
                             dx = d[0];
                             dy = d[1];
+                            ui.data_mut(|x| x.insert_temp(id_mov, (origen, [aplicado[0] + dx, aplicado[1] + dy])));
                         }
                         Asa::Rotar => {
-                            let c = vista.a_pantalla(b.center);
+                            // gira alrededor del pivote (el centro de la caja salvo que el usuario lo haya movido)
+                            let c = vista.a_pantalla(g.pivot.unwrap_or(b.center));
                             let ant = p - resp.drag_delta() - c;
                             let ahora = p - c;
                             let mut da = (ahora.y.atan2(ahora.x) - ant.y.atan2(ant.x)).to_degrees();
@@ -202,16 +343,65 @@ pub fn mostrar(ui: &mut Ui, cx: &mut Cx) {
                             let signo = [[-1.0, -1.0], [1.0, -1.0], [1.0, 1.0], [-1.0, 1.0]][i];
                             dsx = lx * signo[0] / (2.0 * b.half_size[0]).max(1.0);
                             dsy = ly * signo[1] / (2.0 * b.half_size[1]).max(1.0);
+                            // la esquina opuesta se queda donde esta
+                            ancla = Some(esquinas(b)[(i + 2) % 4]);
+                            if mods.shift {
+                                // Mayus: proporcional, con el cambio relativo mayor de los dos ejes
+                                let m = if dsx.abs() >= dsy.abs() { dsx } else { dsy };
+                                dsx = m;
+                                dsy = m;
+                            }
+                            if mods.alt {
+                                // Alt: desde el centro; la esquina sigue al puntero porque el lado opuesto se mueve igual
+                                dsx *= 2.0;
+                                dsy *= 2.0;
+                                ancla = Some(b.center);
+                            }
                         }
                     }
-                    cx.borrador(
-                        UiCommand::TransformSelectionDraft { dx, dy, d_rot: dr, d_sx: dsx, d_sy: dsy, commit: false },
-                        UiCommand::TransformSelectionDraft { dx: 0.0, dy: 0.0, d_rot: 0.0, d_sx: 0.0, d_sy: 0.0, commit: true },
-                    );
+                    if !solo_pivote {
+                        cx.borrador(
+                            UiCommand::TransformSelectionDraft { dx, dy, d_rot: dr, d_sx: dsx, d_sy: dsy, anchor: ancla, commit: false },
+                            UiCommand::TransformSelectionDraft { dx: 0.0, dy: 0.0, d_rot: 0.0, d_sx: 0.0, d_sy: 0.0, anchor: None, commit: true },
+                        );
+                    }
+                }
+            }
+            // banda: se dibuja mientras dura el arrastre y al soltar elige la pieza de encima que toca
+            let id_banda = resp.id.with("banda");
+            let origen_banda: Option<Option<Pos2>> = ui.data(|d| d.get_temp(id_banda));
+            if let (Some(Some(o)), Some(p)) = (origen_banda, ptr.or_else(|| ui.input(|i| i.pointer.latest_pos()))) {
+                let banda = Rect::from_two_pos(o, p);
+                if resp.dragged() {
+                    pintor.rect_filled(banda, 0.0, tema::ACENTO.gamma_multiply(0.15));
+                    pintor.rect_stroke(banda, 0.0, Stroke::new(1.0, tema::ACENTO), egui::StrokeKind::Inside);
+                }
+                if resp.drag_stopped() {
+                    let elegida = g.pick_boxes.iter().rev().find(|c| {
+                        let pts = esquinas(&c.bounds).map(|e| vista.a_pantalla(e));
+                        Rect::from_points(&pts).intersects(banda)
+                    });
+                    let id = elegida.map(|c| c.layer_id.clone());
+                    if id != cx.s.selection.selected_layer {
+                        cx.cmd(UiCommand::SelectLayer(id));
+                    }
                 }
             }
             if resp.drag_stopped() {
                 cx.st.camara.arrastrando = false;
+                ui.data_mut(|d| d.insert_temp::<Option<Pos2>>(id_banda, None));
+            }
+            // las demas piezas de una seleccion multiple se marcan con un contorno (la principal lleva la caja con asas)
+            for id in cx.s.selection.layers().iter().filter(|l| Some(*l) != cx.s.selection.selected_layer.as_ref()) {
+                if let Some(c) = g.pick_boxes.iter().find(|c| &c.layer_id == id) {
+                    let pts = esquinas(&c.bounds).map(|e| vista.a_pantalla(e));
+                    pintor.add(egui::Shape::closed_line(pts.to_vec(), Stroke::new(1.5, tema::ACENTO)));
+                }
+            }
+            // Escape con la camara enfocada suelta la seleccion
+            let con_seleccion = cx.s.selection.selected_layer.is_some() || !cx.s.selection.selected_nodes.is_empty();
+            if con_seleccion && cx.st.flyout.is_none() && cx.st.enfocado == Some(pegcraft_ui_contract::panels::CAMERA) && !ui.ctx().egui_wants_keyboard_input() && ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+                cx.cmd(UiCommand::SelectLayer(None));
             }
         }
     }
@@ -243,10 +433,17 @@ fn pintar_gizmos(pintor: &egui::Painter, vista: &Vista, g: &Gizmos, tool: &str) 
     let mut asas = Vec::new();
     let color = tema::ACENTO;
     if let Some(b) = &g.selection_box {
+        // el pivote va primero: si cae sobre una esquina o el centro, manda el pivote
+        if tool == "transform" {
+            if let Some(pv) = g.pivot {
+                asas.push((Asa::Pivote, vista.a_pantalla(pv)));
+            }
+        }
         let e = esquinas(b);
         let pts: Vec<Pos2> = e.iter().map(|p| vista.a_pantalla(*p)).collect();
         pintor.add(Shape::closed_line(pts.clone(), Stroke::new(1.5, color)));
-        if tool == "transform" || tool == "select" {
+        // solo Transformar lleva asas: Seleccionar elige y mueve
+        if tool == "transform" {
             for (i, p) in pts.iter().enumerate() {
                 pintor.rect_filled(Rect::from_center_size(*p, Vec2::splat(8.0)), 1.0, color);
                 asas.push((Asa::Esquina(i), *p));

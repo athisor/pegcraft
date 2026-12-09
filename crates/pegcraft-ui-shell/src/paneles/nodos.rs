@@ -135,6 +135,12 @@ pub fn vista(ui: &mut Ui, cx: &mut Cx) {
         if boton_icono(ui, "angled", 22.0, ang, "Cable angulado").clicked() {
             cx.st.grafo.angulado = !ang;
         }
+        let mm_on = minimapa_visible(ui);
+        let rb = ui.selectable_label(mm_on, "Minimapa");
+        crate::estado::registrar("btn:Minimapa", rb.rect);
+        if rb.clicked() {
+            ui.data_mut(|d| d.insert_persisted(Id::unique("minimapa_visible"), !mm_on));
+        }
     });
     let alto_barra = 26.0;
     let avail = ui.available_size();
@@ -148,6 +154,11 @@ pub fn vista(ui: &mut Ui, cx: &mut Cx) {
             let (mut z, mut p) = encuadrar(c, Rect::from_min_size(Pos2::ZERO, rect.size()));
             if let Some(zf) = cx.st.grafo.zoom_forzado.take() {
                 z = zf;
+                p = Vec2::new(rect.width() / 2.0 - c.center().x * z, rect.height() / 2.0 - c.center().y * z);
+            } else if z < ZOOM_PUERTOS && !cx.st.grafo.ajustar {
+                // el ajuste automatico (al abrir o cambiar de ambito) no deja el grafo en un zoom donde no se ven ni se agarran los
+                // puertos; "Mostrar todo" si encuadra todo, aunque sea chico
+                z = ZOOM_PUERTOS;
                 p = Vec2::new(rect.width() / 2.0 - c.center().x * z, rect.height() / 2.0 - c.center().y * z);
             }
             if cx.st.grafo.ajustar || !cx.st.grafo.inicializado || cx.st.grafo.ambito != g.current_scope {
@@ -296,18 +307,25 @@ pub fn vista(ui: &mut Ui, cx: &mut Cx) {
                     cx.st.grafo.cable = Some((n.id.clone(), i));
                 }
                 if pr.drag_stopped() {
-                    if let (Some((src, sp)), Some(p)) = (cx.st.grafo.cable.take(), ui.input(|i| i.pointer.interact_pos())) {
-                        if let Some((dn, dp)) = puerto_cercano(&cam, &g, p, 12.0) {
-                            cx.cmd(UiCommand::ConnectPorts { src_node: src, src_port: sp, dst_node: dn, dst_port: dp });
-                        }
-                    }
+                    soltar_cable(ui, cx, &cam, &g);
                 }
                 pr.on_hover_text(&n.outputs[i].name);
             }
             for (i, pt) in n.inputs.iter().enumerate() {
                 let pp = puerto_pos(&cam, n, i, false);
                 crate::estado::registrar(format!("pin:{}:{i}", n.id), Rect::from_center_size(pp, Vec2::splat(12.0)));
-                let pr = ui.interact(Rect::from_center_size(pp, Vec2::splat(12.0)), Id::unique(("pin", &n.id, i)), Sense::hover());
+                let pr = ui.interact(Rect::from_center_size(pp, Vec2::splat(12.0)), Id::unique(("pin", &n.id, i)), Sense::drag());
+                // convencion habitual de los editores de nodos: tirar de una entrada ya cableada desconecta el cable y lo deja en la mano, atado a su origen
+                if pr.drag_started() {
+                    if let Some((k, e)) = g.edges.iter().enumerate().find(|(_, e)| e.dst_node == n.id && e.dst_port == i) {
+                        cx.cmd(UiCommand::DisconnectEdge(k));
+                        cx.st.grafo.cable = Some((e.src_node.clone(), e.src_port));
+                        cx.st.grafo.cable_sel = None;
+                    }
+                }
+                if pr.drag_stopped() {
+                    soltar_cable(ui, cx, &cam, &g);
+                }
                 pr.on_hover_text(&pt.name);
             }
         }
@@ -323,27 +341,42 @@ pub fn vista(ui: &mut Ui, cx: &mut Cx) {
         cx.st.grafo.cable_sel = cable_bajo;
     }
     let cable_menu = cx.st.grafo.cable_sel;
-    resp.context_menu(|ui| {
-        if let Some(i) = cable_menu {
-            if ui.button("Desconectar cable").clicked() {
-                cx.cmd(UiCommand::DisconnectEdge(i));
-                cx.st.grafo.cable_sel = None;
+    // el menu del lienzo no sale encima de un nodo: ahi manda el menu del propio nodo
+    if !nodo_respondido {
+        resp.context_menu(|ui| {
+            if let Some(i) = cable_menu {
+                if ui.button("Desconectar cable").clicked() {
+                    cx.cmd(UiCommand::DisconnectEdge(i));
+                    cx.st.grafo.cable_sel = None;
+                    ui.close();
+                }
+            }
+            let b = ui.button("Mostrar todo");
+            crate::estado::registrar("menu:lienzo:mostrar_todo", b.rect);
+            if b.clicked() {
+                cx.st.grafo.ajustar = true;
                 ui.close();
             }
-        }
-        if ui.button("Mostrar todo").clicked() {
-            cx.st.grafo.ajustar = true;
-            ui.close();
-        }
-        if ui.button("Agrupar seleccion").clicked() {
-            cx.cmd(UiCommand::WrapSelectionInGroup);
-            ui.close();
-        }
-        if ui.button("Crear fondo para la seleccion").clicked() {
-            cx.cmd(UiCommand::CreateBackdropForSelection);
-            ui.close();
-        }
-    });
+            // agrupar y crear fondo solo tienen sentido con una seleccion
+            // ...y solo si el motor las atiende (scene_ir no)
+            if !seleccion.is_empty() && !cx.st.comandos_no_admitidos.contains(&"WrapSelectionInGroup") {
+                let b = ui.button("Agrupar seleccion");
+                crate::estado::registrar("menu:lienzo:agrupar", b.rect);
+                if b.clicked() {
+                    cx.cmd(UiCommand::WrapSelectionInGroup);
+                    ui.close();
+                }
+            }
+            if !seleccion.is_empty() && !cx.st.comandos_no_admitidos.contains(&"CreateBackdropForSelection") {
+                let b = ui.button("Crear fondo para la seleccion");
+                crate::estado::registrar("menu:lienzo:crear_fondo", b.rect);
+                if b.clicked() {
+                    cx.cmd(UiCommand::CreateBackdropForSelection);
+                    ui.close();
+                }
+            }
+        });
+    }
     if let Some((a, b)) = cx.st.grafo.banda {
         let r = Rect::from_two_pos(a, b);
         pintor.rect_filled(r, 0.0, tema::ACENTO.gamma_multiply(0.15));
@@ -379,6 +412,7 @@ pub fn vista(ui: &mut Ui, cx: &mut Cx) {
         }
         if tecla(Key::Enter) && cx.st.grafo.insercion_rapida.is_none() {
             cx.st.grafo.insercion_rapida = Some(String::new());
+            cx.st.grafo.insercion_abierta_en = ui.ctx().cumulative_pass_nr();
         }
     }
     cx.st.sobre_nodos = sobre;
@@ -433,7 +467,19 @@ fn centrar_seleccion(cx: &mut Cx, g: &NodeGraphState, ids: &[String]) {
     cx.st.grafo.pan = Vec2::new(tam.x / 2.0 - r.center().x * z, tam.y / 2.0 - r.center().y * z);
 }
 
-fn puerto_cercano(cam: &Camara, g: &NodeGraphState, p: Pos2, radio: f32) -> Option<(String, usize)> {
+/// Termina el cable que se tira (si lo hay): conecta al puerto de entrada bajo el puntero o, si se suelta sobre el cuerpo de un
+/// nodo, a su puerto libre mas cercano. Soltar en el vacio lo descarta.
+fn soltar_cable(ui: &Ui, cx: &mut Cx, cam: &Camara, g: &NodeGraphState) {
+    if let (Some((src, sp)), Some(p)) = (cx.st.grafo.cable.take(), ui.input(|i| i.pointer.interact_pos())) {
+        if let Some((dn, dp)) = puerto_cercano(cam, g, p, 12.0, &src) {
+            cx.cmd(UiCommand::ConnectPorts { src_node: src, src_port: sp, dst_node: dn, dst_port: dp });
+        }
+    }
+}
+
+/// Puerto de entrada que corresponde a soltar en `p`: el mas cercano a menos de `radio`; si no, y `p` cae sobre el cuerpo de un
+/// nodo (que no sea `origen`), su entrada libre mas cercana (o la mas cercana si todas estan ocupadas).
+pub fn puerto_cercano(cam: &Camara, g: &NodeGraphState, p: Pos2, radio: f32, origen: &str) -> Option<(String, usize)> {
     let mut mejor: Option<(f32, String, usize)> = None;
     for n in &g.nodes {
         for i in 0..n.inputs.len() {
@@ -443,7 +489,16 @@ fn puerto_cercano(cam: &Camara, g: &NodeGraphState, p: Pos2, radio: f32) -> Opti
             }
         }
     }
-    mejor.map(|(_, n, i)| (n, i))
+    if mejor.is_some() {
+        return mejor.map(|(_, n, i)| (n, i));
+    }
+    let n = g.nodes.iter().rev().find(|n| n.id != origen && !n.inputs.is_empty() && cam.rect_nodo(n).contains(p))?;
+    let ocupado = |i: usize| g.edges.iter().any(|e| e.dst_node == n.id && e.dst_port == i);
+    let dist = |i: usize| (puerto_pos(cam, n, i, false) - p).length();
+    let por_cercania = |a: &usize, b: &usize| dist(*a).total_cmp(&dist(*b));
+    let libre = (0..n.inputs.len()).filter(|i| !ocupado(*i)).min_by(por_cercania);
+    let i = libre.or_else(|| (0..n.inputs.len()).min_by(por_cercania))?;
+    Some((n.id.clone(), i))
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -468,6 +523,48 @@ fn interaccion_nodo(ui: &mut Ui, cx: &mut Cx, g: &NodeGraphState, n: &NodeCard, 
             cx.cmd(UiCommand::SelectNodes(vec![n.id.clone()]));
         }
         cx.st.grafo.cable_sel = None;
+    }
+    // el clic derecho elige el nodo (si no lo estaba) antes de abrir su menu
+    if rr.secondary_clicked() && !seleccion.iter().any(|s| *s == n.id) {
+        cx.cmd(UiCommand::SelectNodes(vec![n.id.clone()]));
+        cx.st.grafo.cable_sel = None;
+    }
+    rr.context_menu(|ui| {
+        let b = ui.add(egui::Button::new("Propiedades de capa...").shortcut_text("Mayus+E"));
+        crate::estado::registrar("menu:propiedades_capa", b.rect);
+        if b.clicked() {
+            if !seleccion.iter().any(|s| *s == n.id) {
+                cx.cmd(UiCommand::SelectNodes(vec![n.id.clone()]));
+            }
+            cx.st.props_abierta = true;
+            ui.close();
+        }
+        if n.group_child_count.is_some() {
+            let b = ui.add(egui::Button::new("Entrar en el grupo").shortcut_text("Ctrl+Intro"));
+            if b.clicked() {
+                cx.cmd(UiCommand::EnterGroup(n.id.clone()));
+                ui.close();
+            }
+        }
+        if ui.button(if n.enabled { "Desactivar" } else { "Activar" }).clicked() {
+            cx.cmd(UiCommand::ToggleNodeEnabled(vec![n.id.clone()]));
+            ui.close();
+        }
+        let b = ui.add(egui::Button::new("Borrar nodo").shortcut_text("Supr"));
+        crate::estado::registrar("menu:nodo:borrar", b.rect);
+        if b.clicked() {
+            if !seleccion.iter().any(|s| *s == n.id) {
+                cx.cmd(UiCommand::SelectNodes(vec![n.id.clone()]));
+            }
+            cx.cmd(UiCommand::DeleteSelectedNodes);
+            ui.close();
+        }
+    });
+    if rr.double_clicked() && n.group_child_count.is_none() {
+        if !seleccion.iter().any(|s| *s == n.id) {
+            cx.cmd(UiCommand::SelectNodes(vec![n.id.clone()]));
+        }
+        cx.st.props_abierta = true;
     }
     if rr.double_clicked() && n.group_child_count.is_some() {
         cx.cmd(UiCommand::EnterGroup(n.id.clone()));
@@ -500,6 +597,27 @@ pub fn zonas(r: Rect) -> (Rect, Rect) {
     (sw, tri)
 }
 
+/// `texto` recortado con «…» para que no pase de `max` px con esa fuente.
+fn acortar(p: &egui::Painter, texto: &str, fuente: &FontId, max: f32) -> String {
+    let ancho = |s: String| p.layout_no_wrap(s, fuente.clone(), Color32::WHITE).size().x;
+    if ancho(texto.to_string()) <= max {
+        return texto.to_string();
+    }
+    // en una ruta («Top/Fondo») lo que identifica al nodo es el ultimo tramo: se prefiere a recortar el final
+    let texto = texto.rsplit('/').next().filter(|t| !t.is_empty()).unwrap_or(texto);
+    if ancho(texto.to_string()) <= max {
+        return texto.to_string();
+    }
+    let mut letras: Vec<char> = texto.chars().collect();
+    while letras.pop().is_some() {
+        let s: String = letras.iter().collect::<String>() + "…";
+        if ancho(s.clone()) <= max {
+            return s;
+        }
+    }
+    "…".to_string()
+}
+
 fn pintar_nodo(p: &egui::Painter, n: &NodeCard, r: Rect, det: Detalle, seleccionado: bool, resaltado: bool) {
     let col = senal(n.signal);
     let alfa = if n.enabled { 1.0 } else { 0.4 };
@@ -529,8 +647,19 @@ fn pintar_nodo(p: &egui::Painter, n: &NodeCard, r: Rect, det: Detalle, seleccion
         return;
     }
     let tam = (13.0 * (r.width() / NODO_W)).clamp(9.0, 15.0);
-    let texto = if det == Detalle::Nombre { Align2::CENTER_CENTER } else { Align2::CENTER_CENTER };
-    p.text(r.center() + Vec2::new(if det == Detalle::Completo { 10.0 } else { 0.0 }, 0.0), texto, &n.name, FontId::proportional(tam), tema::TEXTO.gamma_multiply(alfa));
+    let fuente = FontId::proportional(tam);
+    let color_texto = tema::TEXTO.gamma_multiply(alfa);
+    if det == Detalle::Completo {
+        // el nombre ocupa lo que queda entre el glifo del tipo (izquierda) y la insignia de hijos (derecha): si no cabe, se acorta
+        let (izq, der) = (r.left() + 40.0, r.right() - if n.group_child_count.is_some() { 38.0 } else { 8.0 });
+        let nombre = acortar(p, &n.name, &fuente, (der - izq).max(10.0));
+        let g = p.layout_no_wrap(nombre, fuente, color_texto);
+        let rect = Align2::CENTER_CENTER.anchor_size(Pos2::new((izq + der) / 2.0, r.center().y), g.size());
+        crate::estado::registrar(format!("nodo_texto:{}", n.id), rect);
+        p.galley(rect.min, g, color_texto);
+    } else {
+        p.text(r.center(), Align2::CENTER_CENTER, &n.name, fuente, color_texto);
+    }
     if det != Detalle::Completo {
         return;
     }
@@ -557,6 +686,7 @@ fn pintar_nodo(p: &egui::Painter, n: &NodeCard, r: Rect, det: Detalle, seleccion
     p.add(Shape::convex_polygon(pts, tema::TEXTO, Stroke::NONE));
     if let Some(k) = n.group_child_count {
         let b = Rect::from_center_size(r.right_center() - Vec2::new(22.0, 0.0), Vec2::new(22.0, 16.0));
+        crate::estado::registrar(format!("nodo_insignia:{}", n.id), b);
         p.rect_filled(b, 8.0, Color32::from_black_alpha(110));
         p.text(b.center(), Align2::CENTER_CENTER, k.to_string(), FontId::monospace(11.0), tema::TEXTO);
     }
@@ -583,11 +713,25 @@ fn pintar_nodo(p: &egui::Painter, n: &NodeCard, r: Rect, det: Detalle, seleccion
     }
 }
 
+fn minimapa_visible(ui: &Ui) -> bool {
+    ui.data_mut(|d| d.get_persisted::<bool>(Id::unique("minimapa_visible"))).unwrap_or(true)
+}
+
+/// Tamano del minimapa: el de siempre en un panel grande, y a lo mas ~38 % del ancho y del alto del lienzo en uno chico.
+pub fn tam_minimapa(lienzo: Vec2) -> Vec2 {
+    Vec2::new(150.0f32.min(lienzo.x * 0.38), 96.0f32.min(lienzo.y * 0.38))
+}
+
 fn minimapa(ui: &mut Ui, cx: &mut Cx, g: &NodeGraphState, cam: &Camara, rect: Rect, seleccion: &[String]) {
     let Some(caja) = limites(g) else { return };
     cx.st.grafo.tam_vista = rect.size();
-    let tam = Vec2::new(150.0, 96.0);
+    // en un panel muy chico el minimapa taparia el grafo: no se dibuja (se puede esconder o mostrar con el boton)
+    if rect.width() < 240.0 || rect.height() < 150.0 || !minimapa_visible(ui) {
+        return;
+    }
+    let tam = tam_minimapa(rect.size());
     let mm = Rect::from_min_size(rect.right_bottom() - tam - Vec2::splat(8.0), tam);
+    crate::estado::registrar("minimapa", mm);
     let p = ui.painter_at(mm);
     p.rect_filled(mm, 3.0, Color32::from_black_alpha(150));
     p.rect_stroke(mm, 3.0, Stroke::new(1.0, tema::TEXTO_TENUE), StrokeKind::Inside);
@@ -624,9 +768,11 @@ fn insercion_rapida(ui: &mut Ui, cx: &mut Cx, g: &NodeGraphState, rect: Rect) {
         for t in &candidatos {
             ui.label(format!("{}  ({})", t.name, t.category));
         }
-        if ui.input(|i| i.key_pressed(Key::Enter)) {
+        // el Intro que abre la ventana no puede confirmarla en el mismo cuadro
+        let recien_abierta = cx.st.grafo.insercion_abierta_en == ui.ctx().cumulative_pass_nr();
+        if !recien_abierta && ui.input(|i| i.key_pressed(Key::Enter)) {
             if let Some(t) = candidatos.first() {
-                let c = cx.st.grafo.centro_vista;
+                let c = pos_libre(&cx.s.node_graph, cx.st.grafo.centro_vista);
                 cx.cmd(UiCommand::CreateNode { template_id: t.id.clone(), pos: c });
             }
             cerrar = true;
@@ -655,15 +801,16 @@ pub fn biblioteca(ui: &mut Ui, cx: &mut Cx) {
             ui.set_width(ancho_lista);
             let mut cats = vec!["Favoritos".to_string()];
             cats.extend(lib.categories.iter().cloned());
+            let actual = categoria_actual(cx, &lib.categories);
             for c in cats {
-                let sel = cx.st.lib_categoria.as_deref().unwrap_or("Favoritos") == c;
+                let sel = actual == c;
                 if ui.selectable_label(sel, &c).clicked() {
                     cx.st.lib_categoria = Some(c);
                 }
             }
         });
         ui.separator();
-        let cat = cx.st.lib_categoria.clone().unwrap_or_else(|| "Favoritos".into());
+        let cat = categoria_actual(cx, &lib.categories);
         let busq = cx.st.lib_busqueda.clone();
         let fav = cx.st.favoritos.clone();
         egui::ScrollArea::vertical().show(ui, |ui| {
@@ -679,9 +826,11 @@ pub fn biblioteca(ui: &mut Ui, cx: &mut Cx) {
                         iconos().pintar(ui.painter(), Rect::from_center_size(rect.center_top() + Vec2::new(0.0, 22.0), Vec2::splat(26.0)), icono_nodo(t.kind), tema::TEXTO);
                         ui.painter().text(rect.center_bottom() - Vec2::new(0.0, 9.0), Align2::CENTER_CENTER, recortar(&t.name, 11), FontId::proportional(10.5), tema::TEXTO);
                     });
-                    let resp = r.response.on_hover_text(format!("{} ({})", t.name, t.category));
+                    crate::estado::registrar(format!("plantilla:{}", t.id), r.response.rect);
+                    // la respuesta de `dnd_drag_source` solo siente el arrastre: el doble clic y el menu van en un interactuable propio
+                    let resp = ui.interact(r.response.rect, Id::unique(("plantilla_clic", &t.id)), Sense::click()).on_hover_text(format!("{} ({})", t.name, t.category));
                     if resp.double_clicked() {
-                        let c = cx.st.grafo.centro_vista;
+                        let c = pos_libre(&cx.s.node_graph, cx.st.grafo.centro_vista);
                         cx.cmd(UiCommand::CreateNode { template_id: t.id.clone(), pos: c });
                     }
                     resp.context_menu(|ui| {
@@ -695,7 +844,7 @@ pub fn biblioteca(ui: &mut Ui, cx: &mut Cx) {
                             ui.close();
                         }
                         if ui.button("Crear en el centro de la vista").clicked() {
-                            let c = cx.st.grafo.centro_vista;
+                            let c = pos_libre(&cx.s.node_graph, cx.st.grafo.centro_vista);
                             cx.cmd(UiCommand::CreateNode { template_id: t.id.clone(), pos: c });
                             ui.close();
                         }
@@ -704,6 +853,31 @@ pub fn biblioteca(ui: &mut Ui, cx: &mut Cx) {
             });
         });
     });
+}
+
+/// Categoria que se ve en la biblioteca: la elegida; si no se ha elegido ninguna, Favoritos si ya hay favoritos y, si no,
+/// la primera categoria (para que la lista no abra vacia).
+fn categoria_actual(cx: &Cx, categorias: &[String]) -> String {
+    if let Some(c) = &cx.st.lib_categoria {
+        return c.clone();
+    }
+    if cx.st.favoritos.is_empty() {
+        categorias.first().cloned().unwrap_or_else(|| "Favoritos".into())
+    } else {
+        "Favoritos".into()
+    }
+}
+
+/// Posicion para un nodo nuevo cerca de `p`: si ya hay un nodo ahi, se corre en cascada hasta dar con un sitio libre.
+pub fn pos_libre(g: &NodeGraphState, p: [f32; 2]) -> [f32; 2] {
+    const PASO: f32 = 28.0;
+    for k in 0..64 {
+        let q = [p[0] + PASO * k as f32, p[1] + PASO * k as f32];
+        if !g.nodes.iter().any(|n| (n.pos[0] - q[0]).abs() < PASO && (n.pos[1] - q[1]).abs() < PASO) {
+            return q;
+        }
+    }
+    p
 }
 
 fn recortar(s: &str, n: usize) -> String {

@@ -89,6 +89,17 @@ pub struct Gizmos {
     pub pivot: Option<[f32; 2]>,
     /// Articulaciones de la cadena jerarquica de la seleccion, de la raiz a la pieza.
     pub ik_chain: Vec<[f32; 2]>,
+    /// Cajas elegibles con un clic en el lienzo, de atras hacia adelante (la ultima queda encima). Anadido
+    /// despues del esquema base; un backend que no lo llena deja la lista vacia y el clic no elige nada.
+    #[serde(default)]
+    pub pick_boxes: Vec<PickBox>,
+}
+
+/// Una pieza elegible desde el lienzo: su id de capa y su caja en coordenadas del lienzo.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct PickBox {
+    pub layer_id: String,
+    pub bounds: OrientedBox,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -370,8 +381,23 @@ pub struct PaletteState {
 pub struct Selection {
     pub selected_nodes: Vec<NodeId>,
     pub selected_layer: Option<String>,
+    /// Anadido al esquema base (aditivo): todas las capas elegidas, en el orden en que se eligieron; `selected_layer` es la
+    /// principal (la ultima). Un motor que no la llena la deja vacia y vale `selected_layer` sola (ver `layers()`).
+    #[serde(default)]
+    pub selected_layers: Vec<String>,
     /// `(columna, fotograma)`.
     pub selected_cells: Vec<(String, u32)>,
+}
+
+impl Selection {
+    /// Las capas elegidas: `selected_layers` si el motor la llena y si no, la capa unica `selected_layer`.
+    pub fn layers(&self) -> Vec<String> {
+        if self.selected_layers.is_empty() {
+            self.selected_layer.iter().cloned().collect()
+        } else {
+            self.selected_layers.clone()
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -418,6 +444,10 @@ pub struct NodePropertySchema {
     pub node_id: NodeId,
     pub title: String,
     pub sections: Vec<PropertySection>,
+    /// Valor por omision de cada propiedad (clave de control -> valor), para «restablecer». Una propiedad sin entrada
+    /// no se puede restablecer. Anadido despues del esquema base: un JSON anterior se lee con el mapa vacio.
+    #[serde(default)]
+    pub defaults: BTreeMap<String, PropertyValue>,
 }
 
 // ---------------------------------------------------------------- curvas y controladores
@@ -516,12 +546,49 @@ pub struct WorkspaceState {
     pub open_panels: Vec<String>,
 }
 
+/// Estado de la pila de deshacer. Los campos de profundidad y memoria se anadieron despues del esquema base (aditivo: un
+/// snapshot anterior sin ellos abre con ceros).
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct UndoState {
     pub can_undo: bool,
     pub can_redo: bool,
     pub undo_label: Option<String>,
     pub redo_label: Option<String>,
+    /// Cuantos pasos se pueden deshacer / rehacer ahora.
+    pub undo_depth: u32,
+    pub redo_depth: u32,
+    /// Memoria que ocupa la pila y su tope (0 = el motor no lo informa).
+    pub memory_bytes: u64,
+    pub memory_limit: u64,
+}
+
+/// La sesion de edicion del motor (la version nueva de la escena que se esta editando y que «Guardar» versiona). Anadido
+/// despues del esquema base (aditivo): un motor sin sesion deja el valor por omision (`active == false`).
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SessionState {
+    /// Hay una sesion abierta: «Guardar» tiene donde escribir.
+    pub active: bool,
+    /// Como mostrar la sesion: el nombre de su carpeta, nunca una ruta absoluta.
+    pub location: String,
+    /// Hay ediciones que ninguna version guardada tiene.
+    pub dirty: bool,
+    /// Numero de la ultima version guardada (0 = ninguna).
+    pub version: u32,
+    /// Una sesion que dejo una caida y que el usuario debe decidir si recupera o descarta (hasta que decida, el motor no la toca).
+    pub recovery: Option<RecoveryOffer>,
+    /// Por que no hay sesion (por ejemplo, la escena esta en una ubicacion protegida): el texto que la interfaz debe mostrar.
+    pub rejected: Option<String>,
+}
+
+/// Una sesion huerfana que se ofrece recuperar.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct RecoveryOffer {
+    /// Nombre de la carpeta de la sesion que dejo la caida.
+    pub location: String,
+    /// Pasos del diario que se recuperarian.
+    pub steps: u32,
 }
 
 // ---------------------------------------------------------------- instantanea
@@ -547,6 +614,9 @@ pub struct StudioSnapshot {
     pub messages: MessageState,
     pub workspaces: WorkspaceState,
     pub undo_state: UndoState,
+    /// Anadido al esquema base: la sesion de edicion (`#[serde(default)]`: un JSON anterior abre sin ella).
+    #[serde(default)]
+    pub session: SessionState,
 }
 
 impl StudioSnapshot {
@@ -587,6 +657,7 @@ impl StudioSnapshot {
                 open_panels: vec![crate::panels::CAMERA.into(), crate::panels::TIMELINE.into(), crate::panels::MESSAGE_LOG.into()],
             },
             undo_state: UndoState::default(),
+            session: SessionState::default(),
         }
     }
 }

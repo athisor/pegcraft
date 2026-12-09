@@ -29,6 +29,9 @@ pub struct Args {
     pub atribucion_iconos: Option<PathBuf>,
     pub paneles_extra: Vec<String>,
     pub ayuda: bool,
+    /// Abre la ventana de propiedades de capa; `props_tab` elige su pestana (id de seccion).
+    pub propiedades: bool,
+    pub props_tab: Option<String>,
     /// Argumentos que el shell no conoce (los interpreta el binario: por ejemplo `--abrir`).
     pub resto: Vec<String>,
 }
@@ -46,7 +49,8 @@ Opciones del shell:
   --open-panel <panel>       abre un panel del catalogo (SetPanelOpen)
   --flyout <grupo>           muestra el flyout de un grupo de herramientas (grp_brush...)
   --zoom-grafo <z>           zoom inicial de la vista de nodos
-  --size <ancho>x<alto>      tamano de la ventana (por omision 1600x900)
+  --propiedades              abre la ventana de propiedades de capa (con --props-tab <id> elige la pestana)
+  --size <ancho>x<alto>     tamano de la ventana (por omision 1600x900)
   --hoja-iconos <ruta.png>   captura la hoja de contacto de los iconos
   --atribucion-iconos <md>   escribe ATRIBUCION.md de los iconos desde el manifiesto y sale
   --help                     esta ayuda
@@ -80,6 +84,8 @@ pub fn parsear(args: &[String]) -> Result<Args, String> {
             }
             "--hoja-iconos" => a.hoja_iconos = Some(PathBuf::from(val(&mut i, k)?)),
             "--atribucion-iconos" => a.atribucion_iconos = Some(PathBuf::from(val(&mut i, k)?)),
+            "--propiedades" => a.propiedades = true,
+            "--props-tab" => a.props_tab = Some(val(&mut i, k)?),
             "--help" | "-h" => a.ayuda = true,
             otro => {
                 a.resto.push(otro.to_string());
@@ -138,6 +144,10 @@ pub fn aplicar_escenario(shell: &mut Shell, a: &Args) -> Vec<String> {
     }
     if let Some(z) = a.zoom_grafo {
         shell.st.grafo.zoom_forzado = Some(z);
+    }
+    if a.propiedades {
+        shell.st.props_abierta = true;
+        shell.st.props_tab = a.props_tab.clone();
     }
     if let Some(g) = &a.flyout {
         shell.st.flyout = crate::catalogo::GRUPOS.iter().find(|x| x.id == g).map(|x| x.id);

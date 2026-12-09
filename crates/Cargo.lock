@@ -1650,6 +1650,8 @@ version = "0.1.0"
 dependencies = [
  "pegcraft-scene-ir",
  "pegcraft-ui-contract",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -1668,6 +1670,7 @@ dependencies = [
  "egui",
  "egui_dock",
  "pegcraft-ui-contract",
+ "pegcraft-ui-ir",
  "pegcraft-ui-mock",
  "png",
  "roxmltree",

@@ -26,6 +26,8 @@ pub struct GrafoUi {
     pub cable: Option<(String, usize)>,
     pub cable_sel: Option<usize>,
     pub insercion_rapida: Option<String>,
+    /// Pasada de egui en la que se abrio la insercion rapida (su Intro no puede confirmarla).
+    pub insercion_abierta_en: u64,
     pub ajustar: bool,
     pub banda: Option<(egui::Pos2, egui::Pos2)>,
     pub zoom_forzado: Option<f32>,
@@ -37,6 +39,8 @@ pub struct GrafoUi {
 pub struct CamaraUi {
     /// Gesto de transformacion de la seleccion: acumulado (para decidir cuando es un arrastre real).
     pub arrastrando: bool,
+    /// Caja de la pieza que se arrastra, tomada al empezar el gesto.
+    pub caja_gesto: Option<pegcraft_ui_contract::OrientedBox>,
 }
 
 pub struct UiState {
@@ -60,6 +64,12 @@ pub struct UiState {
     pub acerca: bool,
     pub atajos: bool,
     pub ultimo_rechazo: Option<String>,
+    /// Copia del historial de rechazos del shell, para que el panel «Registro de mensajes» los muestre.
+    pub rechazos_log: Vec<String>,
+    /// Comandos opcionales (`variant_name`) que el motor no admite en este cuadro: los menus y atajos no los ofrecen.
+    pub comandos_no_admitidos: Vec<&'static str>,
+    /// Ultimo rectangulo en pantalla de la pestana de cada panel (para saber cuales no caben en la barra de su grupo).
+    pub rect_pestanas: HashMap<&'static str, Rect>,
     pub salir: bool,
     /// Ultima orden de un borrador en curso, en su version `commit = true`: se envia al soltar el puntero.
     pub borrador: Option<UiCommand>,
@@ -71,6 +81,10 @@ pub struct UiState {
     pub ctrl_filtro: String,
     /// El puntero esta sobre la vista de nodos (sus teclas A, D y T tienen prioridad sobre los atajos de herramienta).
     pub sobre_nodos: bool,
+    /// Ventana flotante de propiedades de capa/nodo abierta, pestana activa (id de seccion) y texto a medio escribir por campo.
+    pub props_abierta: bool,
+    pub props_tab: Option<String>,
+    pub props_buffers: HashMap<String, String>,
 }
 
 impl Default for UiState {
@@ -96,6 +110,9 @@ impl Default for UiState {
             acerca: false,
             atajos: false,
             ultimo_rechazo: None,
+            rechazos_log: Vec::new(),
+            comandos_no_admitidos: Vec::new(),
+            rect_pestanas: HashMap::new(),
             salir: false,
             borrador: None,
             desacoplar: false,
@@ -105,6 +122,9 @@ impl Default for UiState {
             favoritos: std::collections::BTreeSet::new(),
             ctrl_filtro: String::new(),
             sobre_nodos: false,
+            props_abierta: false,
+            props_tab: None,
+            props_buffers: HashMap::new(),
         }
     }
 }
@@ -205,6 +225,23 @@ pub fn seccion(ui: &mut Ui, texto: &str) {
     ui.label(egui::RichText::new(texto).color(tema::TEXTO_TENUE).small());
 }
 
+/// `DragValue` que descarta lo escrito si se termina con Escape. egui avisa de la perdida de foco un cuadro despues de la
+/// tecla y para entonces ya no ve Escape, asi que se aplicaria el texto: se recuerda el Escape unos cuadros.
+fn campo_numerico(ui: &mut Ui, dv: egui::DragValue<'_>) -> (Response, bool) {
+    let id = ui.next_auto_id();
+    let escape = ui.input(|i| i.key_pressed(egui::Key::Escape)) && ui.memory(|m| m.has_focus(id) || m.had_focus_last_frame(id));
+    let marca = id.with("escape_cancelada");
+    if escape {
+        ui.data_mut(|d| d.insert_temp(marca, 3u8));
+    }
+    let r = ui.add(dv.update_while_editing(false));
+    let restantes: u8 = ui.data(|d| d.get_temp(marca)).unwrap_or(0);
+    if restantes > 0 {
+        ui.data_mut(|d| d.insert_temp(marca, restantes - 1));
+    }
+    (r, restantes > 0)
+}
+
 /// Edita un `PropertyValue` segun el tipo de control. Devuelve `(nuevo valor, es_borrador)` si cambio.
 pub fn editar_valor(ui: &mut Ui, kind: &pegcraft_ui_contract::ControlKind, valor: &PropertyValue) -> Option<(PropertyValue, bool)> {
     use pegcraft_ui_contract::ControlKind as K;
@@ -231,15 +268,15 @@ pub fn editar_valor(ui: &mut Ui, kind: &pegcraft_ui_contract::ControlKind, valor
         }
         (K::Number { min, max, step }, PropertyValue::Float(f)) => {
             let mut v = *f;
-            let r = ui.add(egui::DragValue::new(&mut v).range(*min..=*max).speed(*step));
-            if r.changed() {
+            let (r, cancelada) = campo_numerico(ui, egui::DragValue::new(&mut v).range(*min..=*max).speed(*step));
+            if r.changed() && !cancelada {
                 return Some((PropertyValue::Float(v), r.dragged()));
             }
         }
         (K::Number { min, max, step }, PropertyValue::Int(i)) => {
             let mut v = *i;
-            let r = ui.add(egui::DragValue::new(&mut v).range(*min as i64..=*max as i64).speed(step.max(1.0)));
-            if r.changed() {
+            let (r, cancelada) = campo_numerico(ui, egui::DragValue::new(&mut v).range(*min as i64..=*max as i64).speed(step.max(1.0)));
+            if r.changed() && !cancelada {
                 return Some((PropertyValue::Int(v), r.dragged()));
             }
         }
@@ -296,8 +333,9 @@ pub fn editar_valor(ui: &mut Ui, kind: &pegcraft_ui_contract::ControlKind, valor
             let mut v = *p;
             let mut ch = false;
             ui.horizontal(|ui| {
-                ch |= ui.add(egui::DragValue::new(&mut v[0]).speed(0.5)).changed();
-                ch |= ui.add(egui::DragValue::new(&mut v[1]).speed(0.5)).changed();
+                let (r0, c0) = campo_numerico(ui, egui::DragValue::new(&mut v[0]).speed(0.5));
+                let (r1, c1) = campo_numerico(ui, egui::DragValue::new(&mut v[1]).speed(0.5));
+                ch |= (r0.changed() && !c0) || (r1.changed() && !c1);
             });
             if ch {
                 return Some((PropertyValue::Point(v), true));

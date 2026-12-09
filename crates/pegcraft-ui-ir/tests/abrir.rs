@@ -140,7 +140,7 @@ fn lo_que_el_formato_no_puede_expresar_se_rechaza_con_motivo() {
         UiCommand::DeleteSelectedNodes,
         UiCommand::InsertKeyframe { channel_id: "a.b".into(), frame: 1 },
         UiCommand::SetFrame(5),
-        UiCommand::TransformSelectionDraft { dx: 1.0, dy: 0.0, d_rot: 0.0, d_sx: 0.0, d_sy: 0.0, commit: true },
+        UiCommand::TransformSelectionDraft { dx: 1.0, dy: 0.0, d_rot: 0.0, d_sx: 0.0, d_sy: 0.0, anchor: None, commit: true },
         UiCommand::UpdateSwatchRgba { palette_id: "p".into(), swatch_id: "c0".into(), rgba: [1, 2, 3, 4], commit: true },
         UiCommand::CustomAction("no.existe".into()),
     ] {

@@ -99,6 +99,7 @@ fn sample_snapshot() -> StudioSnapshot {
                 }),
                 pivot: Some([6.0, 7.0]),
                 ik_chain: vec![[0.0, 0.0], [1.0, 1.0]],
+                pick_boxes: vec![PickBox { layer_id: "a".into(), bounds: OrientedBox { center: [2.0, 2.0], half_size: [1.0, 1.0], rotation_deg: 0.0 } }],
             },
         },
         node_graph: NodeGraphState {
@@ -226,6 +227,7 @@ fn sample_snapshot() -> StudioSnapshot {
         selection: Selection {
             selected_nodes: vec!["n1".into()],
             selected_layer: Some("l".into()),
+            selected_layers: vec!["k".into(), "l".into()],
             selected_cells: vec![("x".into(), 2)],
         },
         active_tool: ActiveTool {
@@ -245,6 +247,7 @@ fn sample_snapshot() -> StudioSnapshot {
                 collapsed: true,
                 controls: sample_controls(),
             }],
+            defaults: [("k".to_string(), PropertyValue::Float(1.5))].into_iter().collect(),
         }),
         curves: CurveState {
             channels: vec![CurveChannelInfo {
@@ -321,8 +324,37 @@ fn sample_snapshot() -> StudioSnapshot {
             can_redo: false,
             undo_label: Some("x".into()),
             redo_label: None,
+            undo_depth: 3,
+            redo_depth: 0,
+            memory_bytes: 4096,
+            memory_limit: 67_108_864,
+        },
+        session: SessionState {
+            active: true,
+            location: "escena.sesion-0001".into(),
+            dirty: true,
+            version: 2,
+            recovery: Some(RecoveryOffer { location: "escena.sesion-0003".into(), steps: 7 }),
+            rejected: None,
         },
     }
+}
+
+#[test]
+fn un_snapshot_anterior_a_la_sesion_sigue_abriendo() {
+    // el JSON que escribia el contrato antes de `session` y de los campos nuevos de `undo_state`
+    let mut v = serde_json::to_value(sample_snapshot()).unwrap();
+    v.as_object_mut().unwrap().remove("session");
+    let u = v["undo_state"].as_object_mut().unwrap();
+    for k in ["undo_depth", "redo_depth", "memory_bytes", "memory_limit"] {
+        assert!(u.remove(k).is_some(), "el campo {k} debe existir en el JSON nuevo");
+    }
+    let viejo: StudioSnapshot = serde_json::from_value(v).expect("un snapshot anterior debe abrir");
+    assert_eq!(viejo.session, SessionState::default());
+    assert!(!viejo.session.active && !viejo.session.dirty && viejo.session.recovery.is_none() && viejo.session.rejected.is_none());
+    assert_eq!(viejo.undo_state.undo_depth, 0);
+    assert_eq!(viejo.undo_state.memory_limit, 0);
+    assert!(viejo.undo_state.can_undo, "lo que ya existia se conserva");
 }
 
 #[test]
@@ -373,8 +405,10 @@ fn sample_commands() -> Vec<UiCommand> {
             d_rot: 3.0,
             d_sx: 0.1,
             d_sy: 0.2,
+            anchor: Some([4.0, 5.0]),
             commit: true,
         },
+        UiCommand::MovePivot { pos: [8.0, 9.0], commit: true },
         UiCommand::SelectNodes(vec!["a".into(), "b".into()]),
         UiCommand::MoveNodes {
             moves: vec![("a".into(), [1.0, 2.0])],
@@ -400,6 +434,7 @@ fn sample_commands() -> Vec<UiCommand> {
         UiCommand::WrapSelectionInGroup,
         UiCommand::CreateBackdropForSelection,
         UiCommand::SelectLayer(Some("l".into())),
+        UiCommand::SelectLayers(vec!["l".into(), "m".into()]),
         UiCommand::SelectCells(vec![("x".into(), 3)]),
         UiCommand::SetNodeProperty {
             node_id: "a".into(),
@@ -458,6 +493,8 @@ fn sample_commands() -> Vec<UiCommand> {
         },
         UiCommand::RunConsoleScript("help".into()),
         UiCommand::CustomAction("ext.ping".into()),
+        UiCommand::RecoverSession,
+        UiCommand::DiscardRecovery,
     ]
 }
 
@@ -506,4 +543,27 @@ fn catalogo_de_nodos_y_paneles() {
     assert_eq!(v.len(), 20);
     assert_eq!(panels::ALL_PANELS.len(), 16);
     assert_eq!(panels::WORKSPACES.len(), 5);
+}
+
+#[test]
+fn una_orden_de_transformar_escrita_antes_del_ancla_se_lee_con_el_comportamiento_anterior() {
+    let c: UiCommand = serde_json::from_str(r#"{"TransformSelectionDraft":{"dx":1.0,"dy":0.0,"d_rot":0.0,"d_sx":0.5,"d_sy":0.0,"commit":true}}"#).unwrap();
+    match c {
+        UiCommand::TransformSelectionDraft { anchor, d_sx, .. } => {
+            assert_eq!(anchor, None, "sin el campo, el ancla es el pivote de siempre");
+            assert_eq!(d_sx, 0.5);
+        }
+        otra => panic!("{otra:?}"),
+    }
+}
+
+#[test]
+fn un_esquema_de_propiedades_anterior_a_defaults_se_lee_con_el_mapa_vacio() {
+    let esquema = NodePropertySchema { node_id: "n".into(), title: "N".into(), sections: vec![], defaults: [("k".to_string(), PropertyValue::Float(2.0))].into_iter().collect() };
+    let mut v = serde_json::to_value(&esquema).unwrap();
+    assert!(v.as_object_mut().unwrap().remove("defaults").is_some());
+    let leido: NodePropertySchema = serde_json::from_value(v).unwrap();
+    assert!(leido.defaults.is_empty());
+    let completo: NodePropertySchema = serde_json::from_str(&serde_json::to_string(&esquema).unwrap()).unwrap();
+    assert_eq!(completo, esquema);
 }

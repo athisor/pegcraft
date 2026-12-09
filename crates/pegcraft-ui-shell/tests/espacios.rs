@@ -147,7 +147,9 @@ fn los_cinco_espacios_dibujan_todos_sus_paneles_con_tamano_visible() {
         assert_eq!(rects.len(), hojas, "{w}: cada grupo de pestanas dibuja su pestana activa");
         assert!(hojas >= 2 && hojas <= abiertos.len(), "{w}");
         for (n, r) in rects {
-            assert!(r.width() >= 60.0 && r.height() >= 40.0, "{w}: {n} es demasiado pequeno: {r:?}");
+            // la barra lateral de herramientas es una columna de botones de 32 px: basta con que se vea entera
+            let ancho_min = if n == "panel:toolbar" { 34.0 } else { 60.0 };
+            assert!(r.width() >= ancho_min && r.height() >= 40.0, "{w}: {n} es demasiado pequeno: {r:?}");
         }
     }
 }

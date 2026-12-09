@@ -13,5 +13,6 @@ pub mod iconos;
 mod iconos_datos;
 pub mod paneles;
 pub mod tema;
+pub mod ventana_props;
 
 pub use app::Shell;

@@ -50,12 +50,7 @@ fn atajos_de_teclado_de_transporte_y_edicion() {
     b.tecla(Key::Home, Modifiers::NONE);
     b.tecla(Key::End, Modifiers::NONE);
     assert!(hay(&b.todos, "JumpStart") && hay(&b.todos, "JumpEnd"));
-    b.tecla(Key::Z, Modifiers::COMMAND);
-    assert!(hay(&b.todos, "Undo"));
-    b.tecla(Key::Y, Modifiers::COMMAND);
-    assert!(hay(&b.todos, "Redo"));
-    b.tecla(Key::Z, Modifiers::COMMAND | Modifiers::SHIFT);
-    assert_eq!(cuenta(&b.todos, "Redo"), 2);
+    // deshacer y rehacer solo si hay pasos: ver atajos_deshacer.rs
 }
 
 #[test]

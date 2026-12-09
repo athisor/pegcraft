@@ -70,8 +70,9 @@ pub fn linea_de_tiempo(ui: &mut Ui, cx: &mut Cx) {
     transporte(ui, cx);
     let m = cx.s.scene_meta.clone();
     let capas = cx.s.timeline.layers.clone();
-    let cw = cx.st.ancho_cuadro;
     let n_cuadros = (m.stop_frame + 1).saturating_sub(m.start_frame).max(1);
+    // `ancho_cuadro` es el minimo: la regla llena el ancho del panel y solo se desplaza cuando no caben a ese ancho
+    let cw = ((ui.available_width() - ANCHO_ARBOL - 14.0) / n_cuadros as f32).max(cx.st.ancho_cuadro);
     // filas visibles segun el arbol y los canales expandidos
     struct Fila {
         capa: usize,
@@ -150,6 +151,15 @@ pub fn linea_de_tiempo(ui: &mut Ui, cx: &mut Cx) {
                     if nombre.clicked() {
                         cx.cmd(UiCommand::SelectLayer(Some(l.id.clone())));
                     }
+                    nombre.context_menu(|ui| {
+                        let b = ui.add(egui::Button::new("Propiedades de capa...").shortcut_text("Mayus+E"));
+                        crate::estado::registrar("menu:propiedades_capa", b.rect);
+                        if b.clicked() {
+                            cx.cmd(UiCommand::SelectLayer(Some(l.id.clone())));
+                            cx.st.props_abierta = true;
+                            ui.close();
+                        }
+                    });
                     let ojo = Rect::from_min_size(Pos2::new(rect.left() + ANCHO_ARBOL - 44.0, y + 1.0), Vec2::splat(ALTO_FILA - 2.0));
                     let cand = Rect::from_min_size(Pos2::new(rect.left() + ANCHO_ARBOL - 22.0, y + 1.0), Vec2::splat(ALTO_FILA - 2.0));
                     let ro = ui.interact(ojo, Id::unique(("ojo", &l.id)), Sense::click());

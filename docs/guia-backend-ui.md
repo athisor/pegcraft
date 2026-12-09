@@ -20,7 +20,7 @@ Reglas que la interfaz da por hechas:
 2. `CommandResult::Applied` (cambió algo), `Unchanged` (válido, sin efecto) o `Rejected(motivo)` (no cambió nada; el motivo se muestra en la barra de estado).
 3. Los comandos con `commit` distinguen un **borrador** (`commit: false`, durante un arrastre) de la confirmación (`commit: true`). Un gesto entero debe ser un único paso de deshacer.
    El shell siempre cierra un borrador con su confirmación al soltar el puntero.
-4. `TransformSelectionDraft` manda **incrementos** (`dx`, `dy`, `d_rot`, `d_sx`, `d_sy`), no valores absolutos; `MoveNodes` y `SetNodeProperty` mandan valores absolutos.
+4. `TransformSelectionDraft` manda **incrementos** (`dx`, `dy`, `d_rot`, `d_sx`, `d_sy`), no valores absolutos; `MoveNodes` y `SetNodeProperty` mandan valores absolutos. Su campo `anchor` (opcional) es el punto del lienzo que no se mueve al escalar (la esquina opuesta a la asa); sin él se escala desde el pivote. `MovePivot { pos, commit }` mueve el pivote de la selección (centro de giro y de escala): es estado de edición, no entra en deshacer y se descarta al cambiar la selección.
 5. Un comando que tu motor no puede cumplir se **rechaza con un motivo claro**; no se ignora en silencio. El shell lo tolera: no falla.
 
 ## Ejemplo mínimo (compilado y probado)
@@ -56,7 +56,8 @@ Para verla en pantalla: `Shell::new(Box::new(tu_backend))` y `pegcraft_ui_shell:
 | Color | `palettes` |
 | Controlador maestro | `controllers` |
 | Registro / consola | `messages`, y `RunConsoleScript` / `CustomAction` |
-| Marco y menús | `workspaces` (`available`, `active`, `open_panels`), `undo_state`, `active_tool`, `tool_properties` |
+| Marco y menús | `workspaces` (`available`, `active`, `open_panels`), `undo_state` (también `undo_depth`, `redo_depth`, `memory_bytes`, `memory_limit`), `active_tool`, `tool_properties` |
+| Sesión y guardado | `session` (`active`, `location`, `dirty`, `version`, `recovery`, `rejected`), `CustomAction("file.save")`, `RecoverSession` / `DiscardRecovery`. Un motor sin sesión deja el valor por omisión y el shell no pregunta nada al cerrar |
 
 Lo que tu motor no tiene se deja vacío (`None`, listas vacías): el panel lo dice y no falla.
 
@@ -65,6 +66,8 @@ Lo que tu motor no tiene se deja vacío (`None`, listas vacías): el panel lo di
 - **Backend de `scene_ir` (ya hecho).** `crates/pegcraft-ui-ir` abre un documento `scene_ir` (formato en [`docs/formato/scene-ir.md`](formato/scene-ir.md)), lo rasteriza con `pegcraft-scene-ir::render` y lo muestra:
   el árbol de la escena es el grafo de nodos, un `matte` es un nodo `Cutter` con cable punteado, y la visibilidad, la opacidad y el desenfoque se editan en vivo (cada cambio vuelve a rasterizar). Lo que el formato no expresa se rechaza con motivo.
   Uso: `cargo run -p pegcraft-ui-app -- --abrir ruta/scene_ir.json`.
+  También abre un `.xstage` (`--abrir escena.xstage [--frame N]`): `SceneIrBackend::abrir_xstage` llama a `python -m pegcraft hornear` en una carpeta temporal propia (se quita al cerrar) y abre el `scene_ir` que sale; `SetFrame` vuelve a hornear. El Python se elige con `PEGCRAFT_PYTHON` y la carpeta del paquete con `PEGCRAFT_RAIZ`; si esa variable falta, la raíz se busca sola subiendo desde la carpeta del ejecutable y luego desde el directorio actual hasta la carpeta que contiene `pegcraft/` (`xstage::buscar_raiz_desde`), y si no aparece el error dice que fije `PEGCRAFT_RAIZ`.
+  `pegcraft-estudio` abre el `.xstage` con una **sesión** (`abrir_xstage_en_sesion`): una carpeta junto a la de la escena con diario y versiones; las ediciones sobreviven al cambio de fotograma, Ctrl+S guarda una versión (`CustomAction("file.save")`, solo con sesión) y el `.xstage` no se toca. La interfaz marca los cambios sin guardar (título y barra de estado), pregunta Guardar / Descartar / Cancelar al cerrar con cambios y ofrece Recuperar / Descartar una sesión que dejó una caída. Formato, alcance de cada edición, deshacer diferencial con tope por memoria y salvaguarda de rutas protegidas (variable o `rutas_protegidas.txt` del usuario) en [`formato/sesion.md`](formato/sesion.md).
 - **`pegcraft` / `sightread` como origen.** Un backend nuevo leería la escena horneada (o `scene_ir` ya resuelto), llenaría `node_graph` con la jerarquía y `timeline` con las columnas de exposición, y haría `dispatch` de
   `SetDrawingSubstitution` y `SetNodeProperty` sobre su propio modelo. Debe guardar la pila de deshacer él mismo (el shell solo muestra `undo_state`).
 - **Lotte u otro motor.** Igual: un crate propio que depende de `pegcraft-ui-contract` y del motor. Nada del shell cambia.

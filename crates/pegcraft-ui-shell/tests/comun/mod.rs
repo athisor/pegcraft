@@ -14,7 +14,19 @@ pub struct Banco {
     pub todos: Vec<UiCommand>,
     pub pos: Pos2,
     pub mods: Modifiers,
+    /// Cuantas veces la interfaz pidio cerrar la ventana.
+    pub cierres: usize,
     mods_enviados: Modifiers,
+    /// Tamano de la ventana simulada (1600x900 por omision).
+    pub tam: Vec2,
+    /// Lo que la interfaz pidio esperar hasta el proximo repintado en el ultimo cuadro (`Duration::MAX` si no pidio nada).
+    pub ultimo_repinte: std::time::Duration,
+    /// Titulos de ventana que la interfaz pidio (`ViewportCommand::Title`), en orden.
+    pub titulos: Vec<String>,
+    /// Cuantas veces la interfaz cancelo un cierre pedido por el sistema (`ViewportCommand::CancelClose`).
+    pub cancelaciones: usize,
+    /// El proximo cuadro lleva un pedido de cierre de la ventana (la X o Alt+F4).
+    cierre_pedido: bool,
 }
 
 impl Banco {
@@ -23,14 +35,26 @@ impl Banco {
     }
 
     pub fn con(b: Box<dyn StudioBackend>) -> Banco {
-        let mut banco = Banco { ctx: Context::default(), shell: Shell::new(b), t: 0.0, todos: Vec::new(), pos: Pos2::ZERO, mods: Modifiers::NONE, mods_enviados: Modifiers::NONE };
+        let mut banco = Banco { ctx: Context::default(), shell: Shell::new(b), t: 0.0, todos: Vec::new(), pos: Pos2::ZERO, mods: Modifiers::NONE, cierres: 0, mods_enviados: Modifiers::NONE, tam: Vec2::new(1600.0, 900.0), ultimo_repinte: std::time::Duration::MAX, titulos: Vec::new(), cancelaciones: 0, cierre_pedido: false };
         banco.asentar(4);
         banco
     }
 
+    /// El sistema pide cerrar la ventana (la X): el proximo cuadro lo recibe como `ViewportEvent::Close`.
+    pub fn pedir_cierre(&mut self) {
+        self.cierre_pedido = true;
+        self.asentar(1);
+    }
+
+    /// Cambia el tamano de la ventana simulada y deja que la interfaz se acomode.
+    pub fn con_tam(&mut self, ancho: f32, alto: f32) {
+        self.tam = Vec2::new(ancho, alto);
+        self.asentar(4);
+    }
+
     pub fn cuadro(&mut self, eventos: Vec<Event>) {
         let mut raw = RawInput::default();
-        raw.screen_rect = Some(Rect::from_min_size(Pos2::ZERO, Vec2::new(1600.0, 900.0)));
+        raw.screen_rect = Some(Rect::from_min_size(Pos2::ZERO, self.tam));
         self.t += 1.0 / 60.0;
         raw.time = Some(self.t);
         raw.events = eventos;
@@ -38,8 +62,15 @@ impl Banco {
             raw.events.insert(0, Event::ModifiersChanged(self.mods));
             self.mods_enviados = self.mods;
         }
+        if std::mem::take(&mut self.cierre_pedido) {
+            raw.viewports.entry(raw.viewport_id).or_default().events.push(egui::ViewportEvent::Close);
+        }
         let shell = &mut self.shell;
         let mut salida = self.ctx.run_ui(raw, |ui| shell.ui(ui));
+        self.cierres += salida.viewport_output.values().flat_map(|v| v.commands.iter()).filter(|c| matches!(c, egui::ViewportCommand::Close)).count();
+        self.cancelaciones += salida.viewport_output.values().flat_map(|v| v.commands.iter()).filter(|c| matches!(c, egui::ViewportCommand::CancelClose)).count();
+        self.titulos.extend(salida.viewport_output.values().flat_map(|v| v.commands.iter()).filter_map(|c| if let egui::ViewportCommand::Title(t) = c { Some(t.clone()) } else { None }));
+        self.ultimo_repinte = salida.viewport_output.values().map(|v| v.repaint_delay).min().unwrap_or(std::time::Duration::MAX);
         salida.textures_delta.clear();
         self.todos.extend(self.shell.enviados.iter().cloned());
     }

@@ -2,6 +2,7 @@
 
     python -I ejemplos/escena_minima/generar.py            escribe escena.xstage, elements/, palette-library/ y PALETTE_LIST
     python -I ejemplos/escena_minima/generar.py --verificar  regenera en memoria y compara con lo que hay en disco
+    python -I ejemplos/escena_minima/generar.py --variante <carpeta_nueva>  escribe una variante con celdas vacias y dibujos que cambian (pruebas de identidad entre fotogramas)
 
 Los .tvg los escribe `sightread/sintetico/tvg_minimo.py` (sin CERT ni firma: no son archivos de Harmony); el .xstage lo escribe
 `sightread/sintetico/generador.py`. Todo es determinista.
@@ -93,7 +94,34 @@ def archivos():
     return out
 
 
+def escribir_variante(destino):
+    """Escribe en `destino` (carpeta nueva) una variante con estructura que cambia entre fotogramas: el Circulo no tiene dibujo en los
+    cuadros 9-16 (celda vacia) y el Cuadrado expone su dibujo 1 en 1-12 y su dibujo 2 en 13-24. Sirve para medir que la identidad de
+    cada pieza (`piece.key`) sobrevive aunque su posicion en el arbol horneado cambie."""
+    spec = _spec()
+    for e in spec["elementos"]:
+        if e["nombre"] == "Cuadrado":
+            e["dibujos"] = ["1", "2"]
+    for c in spec["columnas"]:
+        if c["nombre"] == "Col_Circulo":
+            c["secuencias"] = [{"cuadros": "1-8", "dibujo": "1"}, {"cuadros": "17-24", "dibujo": "1"}]
+        if c["nombre"] == "Col_Cuadrado":
+            c["secuencias"] = [{"cuadros": "1-12", "dibujo": "1"}, {"cuadros": "13-24", "dibujo": "2"}]
+    destino = Path(destino)
+    destino.mkdir(parents=True)
+    for r, b in archivos().items():
+        p = destino / r
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(b)
+    (destino / "escena.xstage").write_bytes(generador.a_bytes(spec))
+    (destino / "elements/Cuadrado/Cuadrado-2.tvg").write_bytes((destino / "elements/Cuadrado/Cuadrado-1.tvg").read_bytes())
+    print("escritos", destino)
+    return 0
+
+
 def main():
+    if "--variante" in sys.argv:
+        return escribir_variante(sys.argv[sys.argv.index("--variante") + 1])
     ar = archivos()
     if "--verificar" in sys.argv:
         mal = [r for r, b in ar.items() if not (AQUI / r).is_file() or (AQUI / r).read_bytes() != b]

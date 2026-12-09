@@ -8,6 +8,8 @@ use egui::{Align2, Area, Color32, Frame, Id, Order, Pos2, Rect, Sense, Stroke, U
 use pegcraft_ui_contract::{ControlKind, PropertyValue, UiCommand};
 
 const LADO: f32 = 32.0;
+/// Lado minimo de un boton de la barra cuando la ventana es baja (por debajo se desplaza con la rueda).
+const LADO_MIN: f32 = 22.0;
 const PULSACION_LARGA: f64 = 0.45;
 
 /// Variante que muestra el boton principal de un grupo: la ultima usada o la primera.
@@ -18,12 +20,19 @@ pub fn variante_de<'a>(cx: &'a Cx, grupo_id: &str, por_omision: &'a str) -> &'a 
 pub fn barra(ui: &mut Ui, cx: &mut Cx) {
     let activa = cx.s.active_tool.tool.clone();
     let grupo_activo = grupo_de(&activa).map(|g| g.id);
-    egui::ScrollArea::vertical().show(ui, |ui| {
-        ui.horizontal_wrapped(|ui| {
+    // el alto del panel se mide fuera del area de desplazamiento, donde el alto disponible no tiene limite
+    let alto_panel = ui.available_height();
+    // una sola columna de ancho fijo; si no cabe en alto, se desplaza
+    // la barra de desplazamiento queda oculta (rueda del raton): si no, tapa la esquina de los botones
+    egui::ScrollArea::vertical().auto_shrink([true, false]).scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden).show(ui, |ui| {
+        ui.vertical_centered(|ui| {
             ui.spacing_mut().item_spacing = Vec2::splat(3.0);
+            // en una ventana baja los botones se achican hasta que caben todos (16 grupos y el papel cebolla)
+            let n = GRUPOS.len() as f32 + 1.0;
+            let lado = ((alto_panel - (n - 1.0) * 3.0 - 2.0) / n).clamp(LADO_MIN, LADO);
             for g in GRUPOS.iter() {
                 let var = variante_de(cx, g.id, g.herramientas[0].id).to_string();
-                let (rect, r) = ui.allocate_exact_size(Vec2::splat(LADO), Sense::click());
+                let (rect, r) = ui.allocate_exact_size(Vec2::splat(lado), Sense::click());
                 let marcado = grupo_activo == Some(g.id);
                 pintar_boton(ui, &r, rect, &var, marcado);
                 crate::estado::registrar(format!("grupo:{}", g.id), rect);
@@ -39,7 +48,8 @@ pub fn barra(ui: &mut Ui, cx: &mut Cx) {
                     ));
                 }
                 let nombre = crate::catalogo::herramienta(&var).map(|h| h.nombre).unwrap_or(&var);
-                let r = r.on_hover_text(nombre);
+                let atajo = crate::catalogo::herramienta(&var).map(atajo_texto).unwrap_or_default();
+                let r = r.on_hover_text(format!("{nombre} ({atajo})"));
                 let pos = r.interact_pointer_pos();
                 if r.clicked() {
                     let en_esquina = pos.map(|p| esq.contains(p)).unwrap_or(false);
@@ -70,7 +80,7 @@ pub fn barra(ui: &mut Ui, cx: &mut Cx) {
                 }
             }
             let cebolla = cx.s.viewport.view_toggles.onion_skin;
-            if boton_icono(ui, "onion", LADO, cebolla, "Papel cebolla").clicked() {
+            if boton_icono(ui, "onion", lado, cebolla, "Papel cebolla").clicked() {
                 cx.cmd(UiCommand::SetViewportToggle { key: "onion_skin".into(), value: !cebolla });
             }
         });
@@ -124,8 +134,15 @@ pub fn propiedades(ui: &mut Ui, cx: &mut Cx) {
         ui.horizontal_wrapped(|ui| {
             for c in &toggles {
                 if let PropertyValue::Bool(b) = c.value {
-                    let icono = if iconos().existe(&c.key) { c.key.as_str() } else { "check" };
-                    if boton_icono(ui, icono, 26.0, b, &c.label).clicked() {
+                    let clic = if iconos().existe(&c.key) {
+                        boton_icono(ui, c.key.as_str(), 26.0, b, &c.label).clicked()
+                    } else {
+                        // sin icono propio, uno generico no distingue un conmutador de otro: el boton lleva su nombre
+                        let r = ui.add(egui::Button::selectable(b, c.label.as_str()).min_size(Vec2::new(0.0, 26.0)));
+                        crate::estado::registrar(format!("btn:{}", c.label), r.rect);
+                        r.clicked()
+                    };
+                    if clic {
                         cx.cmd(UiCommand::SetToolProperty { key: c.key.clone(), value: PropertyValue::Bool(!b) });
                     }
                 }

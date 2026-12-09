@@ -44,7 +44,7 @@ pub const GRUPOS: [Grupo; 16] = [
             h("smooth", "Suavizado", Key::E, true),
             h("perspective", "Perspectiva", Key::J, false),
             h("envelope", "Envolvente", Key::N, false),
-            h("gradient", "Gradiente", Key::G, false),
+            h("gradient", "Editor de degradado y textura", Key::G, false),
         ],
     },
     Grupo { id: "grp_brush", herramientas: &[h("brush", "Pincel", Key::B, false), h("pattern_brush", "Pincel de patron", Key::B, true)] },
@@ -215,6 +215,37 @@ pub fn canal_activo(s: &StudioSnapshot) -> Option<String> {
 
 /// Entradas de un menu segun el estado actual (deshacer habilitado, casillas marcadas, etc.).
 pub fn menu(nombre: &str, s: &StudioSnapshot, barras: &[(&'static str, bool)]) -> Vec<Linea> {
+    menu_con(nombre, s, barras, &COMANDOS_OPCIONALES)
+}
+
+/// Acciones personalizadas (`CustomAction`) que los menus y barras ofrecen; el motor las anuncia con `supports_custom_action`.
+pub const ACCIONES_PERSONALIZADAS: [&str; 6] = ["file.new", "file.open", "file.save", "edit.cut", "edit.copy", "edit.paste"];
+
+/// Comandos que algunos motores rechazan siempre (`variant_name`); el motor los anuncia con `supports_command`.
+pub const COMANDOS_OPCIONALES: [&str; 2] = ["WrapSelectionInGroup", "CreateBackdropForSelection"];
+
+/// Como `menu`, pero las entradas que envian una `CustomAction` o un comando opcional que el motor no admite (`admitidas`:
+/// ids de acciones y `variant_name` de comandos) salen deshabilitadas y sin atajo anunciado, en vez de habilitadas y
+/// rechazadas al usarlas.
+pub fn menu_con(nombre: &str, s: &StudioSnapshot, barras: &[(&'static str, bool)], admitidas: &[&str]) -> Vec<Linea> {
+    let mut lineas = menu_base(nombre, s, barras);
+    for l in lineas.iter_mut() {
+        if let Linea::Entrada(e) = l {
+            let pedida = match &e.accion {
+                Accion::Cmd(UiCommand::CustomAction(id)) => Some(id.as_str()),
+                Accion::Cmd(c) if COMANDOS_OPCIONALES.contains(&c.variant_name()) => Some(c.variant_name()),
+                _ => None,
+            };
+            if pedida.is_some_and(|p| !admitidas.contains(&p)) {
+                e.habilitada = false;
+                e.atajo = "";
+            }
+        }
+    }
+    lineas
+}
+
+fn menu_base(nombre: &str, s: &StudioSnapshot, barras: &[(&'static str, bool)]) -> Vec<Linea> {
     let v = &s.viewport.view_toggles;
     let tog = |k: &str, cur: bool| Accion::Cmd(UiCommand::SetViewportToggle { key: k.into(), value: !cur });
     let tool = |id: &str| Accion::Cmd(UiCommand::SelectTool(id.into()));
@@ -257,7 +288,7 @@ pub fn menu(nombre: &str, s: &StudioSnapshot, barras: &[(&'static str, bool)]) -
             e("Bucle", "", Accion::Cmd(UiCommand::ToggleLoop)),
         ],
         "Insertar" => vec![
-            e_if("Insertar clave", "I", canal.is_some(), Accion::Cmd(UiCommand::InsertKeyframe { channel_id: canal.clone().unwrap_or_default(), frame })),
+            e_if("Insertar clave", "", canal.is_some(), Accion::Cmd(UiCommand::InsertKeyframe { channel_id: canal.clone().unwrap_or_default(), frame })),
             e_if("Agrupar seleccion", "Ctrl+G", !s.selection.selected_nodes.is_empty(), Accion::Cmd(UiCommand::WrapSelectionInGroup)),
             e_if("Crear fondo para la seleccion", "", !s.selection.selected_nodes.is_empty(), Accion::Cmd(UiCommand::CreateBackdropForSelection)),
             Linea::Separador,
@@ -282,7 +313,7 @@ pub fn menu(nombre: &str, s: &StudioSnapshot, barras: &[(&'static str, bool)]) -
             })
             .collect(),
         "Animacion" => vec![
-            e_if("Insertar clave", "I", canal.is_some(), Accion::Cmd(UiCommand::InsertKeyframe { channel_id: canal.clone().unwrap_or_default(), frame })),
+            e_if("Insertar clave", "", canal.is_some(), Accion::Cmd(UiCommand::InsertKeyframe { channel_id: canal.clone().unwrap_or_default(), frame })),
             e_if("Borrar clave", "", canal.is_some(), Accion::Cmd(UiCommand::DeleteKeyframe { channel_id: canal.unwrap_or_default(), frame })),
             Linea::Separador,
             e_marca("Animar: fotograma actual", "", s.active_tool.tool == "animate_current", tool("animate_current")),

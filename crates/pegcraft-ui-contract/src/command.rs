@@ -42,6 +42,16 @@ pub enum UiCommand {
         d_rot: f32,
         d_sx: f32,
         d_sy: f32,
+        /// Punto del lienzo que no se mueve al escalar (la esquina opuesta a la asa que se arrastra). `None` = el
+        /// pivote de la seleccion (el comportamiento anterior). Anadido despues del esquema base.
+        #[serde(default)]
+        anchor: Option<[f32; 2]>,
+        commit: bool,
+    },
+    /// Anadido al esquema base: mueve el pivote de la seleccion (centro de giro y de escala) a un punto del lienzo.
+    /// El pivote es estado de edicion, no de la escena: no entra en la pila de deshacer y se descarta al cambiar la seleccion.
+    MovePivot {
+        pos: [f32; 2],
         commit: bool,
     },
 
@@ -73,6 +83,9 @@ pub enum UiCommand {
 
     /// Anadido al esquema base: selecciona una capa (pieza) desde el lienzo, la linea de tiempo o la carta de rodaje.
     SelectLayer(Option<String>),
+    /// Anadido al esquema base (aditivo): selecciona varias capas a la vez (Mayus+clic en la camara). La ultima es la principal;
+    /// una lista vacia suelta la seleccion. Un motor que no la admite la rechaza con motivo.
+    SelectLayers(Vec<String>),
     /// Anadido al esquema base: selecciona celdas `(columna, fotograma)` de la carta de rodaje.
     SelectCells(Vec<(String, u32)>),
 
@@ -139,11 +152,17 @@ pub enum UiCommand {
     },
     RunConsoleScript(String),
     CustomAction(String),
+
+    // Sesion (anadidos despues del esquema base)
+    /// Retoma la sesion que dejo una caida (la que ofrece `SessionState::recovery`): lo ultimo guardado mas el diario.
+    RecoverSession,
+    /// Descarta (borra) la sesion que dejo una caida y sigue con la sesion nueva.
+    DiscardRecovery,
 }
 
 impl UiCommand {
     /// Nombres de variante, en el orden de declaracion.
-    pub const VARIANT_NAMES: [&'static str; 46] = [
+    pub const VARIANT_NAMES: [&'static str; 50] = [
         "SetFrame",
         "PlayToggle",
         "StepFrame",
@@ -158,6 +177,7 @@ impl UiCommand {
         "ResetViewportView",
         "SetViewTransform",
         "TransformSelectionDraft",
+        "MovePivot",
         "SelectNodes",
         "MoveNodes",
         "ToggleNodeEnabled",
@@ -172,6 +192,7 @@ impl UiCommand {
         "WrapSelectionInGroup",
         "CreateBackdropForSelection",
         "SelectLayer",
+        "SelectLayers",
         "SelectCells",
         "SetNodeProperty",
         "SetLayerVisibility",
@@ -190,6 +211,8 @@ impl UiCommand {
         "SetPanelOpen",
         "RunConsoleScript",
         "CustomAction",
+        "RecoverSession",
+        "DiscardRecovery",
     ];
 
     /// Nombre de la variante. El `match` es exhaustivo a proposito: anadir una variante sin
@@ -210,6 +233,7 @@ impl UiCommand {
             UiCommand::ResetViewportView => "ResetViewportView",
             UiCommand::SetViewTransform { .. } => "SetViewTransform",
             UiCommand::TransformSelectionDraft { .. } => "TransformSelectionDraft",
+            UiCommand::MovePivot { .. } => "MovePivot",
             UiCommand::SelectNodes(_) => "SelectNodes",
             UiCommand::MoveNodes { .. } => "MoveNodes",
             UiCommand::ToggleNodeEnabled(_) => "ToggleNodeEnabled",
@@ -224,6 +248,7 @@ impl UiCommand {
             UiCommand::WrapSelectionInGroup => "WrapSelectionInGroup",
             UiCommand::CreateBackdropForSelection => "CreateBackdropForSelection",
             UiCommand::SelectLayer(_) => "SelectLayer",
+            UiCommand::SelectLayers(_) => "SelectLayers",
             UiCommand::SelectCells(_) => "SelectCells",
             UiCommand::SetNodeProperty { .. } => "SetNodeProperty",
             UiCommand::SetLayerVisibility { .. } => "SetLayerVisibility",
@@ -242,6 +267,8 @@ impl UiCommand {
             UiCommand::SetPanelOpen { .. } => "SetPanelOpen",
             UiCommand::RunConsoleScript(_) => "RunConsoleScript",
             UiCommand::CustomAction(_) => "CustomAction",
+            UiCommand::RecoverSession => "RecoverSession",
+            UiCommand::DiscardRecovery => "DiscardRecovery",
         }
     }
 }

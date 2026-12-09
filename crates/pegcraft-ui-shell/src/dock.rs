@@ -32,13 +32,13 @@ pub fn disposicion(espacio: &str) -> Spec {
         // Visor grande al centro; derecha arriba controlador/sustituciones/curvas y abajo paletas/registro; abajo linea de tiempo y biblioteca.
         "Default" => h(
             0.78,
-            v(0.68, h(0.06, t(&[TOOLBAR]), t(&[CAMERA])), t(&[TIMELINE, NODE_LIBRARY])),
+            v(0.68, h(0.035, t(&[TOOLBAR]), t(&[CAMERA])), t(&[TIMELINE, NODE_LIBRARY])),
             v(0.5, t(&[TOOL_PROPERTIES, CONTROLLERS, SUBSTITUTIONS, CURVES]), t(&[COLOUR, MESSAGE_LOG])),
         ),
         // Linea de tiempo dominante arriba, visor debajo, columna derecha con propiedades de herramienta, paletas y vista de nodos.
         "Animating" => h(
             0.74,
-            v(0.40, t(&[TIMELINE, CURVES]), h(0.07, t(&[TOOLBAR]), t(&[CAMERA]))),
+            v(0.40, t(&[TIMELINE, CURVES]), h(0.04, t(&[TOOLBAR]), t(&[CAMERA]))),
             v(0.3, t(&[TOOL_PROPERTIES]), v(0.4, t(&[COLOUR]), t(&[NODE_VIEW]))),
         ),
         // Visor y vista de nodos lado a lado, propiedades a la derecha.
@@ -46,7 +46,7 @@ pub fn disposicion(espacio: &str) -> Spec {
         // Visor amplio con la carta de rodaje y propiedades de herramienta a la derecha.
         "Hand-Drawn" => h(
             0.74,
-            v(0.74, h(0.07, t(&[TOOLBAR]), t(&[CAMERA, DRAWING_VIEW])), t(&[TIMELINE])),
+            v(0.74, h(0.04, t(&[TOOLBAR]), t(&[CAMERA, DRAWING_VIEW])), t(&[TIMELINE])),
             v(0.45, t(&[XSHEET]), v(0.5, t(&[TOOL_PROPERTIES]), t(&[COLOUR]))),
         ),
         // Consola dominante, visor compacto y registro de mensajes.
@@ -108,15 +108,46 @@ pub fn paneles_en(dock: &DockState<Panel>) -> Vec<Panel> {
     dock.iter_all_tabs().map(|(_, p)| *p).collect()
 }
 
+thread_local! {
+    /// Copia del dock tal como estaba al cerrarse cada panel: con ella un panel que se reabre vuelve a su hoja y a su tamano
+    /// (al quitar la pestana, egui_dock descarta la hoja vacia y con ella el divisor).
+    static RECUERDO: std::cell::RefCell<Vec<(Panel, DockState<Panel>)>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
+fn mismos(a: &[Panel], b: &[Panel]) -> bool {
+    a.len() == b.len() && a.iter().all(|p| b.contains(p))
+}
+
 /// Deja en el dock exactamente los paneles abiertos del contrato: quita los cerrados y agrega los que faltan.
+/// Un panel que se cierra deja una copia del dock; al reabrirlo se vuelve a esa disposicion (con los paneles de ahora) si
+/// encaja con la actual, y si no (otro dock, paneles movidos o cerrados mientras tanto) va a la primera hoja.
 pub fn reconciliar(dock: &mut DockState<Panel>, abiertos: &[String]) {
-    dock.retain_tabs(|p| abiertos.iter().any(|a| a == p));
-    let presentes = paneles_en(dock);
-    for a in abiertos {
-        if let Some(p) = ALL_PANELS.iter().copied().find(|p| p == a) {
-            if !presentes.contains(&p) {
-                dock.push_to_first_leaf(p);
+    let cierran: Vec<Panel> = paneles_en(dock).into_iter().filter(|p| !abiertos.iter().any(|a| a == p)).collect();
+    if !cierran.is_empty() {
+        let copia = dock.clone();
+        RECUERDO.with(|r| {
+            let mut r = r.borrow_mut();
+            for p in &cierran {
+                r.retain(|(q, _)| q != p);
+                r.push((p, copia.clone()));
             }
+        });
+    }
+    dock.retain_tabs(|p| abiertos.iter().any(|a| a == p));
+    let faltan: Vec<Panel> = abiertos.iter().filter_map(|a| ALL_PANELS.iter().copied().find(|p| p == a)).filter(|p| !paneles_en(dock).contains(p)).collect();
+    for p in faltan {
+        let mut deben = paneles_en(dock);
+        deben.push(p);
+        let restaurado = RECUERDO.with(|r| {
+            let r = r.borrow();
+            let (_, copia) = r.iter().find(|(q, _)| *q == p)?;
+            let mut c = copia.clone();
+            c.retain_tabs(|t| deben.contains(t));
+            mismos(&paneles_en(&c), &deben).then_some(c)
+        });
+        match restaurado {
+            Some(c) => *dock = c,
+            None => dock.push_to_first_leaf(p),
         }
     }
 }

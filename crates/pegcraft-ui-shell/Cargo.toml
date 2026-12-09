@@ -27,3 +27,4 @@ features = ["default_fonts", "glow"]
 
 [dev-dependencies]
 pegcraft-ui-mock = { path = "../pegcraft-ui-mock" }
+pegcraft-ui-ir = { path = "../pegcraft-ui-ir" }

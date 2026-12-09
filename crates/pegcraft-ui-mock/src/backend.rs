@@ -40,6 +40,9 @@ pub struct MockBackend {
     pending: Option<(String, SceneModel)>,
     cache: Option<((u64, u32), FrameImage)>,
     snap: Option<StudioSnapshot>,
+    /// Pivote movido por el usuario `(pieza, punto del lienzo)`: estado de edicion (no entra en deshacer) que se descarta
+    /// en cuanto la pieza elegida cambia. Sin el, el pivote es el origen de la pieza.
+    pivote: Option<(String, [f32; 2])>,
 }
 
 impl Default for MockBackend {
@@ -108,6 +111,7 @@ impl MockBackend {
             pending: None,
             cache: None,
             snap: None,
+            pivote: None,
         };
         b.log(
             LogLevel::Info,
@@ -237,6 +241,16 @@ impl MockBackend {
                 break;
             }
         }
+    }
+
+    /// La seleccion tal como sale en el snapshot: la lista de capas solo vale mientras sigue siendo coherente con la capa
+    /// principal (cualquier otro comando que la cambie la deja sin efecto, sin tener que tocarla en cada sitio).
+    fn selection_publica(&self) -> Selection {
+        let mut s = self.selection.clone();
+        if s.selected_layers.last() != s.selected_layer.as_ref() || !s.selected_nodes.is_empty() {
+            s.selected_layers.clear();
+        }
+        s
     }
 
     fn target_piece(&self) -> Option<String> {
@@ -402,35 +416,81 @@ impl MockBackend {
                 d_rot,
                 d_sx,
                 d_sy,
+                anchor,
                 commit,
             } => {
                 let Some(pid) = self.target_piece() else {
                     return CommandResult::Rejected("nothing selected to transform".into());
                 };
+                // Punto del lienzo que no se mueve: el ancla al escalar (la esquina opuesta); si no hay, el pivote movido
+                // por el usuario. Sin ninguno, la pieza gira y escala sobre su origen, como siempre.
+                let escala = d_sx != 0.0 || d_sy != 0.0;
+                let pivote_local = self.pivote.as_ref().filter(|(id, _)| *id == pid).map(|(_, p)| *p);
                 self.edit("Transform", commit, move |m| {
                     let piece = m.piece(&pid).ok_or("unknown piece")?.clone();
-                    let (mut ldx, mut ldy) = (dx, dy);
-                    if let Some(parent) = &piece.parent {
-                        let pm = m.world_matrix(parent, frame);
-                        let inv = mat_inverse(&pm).ok_or("degenerate parent transform")?;
-                        ldx = inv[0] * dx + inv[2] * dy;
-                        ldy = inv[1] * dx + inv[3] * dy;
-                    }
+                    let pivote = pivote_local.map(|l| mat_apply(&m.world_matrix(&pid, frame), l[0], l[1]));
+                    let fijo = if escala { anchor.or(pivote) } else if d_rot != 0.0 { pivote } else { None };
+                    let padre_inv = match &piece.parent {
+                        Some(parent) => Some(mat_inverse(&m.world_matrix(parent, frame)).ok_or("degenerate parent transform")?),
+                        None => None,
+                    };
+                    // desplazamiento del mundo a coordenadas locales de la pieza (sin traslacion)
+                    let a_local = |wx: f32, wy: f32| match &padre_inv {
+                        Some(inv) => (inv[0] * wx + inv[2] * wy, inv[1] * wx + inv[3] * wy),
+                        None => (wx, wy),
+                    };
+                    // el punto fijo, en el espacio local de la pieza, antes de tocar giro y escala
+                    let local_fijo = match fijo {
+                        Some(f) => {
+                            let inv = mat_inverse(&m.world_matrix(&pid, frame)).ok_or("degenerate piece transform")?;
+                            Some(mat_apply(&inv, f[0], f[1]))
+                        }
+                        None => None,
+                    };
                     let mut changed = false;
-                    for (param, delta) in [
-                        ("pos_x", ldx),
-                        ("pos_y", ldy),
-                        ("rotation", d_rot),
-                        ("scale_x", d_sx),
-                        ("scale_y", d_sy),
-                    ] {
+                    // el giro suma grados; la escala es un incremento relativo al tamano actual (factor 1 + d), no una suma
+                    for (param, delta) in [("rotation", d_rot), ("scale_x", d_sx), ("scale_y", d_sy)] {
                         if delta != 0.0 {
+                            let cur = m.eval_param(&piece, param, frame);
+                            let nuevo = if param == "rotation" { cur + delta } else { cur * (1.0 + delta) };
+                            changed |= m.set_param(&pid, param, nuevo, frame)?;
+                        }
+                    }
+                    // traslacion pedida mas la que devuelve el punto fijo a su sitio
+                    let (mut wx, mut wy) = (dx, dy);
+                    if let (Some(f), Some(q)) = (fijo, local_fijo) {
+                        let ahora = mat_apply(&m.world_matrix(&pid, frame), q[0], q[1]);
+                        wx += f[0] - ahora[0];
+                        wy += f[1] - ahora[1];
+                    }
+                    let (ldx, ldy) = a_local(wx, wy);
+                    for (param, delta) in [("pos_x", ldx), ("pos_y", ldy)] {
+                        if delta.abs() > 1e-9 {
                             let cur = m.eval_param(&piece, param, frame);
                             changed |= m.set_param(&pid, param, cur + delta, frame)?;
                         }
                     }
                     Ok(changed)
                 })
+            }
+
+            MovePivot { pos, commit: _ } => {
+                let Some(pid) = self.target_piece() else {
+                    return CommandResult::Rejected("nada elegido: no hay pivote que mover".into());
+                };
+                if !pos[0].is_finite() || !pos[1].is_finite() {
+                    return CommandResult::Rejected("el pivote necesita un punto finito".into());
+                }
+                // se guarda en el espacio de la pieza: la acompana cuando se mueve o se escala
+                let inv = mat_inverse(&self.model.world_matrix(&pid, frame)).ok_or("degenerate piece transform");
+                let inv = match inv {
+                    Ok(i) => i,
+                    Err(e) => return CommandResult::Rejected(e.into()),
+                };
+                let nuevo = Some((pid, mat_apply(&inv, pos[0], pos[1])));
+                let changed = self.pivote.as_ref().zip(nuevo.as_ref()).is_none_or(|(a, b)| a.0 != b.0 || (a.1[0] - b.1[0]).abs() > 1e-4 || (a.1[1] - b.1[1]).abs() > 1e-4);
+                self.pivote = nuevo;
+                applied(changed)
             }
 
             // ---- grafo de nodos
@@ -588,7 +648,30 @@ impl MockBackend {
                 }
                 let changed = self.selection.selected_layer != layer
                     || !self.selection.selected_nodes.is_empty();
+                let changed = changed || !self.selection.selected_layers.is_empty();
                 self.selection.selected_layer = layer;
+                self.selection.selected_layers.clear();
+                self.selection.selected_nodes.clear();
+                applied(changed)
+            }
+            SelectLayers(layers) => {
+                for l in &layers {
+                    if self.model.piece(l).is_none() {
+                        return CommandResult::Rejected(format!("unknown layer {l}"));
+                    }
+                }
+                // sin repetidas y en el orden dado; la ultima es la principal
+                let mut unicas: Vec<String> = Vec::new();
+                for l in layers {
+                    unicas.retain(|u| *u != l);
+                    unicas.push(l);
+                }
+                let principal = unicas.last().cloned();
+                let changed = self.selection.selected_layers != unicas
+                    || self.selection.selected_layer != principal
+                    || !self.selection.selected_nodes.is_empty();
+                self.selection.selected_layers = if unicas.len() > 1 { unicas } else { Vec::new() };
+                self.selection.selected_layer = principal;
                 self.selection.selected_nodes.clear();
                 applied(changed)
             }
@@ -863,6 +946,7 @@ impl MockBackend {
                 }
                 other => CommandResult::Rejected(format!("unknown custom action {other}")),
             },
+            RecoverSession | DiscardRecovery => CommandResult::Rejected("el mock no tiene sesion en disco: no hay nada que recuperar".into()),
         }
     }
 
@@ -1033,7 +1117,7 @@ impl MockBackend {
                 swatches: m.swatches.clone(),
                 selected_swatch: self.selected_swatch.clone(),
             },
-            selection: self.selection.clone(),
+            selection: self.selection_publica(),
             active_tool: ActiveTool {
                 tool: self.tool.clone(),
                 last_variant_per_group: self.last_variant.clone(),
@@ -1060,44 +1144,31 @@ impl MockBackend {
                 can_redo: !self.redo.is_empty(),
                 undo_label: self.undo.last().map(|(l, _)| l.clone()),
                 redo_label: self.redo.last().map(|(l, _)| l.clone()),
+                undo_depth: self.undo.len() as u32,
+                redo_depth: self.redo.len() as u32,
+                ..UndoState::default()
             },
+            // el mock no tiene sesion en disco
+            session: SessionState::default(),
         }
     }
 
     fn gizmos(&self) -> Gizmos {
         let m = &self.model;
+        let pick_boxes: Vec<PickBox> = m
+            .pieces
+            .iter()
+            .filter(|p| p.kind == LayerKind::Drawing && m.piece_rendered(p) && !p.locked)
+            .filter_map(|p| self.caja_de_pieza(&p.id).map(|b| PickBox { layer_id: p.id.clone(), bounds: b }))
+            .collect();
         let Some(pid) = self.target_piece() else {
-            return Gizmos::default();
+            return Gizmos { pick_boxes, ..Gizmos::default() };
         };
         let Some(piece) = m.piece(&pid) else {
-            return Gizmos::default();
+            return Gizmos { pick_boxes, ..Gizmos::default() };
         };
         let world = m.world_matrix(&pid, self.frame);
-        let prims = piece.drawing_at(self.frame);
-        let mut lo = [f32::MAX; 2];
-        let mut hi = [f32::MIN; 2];
-        for p in prims {
-            lo = [
-                lo[0].min(p.center[0] - p.half[0]),
-                lo[1].min(p.center[1] - p.half[1]),
-            ];
-            hi = [
-                hi[0].max(p.center[0] + p.half[0]),
-                hi[1].max(p.center[1] + p.half[1]),
-            ];
-        }
-        let selection_box = if prims.is_empty() {
-            None
-        } else {
-            let c_local = [(lo[0] + hi[0]) / 2.0, (lo[1] + hi[1]) / 2.0];
-            let center = mat_apply(&world, c_local[0], c_local[1]);
-            let (sx, sy) = (world[0].hypot(world[1]), world[2].hypot(world[3]));
-            Some(OrientedBox {
-                center,
-                half_size: [(hi[0] - lo[0]) / 2.0 * sx, (hi[1] - lo[1]) / 2.0 * sy],
-                rotation_deg: world[1].atan2(world[0]).to_degrees(),
-            })
-        };
+        let selection_box = self.caja_de_pieza(&pid);
         let mut chain = Vec::new();
         let mut cur = Some(piece);
         while let Some(p) = cur {
@@ -1108,9 +1179,31 @@ impl MockBackend {
         chain.reverse();
         Gizmos {
             selection_box,
-            pivot: Some([world[4], world[5]]),
+            pivot: Some(self.pivote.as_ref().filter(|(id, _)| *id == pid).map(|(_, l)| mat_apply(&world, l[0], l[1])).unwrap_or([world[4], world[5]])),
             ik_chain: chain,
+            pick_boxes,
         }
+    }
+
+    /// Caja orientada de una pieza en coordenadas del lienzo (nada si su dibujo esta vacio).
+    fn caja_de_pieza(&self, pid: &str) -> Option<OrientedBox> {
+        let m = &self.model;
+        let piece = m.piece(pid)?;
+        let world = m.world_matrix(pid, self.frame);
+        let prims = piece.drawing_at(self.frame);
+        if prims.is_empty() {
+            return None;
+        }
+        let mut lo = [f32::MAX; 2];
+        let mut hi = [f32::MIN; 2];
+        for p in prims {
+            lo = [lo[0].min(p.center[0] - p.half[0]), lo[1].min(p.center[1] - p.half[1])];
+            hi = [hi[0].max(p.center[0] + p.half[0]), hi[1].max(p.center[1] + p.half[1])];
+        }
+        let c_local = [(lo[0] + hi[0]) / 2.0, (lo[1] + hi[1]) / 2.0];
+        let center = mat_apply(&world, c_local[0], c_local[1]);
+        let (sx, sy) = (world[0].hypot(world[1]), world[2].hypot(world[3]));
+        Some(OrientedBox { center, half_size: [(hi[0] - lo[0]) / 2.0 * sx, (hi[1] - lo[1]) / 2.0 * sy], rotation_deg: world[1].atan2(world[0]).to_degrees() })
     }
 
     fn graph_state(&self) -> NodeGraphState {
@@ -1393,10 +1486,17 @@ impl MockBackend {
                     .collect(),
             }],
         };
+        // la omision es el valor neutro de cada canal
+        let defaults = match (node.kind, node.bind.is_some()) {
+            (NodeKind::Peg, true) => [("pos_x", 0.0), ("pos_y", 0.0), ("rotation", 0.0), ("scale_x", 1.0), ("scale_y", 1.0)].into_iter().map(|(k, v)| (k.to_string(), PropertyValue::Float(v))).collect(),
+            (NodeKind::Read, true) => [("opacity".to_string(), PropertyValue::Float(1.0))].into_iter().collect(),
+            _ => Default::default(),
+        };
         Some(NodePropertySchema {
             node_id: node.id.clone(),
             title: node.name.clone(),
             sections,
+            defaults,
         })
     }
 
@@ -1502,6 +1602,10 @@ impl StudioBackend for MockBackend {
     fn dispatch(&mut self, cmd: UiCommand) -> CommandResult {
         let name = cmd.variant_name();
         let r = self.apply(cmd);
+        // el pivote movido vale solo mientras siga elegida la misma pieza
+        if self.pivote.as_ref().is_some_and(|(id, _)| self.target_piece().as_deref() != Some(id.as_str())) {
+            self.pivote = None;
+        }
         if let CommandResult::Rejected(reason) = &r {
             self.log(LogLevel::Warning, format!("{name}: {reason}"));
         }

@@ -79,60 +79,95 @@ pub fn color(ui: &mut Ui, cx: &mut Cx) {
     });
     ui.separator();
     let alto = ui.available_height();
+    let ancho_panel = ui.available_width();
+    if ancho_panel < ANCHO_LADO_A_LADO {
+        // panel angosto: la lista y el selector se apilan, cada uno con todo el ancho (lado a lado el selector se recortaba)
+        egui::ScrollArea::vertical().id_salt("color_apilado").auto_shrink([false, false]).show(ui, |ui| {
+            lista_muestras(ui, cx, &pal, ancho_panel - 14.0, 132.0);
+            ui.separator();
+            detalle_muestra(ui, cx, &pal, ancho_panel - 14.0);
+        });
+        return;
+    }
+    // ancho: la lista de muestras y el selector se reparten el ancho del panel
+    let ancho_lista = (ancho_panel * 0.42).clamp(110.0, 210.0);
+    let ancho_selector = (ancho_panel - ancho_lista - 24.0).max(60.0);
     ui.horizontal_top(|ui| {
-        ui.allocate_ui_with_layout(Vec2::new(210.0, alto), egui::Layout::top_down(egui::Align::LEFT), |ui| {
-            ui.set_width(210.0);
-            egui::ScrollArea::vertical().id_salt("muestras").show(ui, |ui| {
-                for sw in &pal.swatches {
-                    let sel = pal.selected_swatch.as_deref() == Some(sw.id.as_str());
-                    let (rect, r) = ui.allocate_exact_size(Vec2::new(200.0, 34.0), Sense::click());
-                    if sel {
-                        ui.painter().rect_filled(rect, 3.0, tema::ACENTO.gamma_multiply(0.35));
-                    } else if r.hovered() {
-                        ui.painter().rect_filled(rect, 3.0, tema::PANEL_ALTO);
-                    }
-                    let chip = Rect::from_min_size(rect.min + Vec2::new(4.0, 5.0), Vec2::new(30.0, 24.0));
-                    pintar_muestra(ui, chip, sw);
-                    let tipo = match sw.kind {
-                        SwatchKind::Solid => "solido",
-                        SwatchKind::Gradient => "degradado",
-                        SwatchKind::Texture => "textura",
-                    };
-                    ui.painter().text(rect.min + Vec2::new(42.0, 10.0), Align2::LEFT_CENTER, &sw.name, FontId::proportional(12.0), tema::TEXTO);
-                    ui.painter().text(rect.min + Vec2::new(42.0, 24.0), Align2::LEFT_CENTER, format!("{tipo} - {}", sw.id), FontId::monospace(9.5), tema::TEXTO_TENUE);
-                    if r.clicked() {
-                        cx.cmd(UiCommand::SelectSwatch { palette_id: pal.active_palette.clone(), swatch_id: sw.id.clone() });
-                    }
-                }
-            });
+        ui.allocate_ui_with_layout(Vec2::new(ancho_lista, alto), egui::Layout::top_down(egui::Align::LEFT), |ui| {
+            ui.set_width(ancho_lista);
+            lista_muestras(ui, cx, &pal, ancho_lista, f32::INFINITY);
         });
         ui.separator();
-        let Some(sw) = pal.selected_swatch.as_ref().and_then(|id| pal.swatches.iter().find(|s| &s.id == id)) else {
-            seccion(ui, "Selecciona una muestra");
-            return;
-        };
-        ui.vertical(|ui| {
-            ui.strong(&sw.name);
-            let mut c = Color32::from_rgba_unmultiplied(sw.rgba[0], sw.rgba[1], sw.rgba[2], sw.rgba[3]);
-            if egui::color_picker::color_picker_color32(ui, &mut c, egui::color_picker::Alpha::OnlyBlend) {
-                let [r, g, b, a] = c.to_srgba_unmultiplied();
-                let mk = |commit: bool| UiCommand::UpdateSwatchRgba { palette_id: pal.active_palette.clone(), swatch_id: sw.id.clone(), rgba: [r, g, b, a], commit };
-                cx.borrador(mk(false), mk(true));
-            }
-            if !sw.stops.is_empty() {
-                seccion(ui, "Paradas");
-                let (rect, _) = ui.allocate_exact_size(Vec2::new(200.0, 16.0), Sense::hover());
-                let n = sw.stops.len();
-                for (i, s) in sw.stops.iter().enumerate() {
-                    let x0 = rect.left() + rect.width() * s.position;
-                    let x1 = sw.stops.get(i + 1).map(|q| rect.left() + rect.width() * q.position).unwrap_or(rect.right());
-                    ui.painter().rect_filled(Rect::from_x_y_ranges(x0..=x1, rect.y_range()), 0.0, tema::rgba(s.rgba));
-                    let _ = n;
-                }
-                ui.label(egui::RichText::new(format!("{} paradas (solo lectura en el contrato)", sw.stops.len())).color(tema::TEXTO_TENUE).small());
-            }
-        });
+        ui.vertical(|ui| detalle_muestra(ui, cx, &pal, ancho_selector));
     });
+}
+
+/// Por debajo de este ancho el panel de color apila la lista y el selector en vez de ponerlos lado a lado.
+pub const ANCHO_LADO_A_LADO: f32 = 420.0;
+
+/// Lista de muestras de la paleta activa, de `ancho` y con a lo sumo `alto_max` de alto (desplazable).
+fn lista_muestras(ui: &mut Ui, cx: &mut Cx, pal: &pegcraft_ui_contract::PaletteState, ancho: f32, alto_max: f32) {
+    egui::ScrollArea::vertical().id_salt("muestras").max_height(alto_max).show(ui, |ui| {
+        for sw in &pal.swatches {
+            let sel = pal.selected_swatch.as_deref() == Some(sw.id.as_str());
+            let (rect, r) = ui.allocate_exact_size(Vec2::new(ancho - 10.0, 34.0), Sense::click());
+            if sel {
+                ui.painter().rect_filled(rect, 3.0, tema::ACENTO.gamma_multiply(0.35));
+            } else if r.hovered() {
+                ui.painter().rect_filled(rect, 3.0, tema::PANEL_ALTO);
+            }
+            let chip = Rect::from_min_size(rect.min + Vec2::new(4.0, 5.0), Vec2::new(30.0, 24.0));
+            pintar_muestra(ui, chip, sw);
+            let tipo = match sw.kind {
+                SwatchKind::Solid => "solido",
+                SwatchKind::Gradient => "degradado",
+                SwatchKind::Texture => "textura",
+            };
+            ui.painter().text(rect.min + Vec2::new(42.0, 10.0), Align2::LEFT_CENTER, &sw.name, FontId::proportional(12.0), tema::TEXTO);
+            ui.painter().text(rect.min + Vec2::new(42.0, 24.0), Align2::LEFT_CENTER, format!("{tipo} - {}", sw.id), FontId::monospace(9.5), tema::TEXTO_TENUE);
+            if r.clicked() {
+                cx.cmd(UiCommand::SelectSwatch { palette_id: pal.active_palette.clone(), swatch_id: sw.id.clone() });
+            }
+        }
+    });
+}
+
+/// Nombre, selector de color y paradas de la muestra elegida, en `ancho` px.
+fn detalle_muestra(ui: &mut Ui, cx: &mut Cx, pal: &pegcraft_ui_contract::PaletteState, ancho: f32) {
+    let Some(sw) = pal.selected_swatch.as_ref().and_then(|id| pal.swatches.iter().find(|s| &s.id == id)) else {
+        seccion(ui, "Selecciona una muestra");
+        return;
+    };
+    ui.strong(&sw.name);
+    let mut c = Color32::from_rgba_unmultiplied(sw.rgba[0], sw.rgba[1], sw.rgba[2], sw.rgba[3]);
+    // el selector tiene un ancho propio (~250 px): si ni asi cabe, se desplaza en horizontal en vez de salirse
+    ui.spacing_mut().slider_width = (ancho - 40.0).clamp(40.0, 200.0);
+    if ancho < 270.0 {
+        // la fila U8 / R / G / B del selector mide ~250 px con los margenes de siempre: se compactan para que quepa
+        ui.spacing_mut().interact_size.x = 30.0;
+        ui.spacing_mut().item_spacing.x = 3.0;
+        ui.spacing_mut().button_padding.x = 3.0;
+    }
+    let salida = egui::ScrollArea::horizontal().id_salt("selector_color").max_width(ancho).auto_shrink([true, true]).show(ui, |ui| {
+        egui::color_picker::color_picker_color32(ui, &mut c, egui::color_picker::Alpha::OnlyBlend)
+    });
+    crate::estado::registrar("selector_color", salida.inner_rect);
+    crate::estado::registrar("selector_color_contenido", Rect::from_min_size(salida.inner_rect.min, salida.content_size));
+    if salida.inner {
+        let [r, g, b, a] = c.to_srgba_unmultiplied();
+        let mk = |commit: bool| UiCommand::UpdateSwatchRgba { palette_id: pal.active_palette.clone(), swatch_id: sw.id.clone(), rgba: [r, g, b, a], commit };
+        cx.borrador(mk(false), mk(true));
+    }
+    if !sw.stops.is_empty() {
+        seccion(ui, "Paradas");
+        let (rect, _) = ui.allocate_exact_size(Vec2::new(200.0_f32.min(ancho), 16.0), Sense::hover());
+        for (i, s) in sw.stops.iter().enumerate() {
+            let x0 = rect.left() + rect.width() * s.position;
+            let x1 = sw.stops.get(i + 1).map(|q| rect.left() + rect.width() * q.position).unwrap_or(rect.right());
+            ui.painter().rect_filled(Rect::from_x_y_ranges(x0..=x1, rect.y_range()), 0.0, tema::rgba(s.rgba));
+        }
+        ui.label(egui::RichText::new(format!("{} paradas (solo lectura en el contrato)", sw.stops.len())).color(tema::TEXTO_TENUE).small());
+    }
 }
 
 fn pintar_muestra(ui: &Ui, r: Rect, sw: &pegcraft_ui_contract::ColorSwatch) {
@@ -299,6 +334,17 @@ pub fn registro(ui: &mut Ui, cx: &mut Cx) {
                 ui.label(egui::RichText::new(format!("{:>4}", e.timestamp)).monospace().color(tema::TEXTO_TENUE));
                 ui.label(egui::RichText::new(&e.text).color(col));
             });
+        }
+        // los comandos que el motor rechazo (la barra de estado solo muestra el ultimo unos segundos)
+        if cx.st.log_niveles[2] {
+            for (i, m) in cx.st.rechazos_log.iter().enumerate() {
+                let ultima = m.lines().rev().find(|l| !l.trim().is_empty()).unwrap_or(m.as_str());
+                let fila = ui.horizontal(|ui| {
+                    ui.label(egui::RichText::new("   !").monospace().color(tema::TEXTO_TENUE));
+                    ui.add(egui::Label::new(egui::RichText::new(format!("Rechazado: {ultima}")).color(tema::CABEZAL)).truncate()).on_hover_text(m.as_str());
+                });
+                crate::estado::registrar(format!("registro:rechazo:{i}"), fila.response.rect);
+            }
         }
     });
 }
